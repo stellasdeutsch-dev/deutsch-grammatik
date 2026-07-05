@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KONJUNKTIV II — вежливая ложь немецкого языка · в стиле Шынгыса</title>
+<meta name="description" content="Konjunktiv II по-человечески. Würde-форма, wäre, hätte, вежливые просьбы, нереальные условия. Формулы, таблицы, озвучка, тренажёр — без занудства.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070a; --bg2:#0a0e14; --panel:#0d131b; --panel2:#111a24;
+  --ink:#e9eef3; --muted:#93a1b0; --silver:#c8d3de;
+  --frost1:#dbe5ef; --frost2:#7f96aa;
+  --cream1:#efe8d6; --cream2:#d5c8a6; --cream-ink:#20262e;
+  --line:rgba(200,216,232,.14); --line2:rgba(200,216,232,.28);
+  --gold:#c8a869; --good:#7fd6a6; --bad:#e79191;
+  --shadow:0 20px 60px rgba(0,0,0,.55);
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #12202e 0%, transparent 55%),
+    radial-gradient(900px 600px at 90% 20%, #0f1922 0%, transparent 60%),
+    linear-gradient(180deg,#05070a 0%, #070b10 40%, #05070a 100%);
+  color:var(--ink); font-family:var(--sans); font-weight:400;
+  line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  font-size:16px; letter-spacing:.1px;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- scroll progress ---------- */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--frost2),var(--frost1),var(--cream1));box-shadow:0 0 12px rgba(219,229,239,.5)}
+
+/* ---------- falling feathers ---------- */
+.feathers{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.feather{position:absolute;top:-60px;width:22px;height:22px;opacity:.22;
+  background:no-repeat center/contain;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 3C10 4 3.5 12.5 3 20.5c0 .5.6.8 1 .4C7 17 12 12 20 8c.6-.3.3-1-.3-.9C13 8.4 8 12 5.4 16.2 7 10 12.6 4.8 20.8 3.9 21.4 3.8 21.5 3 21 3z' fill='%23aeb9c6'/></svg>");
+  animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translateY(-60px) translateX(0) rotate(0deg);opacity:0}
+  10%{opacity:.22}
+  100%{transform:translateY(105vh) translateX(60px) rotate(320deg);opacity:.05}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px;position:relative;z-index:3}
+section{position:relative;z-index:3;padding:56px 0}
+.eyebrow{font-family:var(--sans);font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  font-size:11px;color:var(--frost2)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;margin:0}
+h2.title{font-size:clamp(26px,7vw,54px);text-transform:uppercase;letter-spacing:.02em;
+  overflow-wrap:break-word;word-break:break-word;hyphens:auto;
+  background:linear-gradient(180deg,#f4f8fc 0%,#aebdcb 70%,#8496a7 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 2px 30px rgba(150,180,210,.12);margin:.2em 0 .5em}
+.lead{color:var(--muted);font-size:clamp(15px,4.2vw,18px);max-width:60ch}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);border:0;margin:0}
+
+/* ---------- reveal anim ---------- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}
+.js .reveal.d3{transition-delay:.24s}.js .reveal.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important}.feather{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:80px 18px 60px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;top:12%;width:2px;height:60%;
+  background:linear-gradient(180deg,transparent,rgba(200,216,232,.35),transparent);opacity:.5}
+.hero::before{left:8%;transform:rotate(9deg)}
+.hero::after{right:8%;transform:rotate(-9deg)}
+@media(max-width:640px){.hero::before,.hero::after{display:none}}
+.logo{width:118px;height:118px;filter:drop-shadow(0 6px 24px rgba(200,220,240,.25));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero h1{font-size:clamp(40px,12.5vw,120px);letter-spacing:.01em;margin-top:14px;overflow-wrap:break-word;max-width:100%;
+  background:linear-gradient(180deg,#fbfdff,#b9c7d6 55%,#7f93a6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:var(--serif);font-style:italic;color:var(--silver);font-size:clamp(16px,4.6vw,22px);margin-top:2px}
+.hero .pitch{margin:22px auto 0;max-width:36ch;color:var(--muted);font-size:clamp(15px,4.3vw,18px);min-height:3.4em}
+.hero .pitch b{color:var(--ink);font-weight:700}
+.typecursor{display:inline-block;width:2px;background:var(--gold);margin-left:2px;animation:blinkcur .9s steps(1) infinite}
+@keyframes blinkcur{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.typecursor{display:none}}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.chip{border:1px solid var(--line2);border-radius:12px;padding:9px 14px;background:rgba(17,26,36,.6);
+  backdrop-filter:blur(6px);font-size:12px;color:var(--silver);letter-spacing:.05em}
+.chip b{display:block;font-family:var(--serif);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em}
+.cta{display:inline-flex;gap:10px;align-items:center;margin-top:30px;flex-wrap:wrap;justify-content:center}
+.btn{font-family:var(--serif);font-weight:700;letter-spacing:.03em;border:0;cursor:pointer;
+  padding:15px 26px;border-radius:14px;font-size:16px;transition:transform .15s ease,box-shadow .25s ease;
+  text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-cream{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink);
+  box-shadow:0 14px 34px rgba(214,200,166,.18)}
+.btn-cream:hover{box-shadow:0 18px 44px rgba(214,200,166,.3)}
+.btn-ghost{background:rgba(18,28,38,.55);color:var(--silver);border:1px solid var(--line2)}
+.scrollhint{margin-top:34px;color:var(--frost2);font-size:11px;letter-spacing:.3em;text-transform:uppercase;animation:blink 2.4s infinite}
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ---------- cards / panels ---------- */
+.panel{background:linear-gradient(180deg,rgba(19,28,39,.9),rgba(11,17,24,.9));
+  border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);
+  will-change:transform;transform-style:preserve-3d}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+
+/* hover tilt (mouse-follow 3D perspective) */
+.tilt{transition:transform .12s ease-out}
+@media(hover:hover) and (pointer:fine){
+  .tilt-wrap{perspective:900px}
+}
+@media (prefers-reduced-motion:reduce){.tilt{transform:none!important}}
+
+/* narrative blocks in Shyngys style */
+.beat{font-size:clamp(17px,4.7vw,21px);line-height:1.5;color:var(--ink);margin:0 0 4px}
+.beat.dim{color:var(--muted)}
+.beat.pow{font-family:var(--serif);font-weight:700;font-size:clamp(19px,5.4vw,26px);
+  background:linear-gradient(180deg,#f2f6fa,#aebccb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stack .beat{margin-bottom:10px}
+.stack .beat:last-child{margin-bottom:0}
+
+/* ---------- de examples with TTS ---------- */
+.ex{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);
+  border-radius:12px;background:rgba(15,24,33,.7);margin:8px 0;flex-wrap:wrap}
+.ex .de{font-family:var(--serif);font-size:clamp(16px,4.6vw,19px);color:#fff}
+.ex .de .hl{color:var(--gold);font-style:italic}
+.ex .ru{color:var(--muted);font-size:13px;width:100%;order:3}
+.ex .flag{font-size:15px}
+.say{margin-left:auto;order:2;display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid var(--line2);
+  background:rgba(219,229,239,.06);color:var(--frost1);cursor:pointer;transition:.2s;font-size:16px}
+.say:hover{background:rgba(219,229,239,.16)}
+.say.playing{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink);
+  box-shadow:0 0 0 4px rgba(219,229,239,.14);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(219,229,239,.12)}50%{box-shadow:0 0 0 9px rgba(219,229,239,.03)}}
+
+/* ---------- FORMULA ---------- */
+.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:18px 0}
+.tok{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.8vw,22px);padding:12px 16px;
+  border-radius:12px;border:1px solid var(--line2);background:rgba(17,26,36,.7);white-space:nowrap}
+.tok.stem{background:linear-gradient(180deg,rgba(219,229,239,.14),rgba(127,150,170,.1));color:#eaf1f8}
+.tok.suf{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)}
+.tok.end{border-style:dashed;color:var(--silver)}
+.op{font-family:var(--serif);font-size:22px;color:var(--frost2)}
+.arrow{font-size:22px;color:var(--gold)}
+.formula .tok{opacity:0;transform:translateY(10px) scale(.96);animation:pop .5s forwards}
+.formula.in .t1{animation-delay:.05s}.formula.in .t2{animation-delay:.25s}
+.formula.in .t3{animation-delay:.45s}.formula.in .t4{animation-delay:.65s}
+.formula.in .t5{animation-delay:.85s}.formula.in .t6{animation-delay:1.05s}
+.formula:not(.in) .tok{animation:none;opacity:1;transform:none}
+@keyframes pop{to{opacity:1;transform:none}}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.note b{color:var(--gold)}
+
+/* ---------- TABLES ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.03em;padding:10px 15px;border-radius:11px;
+  border:1px solid var(--line2);background:rgba(15,24,33,.6);color:var(--muted);cursor:pointer;transition:.2s}
+.tab.active{background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219;border-color:transparent}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+caption{caption-side:top;text-align:left;font-family:var(--serif);font-weight:700;color:var(--silver);
+  padding:14px 16px 6px;font-size:16px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:rgba(17,26,36,.9);color:var(--frost2);font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+tbody tr:nth-child(odd){background:rgba(255,255,255,.015)}
+td .pron{color:var(--muted)}
+td.de{font-family:var(--serif);color:#fff;font-size:15px}
+td .end{color:var(--gold);font-weight:700}
+td .say{width:32px;height:32px;min-width:32px;font-size:13px;margin:0}
+.tabpane{display:none}.tabpane.show{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- diagrams ---------- */
+.dia{width:100%;height:auto;display:block}
+.diagram-card{padding:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* self-drawing connector lines (SVG scroll-in) */
+.draw-line{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.dia.in .draw-line{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.draw-line{stroke-dashoffset:0;transition:none}}
+
+/* usage bar chart */
+.chart{margin-top:8px}
+.crow{margin:14px 0}
+.clab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;color:var(--silver)}
+.ctrack{height:16px;border-radius:9px;background:rgba(255,255,255,.05);overflow:hidden;border:1px solid var(--line)}
+.cfill{height:100%;width:0;border-radius:9px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.cfill.perf{background:linear-gradient(90deg,#5f7488,#aebfd0)}
+.cfill.prat{background:linear-gradient(90deg,var(--cream2),var(--cream1))}
+
+/* ---------- flip cards (rude vs polite) ---------- */
+.flipzone{perspective:1200px}
+.flipcard{position:relative;width:100%;min-height:150px;cursor:pointer}
+.flipcard-inner{position:relative;width:100%;height:100%;min-height:150px;transition:transform .7s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d}
+.flipcard.flipped .flipcard-inner{transform:rotateY(180deg)}
+.flipface{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:1px solid var(--line2);
+  padding:18px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.flipface.front{background:rgba(231,145,145,.08)}
+.flipface.back{background:linear-gradient(180deg,rgba(219,229,239,.12),rgba(127,150,170,.08));transform:rotateY(180deg)}
+.fliptag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--frost2);font-weight:800}
+.flipface.front .fliptag{color:var(--bad)}
+.flipface .de{font-family:var(--serif);font-size:clamp(16px,4.6vw,20px);color:#fff}
+.fliphint{font-size:11px;color:var(--muted);text-align:center;margin-top:8px;letter-spacing:.08em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.flipcard-inner{transition:none}}
+
+/* ---------- separable prefix / conditional builder ---------- */
+.prefix-demo{font-family:var(--serif);font-size:clamp(17px,5vw,24px);color:#fff;text-align:center;
+  padding:20px;min-height:70px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.pref{display:inline-block;padding:4px 12px;border-radius:9px;background:linear-gradient(180deg,var(--cream1),var(--cream2));
+  color:var(--cream-ink);transition:transform .7s cubic-bezier(.5,-0.3,.3,1.4),opacity .5s;font-weight:700}
+.prefix-demo.split .pref{transform:translateX(30vw)}
+.slot{opacity:.35;font-style:italic}
+.slot.on{opacity:1;color:var(--gold)}
+
+/* toggle switch present/past unreal */
+.toggle-row{display:flex;justify-content:center;margin-bottom:16px}
+.toggle{display:inline-flex;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:rgba(15,24,33,.6)}
+.toggle button{font-family:var(--sans);font-weight:700;font-size:13px;padding:11px 20px;border:0;background:transparent;
+  color:var(--muted);cursor:pointer;transition:.2s}
+.toggle button.on{background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219}
+.condpane{display:none}
+.condpane.show{display:block;animation:fade .4s}
+
+/* ---------- QUIZ ---------- */
+.quiz{margin-top:8px}
+.q{border-bottom:1px solid var(--line);padding:18px 0}
+.q:last-child{border-bottom:0}
+.q .qq{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.6vw,19px);margin-bottom:12px;color:#fff}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;border:1px solid var(--line2);background:rgba(15,24,33,.6);color:var(--ink);
+  padding:13px 15px;border-radius:11px;cursor:pointer;font-family:var(--sans);font-size:15px;transition:.15s}
+.opt:hover{border-color:var(--frost2);background:rgba(20,32,44,.8)}
+.opt.correct{background:rgba(127,214,166,.14);border-color:var(--good);color:#d9f5e6}
+.opt.wrong{background:rgba(231,145,145,.13);border-color:var(--bad);color:#f6dede}
+.opt:disabled{cursor:default}
+.score{margin-top:18px;text-align:center;font-family:var(--serif);font-size:20px;color:var(--silver);min-height:28px}
+.score b{color:var(--gold)}
+
+/* ---------- conjugator / builder ---------- */
+.selrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+select{font-family:var(--sans);font-weight:600;background:rgba(15,24,33,.9);color:var(--ink);
+  border:1px solid var(--line2);border-radius:11px;padding:12px 14px;font-size:15px;flex:1;min-width:180px}
+.badge{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:20px;
+  border:1px solid var(--line2);color:var(--frost2)}
+.builder-out{margin-top:16px;padding:20px;border-radius:14px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(200,168,105,.08),rgba(17,26,36,.85));text-align:center}
+.builder-out .de{font-family:var(--serif);font-size:clamp(18px,5.2vw,26px);color:#fff;min-height:1.6em}
+.builder-out .ru{color:var(--muted);font-size:14px;margin-top:8px}
+
+/* ---------- outro ---------- */
+.outro{text-align:center;padding:80px 18px}
+.outro .big{font-family:var(--serif);font-weight:900;font-size:clamp(26px,7.5vw,46px);text-transform:uppercase;
+  letter-spacing:.03em;background:linear-gradient(180deg,#f6fafe,#a9b9c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{border-top:1px solid var(--line);padding:34px 18px;text-align:center;color:var(--muted);font-size:13px;position:relative;z-index:3}
+footer .flogo{width:44px;height:44px;margin:0 auto 12px;opacity:.85}
+footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--line2)}
+
+.sectlabel{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.sectlabel .num{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.1em}
+
+/* ---------- signal chips ---------- */
+.chipwords{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.sigword{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;
+  border:1px solid var(--line2);background:rgba(15,24,33,.7);font-family:var(--serif);font-weight:700;
+  color:var(--gold);font-size:14px}
+.sigword span.ru{color:var(--muted);font-weight:400;font-family:var(--sans);font-size:12px}
+
+/* ---------- mistakes panel ---------- */
+.mistake{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.mistake:last-child{border-bottom:0}
+.mistake .no{font-family:var(--serif);font-weight:900;color:var(--bad);font-size:22px;min-width:30px}
+.mistake .txt b{color:#fff}
+.mistake .wrong{color:var(--bad);text-decoration:line-through;opacity:.8}
+.mistake .right{color:var(--good);font-weight:700}
+
+/* ---------- promo / ad section ---------- */
+.promo{background:
+    radial-gradient(700px 400px at 20% 0%, rgba(200,168,105,.08), transparent 60%),
+    linear-gradient(180deg,#070a0f,#0a0e15 40%,#070a0f);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:70px 0}
+.promo-badge{display:inline-block;padding:7px 16px;border-radius:20px;background:rgba(231,145,145,.12);
+  border:1px solid rgba(231,145,145,.35);color:#f3b8b8;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.promo h2.title{background:linear-gradient(180deg,#fff6e2,var(--gold) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.promo-story{max-width:680px;margin:0 auto}
+.feat{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.feat:last-child{border-bottom:0}
+.feat .ico{font-size:22px;min-width:36px;text-align:center}
+.feat b{color:#fff;font-family:var(--serif);font-size:16px}
+.feat p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.gallery{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 18px;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{height:6px}
+.gallery::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+.gcard{scroll-snap-align:center;flex:0 0 78%;max-width:340px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line2);background:var(--panel2);box-shadow:var(--shadow)}
+@media(min-width:640px){.gcard{flex-basis:44%}}
+@media(min-width:980px){.gcard{flex-basis:29%}}
+.gcard img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+.gcap{padding:12px 14px;font-family:var(--serif);font-weight:700;color:var(--silver);font-size:14px}
+.gcap span{display:block;font-family:var(--sans);font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.scrollrow-hint{text-align:center;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--frost2);margin-top:-6px}
+.pricecard{max-width:420px;margin:30px auto 0;text-align:center;border-radius:20px;padding:30px 24px;
+  background:linear-gradient(180deg,rgba(200,168,105,.1),rgba(17,26,36,.9));border:1px solid rgba(200,168,105,.35)}
+.pricecard .was{color:var(--muted);text-decoration:line-through;font-size:16px}
+.pricecard .now{font-family:var(--serif);font-weight:900;font-size:52px;color:#fff;line-height:1}
+.pricecard .now sup{font-size:22px;color:var(--gold)}
+.pricecard .compare{color:var(--muted);font-size:13px;margin-top:8px}
+.promo-ps{max-width:640px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:13px;font-style:italic}
+
+/* toast for TTS unsupported */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;
+  background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:12px 18px;border-radius:12px;
+  font-size:13px;z-index:200;transition:.3s;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* --- mobile grid overflow guard (injected) --- */
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid>*{min-width:0}
+.formula{flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="feathers" id="feathers" aria-hidden="true"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <!-- LOGO -->
+  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Логотип">
+    <g fill="#ffffff">
+      <!-- stars -->
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(64,54) scale(.5)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(134,50) scale(.62)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(160,62) scale(.34)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <path d="M40 46a9 9 0 1 0 3.6 16.2A11 11 0 1 1 40 46z"/>
+    </g>
+    <!-- bird: line-art wings + body -->
+    <g fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- left wing feathers -->
+      <path d="M100 116 Q54 78 16 74"/>
+      <path d="M99 122 Q56 92 26 92"/>
+      <path d="M97 128 Q58 106 38 110"/>
+      <path d="M95 134 Q62 120 50 126"/>
+      <!-- right wing feathers -->
+      <path d="M100 116 Q146 78 184 74"/>
+      <path d="M101 122 Q144 92 174 92"/>
+      <path d="M103 128 Q142 106 162 110"/>
+      <path d="M105 134 Q138 120 150 126"/>
+    </g>
+    <g fill="#ffffff">
+      <!-- head/neck -->
+      <path d="M100 104c-5 0-9 4-9 10 0 5 4 9 9 9s9-4 9-9c0-6-4-10-9-10z"/>
+      <!-- body + tail feathers -->
+      <path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/>
+      <path d="M100 150c-4 8-9 12-15 14 5 1 10-1 15-5 5 4 10 6 15 5-6-2-11-6-15-14z"/>
+    </g>
+  </svg>
+
+  <p class="eyebrow reveal">Немецкий · Уровень B1 · Грамматика без занудства</p>
+  <h1 class="reveal d1">KONJUNKTIV II</h1>
+  <div class="sub reveal d1">вежливая ложь немецкого языка</div>
+  <p class="pitch reveal d2" id="heroType"><b>Именно эта форма</b> просит кофе, врёт про идеальную жизнь и спасает тебя от грубости.</p>
+
+  <div class="meta reveal d3">
+    <div class="chip">формат<b>онлайн-гайд</b></div>
+    <div class="chip">уровень<b>B1</b></div>
+    <div class="chip">на разбор<b>9 минут</b></div>
+  </div>
+
+  <div class="cta reveal d3">
+    <button class="btn btn-cream" onclick="document.getElementById('intro').scrollIntoView()">Разобраться</button>
+    <button class="btn btn-ghost" id="heroPlay">🔊 Слушать вступление</button>
+  </div>
+  <div class="scrollhint">листай вниз ↓</div>
+</header>
+
+<!-- ===================== 01 INTRO (Shyngys narrative) ===================== -->
+<section id="intro">
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">01</span><span class="eyebrow">С чего всё началось</span></div>
+    <h2 class="title reveal">Как я нахамил официанту в Вене</h2>
+    <div class="panel tilt stack reveal d1" style="max-width:720px">
+      <p class="beat">Заказывал кофе. Сказал прямо: <span style="color:#fff">«Ich will einen Kaffee.»</span></p>
+      <p class="beat dim">Официант посмотрел на меня, как на человека, который только что попросил денег в долг тоном приказа.</p>
+      <p class="beat">Потому что «ich will» — это не просьба. Это требование. Так говорят дети и диктаторы.</p>
+      <p class="beat pow">Через неделю я сказал: «Ich hätte gern einen Kaffee.» И мир стал добрее.</p>
+      <p class="beat dim">Тот же кофе. Тот же я. Но глагол взял и соврал — вежливо, аккуратно, будто бы я вовсе не требую, а просто мечтаю вслух.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 02 WHAT IS IT ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">02</span><span class="eyebrow">Что это вообще</span></div>
+    <h2 class="title reveal">Режим «как будто»</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Konjunktiv II — это когда немецкий врёт. Вежливо, красиво, по правилам.</p>
+        <p class="beat dim">Не «я хочу», а «я бы хотел». Не «дай», а «не мог бы ты дать». Не «это так», а «как будто это так».</p>
+        <p class="beat">Реальность отходит в сторону. На сцену выходит гипотеза, желание, вежливость.</p>
+        <p class="beat pow">Это грамматический костюм для всего, что не является фактом.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de">Ich <span class="hl">will</span> einen Kaffee.</span>
+          <button class="say" data-say="Ich will einen Kaffee." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">Я хочу кофе. — звучит как приказ.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de">Ich <span class="hl">hätte gern</span> einen Kaffee.</span>
+          <button class="say" data-say="Ich hätte gern einen Kaffee." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">Я бы хотел кофе. — Konjunktiv II, звучит по-человечески.</span>
+        </div>
+        <p class="note">Один и тот же кофе. <b>Разная вежливость.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 DIAGRAM: usage contexts ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">03</span><span class="eyebrow">Диаграмма · где живёт Konjunktiv II</span></div>
+    <h2 class="title reveal">Четыре адреса вежливой лжи</h2>
+    <div class="panel tilt diagram-card reveal d1">
+      <div class="chart" id="usageChart">
+        <div class="crow">
+          <div class="clab"><span>☕ Вежливые просьбы</span><span class="cnum">кафе, магазины, офисы</span></div>
+          <div class="ctrack"><div class="cfill perf" data-w="92"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>🌫️ Нереальные условия</span><span class="cnum">Wenn-предложения</span></div>
+          <div class="ctrack"><div class="cfill prat" data-w="80"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>✨ Желания</span><span class="cnum">Ich wünschte…</span></div>
+          <div class="ctrack"><div class="cfill perf" data-w="55"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>🧭 Советы</span><span class="cnum">an deiner Stelle…</span></div>
+          <div class="ctrack"><div class="cfill prat" data-w="68"></div></div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:linear-gradient(90deg,#5f7488,#aebfd0)"></span>прямое обращение</span>
+        <span><span class="dot" style="background:linear-gradient(90deg,var(--cream2),var(--cream1))"></span>гипотеза / мнение</span>
+      </div>
+      <p class="note" style="margin-top:14px">Запомни главное: <b>«hätte gern»</b> и <b>«könnten Sie»</b> — это то, что ты услышишь чаще всего вживую.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 04 FORMULA: würde + Infinitiv ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">04</span><span class="eyebrow">Формула · ленивый способ</span></div>
+    <h2 class="title reveal">Würde + Infinitiv. Работает почти всегда</h2>
+    <p class="lead reveal d1">Самый простой путь в Konjunktiv II. Берёшь würde, прикручиваешь инфинитив в конец — и готово. Подходит почти к любому глаголу.</p>
+
+    <div class="panel tilt reveal d2" style="margin-top:20px">
+      <div class="formula" id="f1">
+        <span class="tok stem t1">würde</span>
+        <span class="op t2">+</span>
+        <span class="tok end t3">Subjekt …</span>
+        <span class="op t4">+</span>
+        <span class="tok suf t5">Infinitiv</span>
+      </div>
+      <p class="note">Инфинитив всегда уезжает в <b>конец предложения</b>. Так работает немецкий с рамочной конструкцией.</p>
+    </div>
+
+    <div class="grid c2" style="margin-top:16px">
+      <div class="panel tilt reveal d1">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich <span class="hl">würde</span> das <span class="hl">machen</span>.</span>
+          <button class="say" data-say="Ich würde das machen." data-lang="de-DE">▶</button>
+          <span class="ru">Я бы это сделал.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Er <span class="hl">würde</span> gern <span class="hl">kommen</span>.</span>
+          <button class="say" data-say="Er würde gern kommen." data-lang="de-DE">▶</button>
+          <span class="ru">Он бы с радостью пришёл.</span>
+        </div>
+      </div>
+      <div class="panel tilt reveal d2">
+        <p class="beat pow" style="font-size:18px">Ленивый способ, который работает почти на всё.</p>
+        <p class="beat dim">Одна формула — сотни глаголов. Не нужно помнить особые формы. Просто würde плюс инфинитив в конце.</p>
+        <p class="beat">Есть только пять исключений, которые не любят эту лень. Их — следующая глава.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 FORMULA: real K2 (Präteritum-Stamm + Umlaut + Endung) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">05</span><span class="eyebrow">Формула · настоящий Konjunktiv II</span></div>
+    <h2 class="title reveal">Пятеро, кому лень не положена</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">sein, haben, модальные глаголы, werden и пара сильных вроде wissen — они игнорируют würde.</p>
+        <p class="beat dim">У них есть собственная, «настоящая» форма Konjunktiv II. Носители используют именно её — даже в устной речи.</p>
+        <p class="beat pow">Формула проста, если знать секрет: бери Präteritum, добавь умлаут, если есть гласная a/o/u.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="formula" id="f2">
+          <span class="tok t1" style="background:rgba(17,26,36,.7)">Präteritum-Stamm</span>
+          <span class="op t2">+</span>
+          <span class="tok suf t3">Umlaut</span>
+          <span class="op t4">+</span>
+          <span class="tok end t5">Endung</span>
+        </div>
+        <p class="note">a→ä, o→ö, u→ü — <b>если гласная вообще есть.</b> Дальше окончания как у слабых глаголов: -e, -est, -e, -en, -et, -en.</p>
+      </div>
+    </div>
+
+    <div class="panel tilt reveal d1" style="margin-top:16px">
+      <div class="formula" id="f3">
+        <span class="tok t1" style="background:rgba(17,26,36,.7)">sein → war</span>
+        <span class="arrow t2">→</span>
+        <span class="tok stem t3">w</span>
+        <span class="op t4">+</span>
+        <span class="tok suf t5" style="background:linear-gradient(180deg,#f6e7b0,#d9c07a)">ä</span>
+        <span class="tok suf t5">re</span>
+        <span class="arrow t6">→</span>
+        <span class="tok t6" style="background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219">wäre</span>
+      </div>
+      <div class="ex" style="margin-top:8px">
+        <span class="flag">🇩🇪</span><span class="de">Ich <span class="hl">wäre</span> gern reich.</span>
+        <button class="say" data-say="Ich wäre gern reich." data-lang="de-DE">▶</button>
+        <span class="ru">Я бы хотел быть богатым.</span>
+      </div>
+      <p class="note" style="margin-top:10px">Похожий фокус с haben: <b>hatte → hätte</b>. Одна буква с точками меняет весь смысл фразы.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 06 CHEAT SHEET: modal K2 forms ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">06</span><span class="eyebrow">Шпаргалка · модальные и не только</span></div>
+    <h2 class="title reveal">Не всем положен умлаут</h2>
+    <div class="panel tilt reveal d1">
+      <div class="tblwrap"><table>
+        <caption>Главные формы Konjunktiv II наизусть</caption>
+        <thead><tr><th>Infinitiv</th><th>Präteritum</th><th>Konjunktiv II</th><th>Комментарий</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="de">sein</td><td class="de">war</td><td class="de"><span class="end">wäre</span></td><td class="pron">умлаут есть</td><td><button class="say" data-say="ich wäre" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">haben</td><td class="de">hatte</td><td class="de"><span class="end">hätte</span></td><td class="pron">умлаут есть</td><td><button class="say" data-say="ich hätte" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">werden</td><td class="de">wurde</td><td class="de"><span class="end">würde</span></td><td class="pron">умлаут есть</td><td><button class="say" data-say="ich würde" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">können</td><td class="de">konnte</td><td class="de"><span class="end">könnte</span></td><td class="pron">умлаут есть</td><td><button class="say" data-say="ich könnte" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">müssen</td><td class="de">musste</td><td class="de"><span class="end">müsste</span></td><td class="pron">умлаут есть</td><td><button class="say" data-say="ich müsste" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">dürfen</td><td class="de">durfte</td><td class="de"><span class="end">dürfte</span></td><td class="pron">умлаут есть</td><td><button class="say" data-say="ich dürfte" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">mögen</td><td class="de">mochte</td><td class="de"><span class="end">möchte</span></td><td class="pron">умлаут есть</td><td><button class="say" data-say="ich möchte" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">wissen</td><td class="de">wusste</td><td class="de"><span class="end">wüsste</span></td><td class="pron">умлаут есть</td><td><button class="say" data-say="ich wüsste" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">sollen</td><td class="de">sollte</td><td class="de"><span class="end">sollte</span></td><td class="pron">гласной o/u нет — умлаут некуда ставить</td><td><button class="say" data-say="ich sollte" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">wollen</td><td class="de">wollte</td><td class="de"><span class="end">wollte</span></td><td class="pron">форма та же, что в Präteritum</td><td><button class="say" data-say="ich wollte" data-lang="de-DE">▶</button></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">sollen и wollen — сироты без умлаута. У них уже нет a/o/u, за которую можно зацепить точки. Форма Konjunktiv II выглядит один в один как Präteritum. Различает их только контекст.</p>
+    </div>
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <p class="beat pow" style="font-size:18px">Практический вывод — тот самый чит-код.</p>
+      <p class="beat dim">В разговорном немецком würde+Infinitiv используют почти для всего. Кроме sein, haben и модальных — там всегда берут настоящую форму Konjunktiv II, даже когда лень.</p>
+      <p class="beat">Скажешь «ich würde reich sein» — поймут. Но носитель скажет «ich wäre reich». Учи это как рефлекс.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 07 CONJUGATION TABLES (tabbed) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">07</span><span class="eyebrow">Таблицы спряжения · с озвучкой</span></div>
+    <h2 class="title reveal">Полное спряжение под рукой</h2>
+    <p class="lead reveal d1">Жми ▶ у любой формы — услышишь, как звучит. Окончания подсвечены золотом.</p>
+
+    <div class="panel tilt reveal d2" style="margin-top:18px">
+      <div class="tabs" id="tblTabs">
+        <button class="tab active" data-p="sein">sein</button>
+        <button class="tab" data-p="haben">haben</button>
+        <button class="tab" data-p="koennen">können</button>
+        <button class="tab" data-p="muessen">müssen</button>
+        <button class="tab" data-p="wuerde">würde · machen</button>
+      </div>
+
+      <div class="tabpane show" data-pane="sein">
+        <div class="tblwrap"><table>
+          <caption>sein (быть) — Konjunktiv II · wäre</caption>
+          <thead><tr><th>Лицо</th><th>Konjunktiv II</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de">w<span class="end">äre</span></td><td class="pron">я был бы</td><td><button class="say" data-say="ich wäre" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de">w<span class="end">ärst</span></td><td class="pron">ты был бы</td><td><button class="say" data-say="du wärst" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de">w<span class="end">äre</span></td><td class="pron">он был бы</td><td><button class="say" data-say="er wäre" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de">w<span class="end">ären</span></td><td class="pron">мы были бы</td><td><button class="say" data-say="wir wären" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de">w<span class="end">ärt</span></td><td class="pron">вы были бы</td><td><button class="say" data-say="ihr wärt" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de">w<span class="end">ären</span></td><td class="pron">они были бы</td><td><button class="say" data-say="sie wären" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="tabpane" data-pane="haben">
+        <div class="tblwrap"><table>
+          <caption>haben (иметь) — Konjunktiv II · hätte</caption>
+          <thead><tr><th>Лицо</th><th>Konjunktiv II</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de">h<span class="end">ätte</span></td><td class="pron">у меня было бы</td><td><button class="say" data-say="ich hätte" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de">h<span class="end">ättest</span></td><td class="pron">у тебя было бы</td><td><button class="say" data-say="du hättest" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de">h<span class="end">ätte</span></td><td class="pron">у него было бы</td><td><button class="say" data-say="er hätte" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de">h<span class="end">ätten</span></td><td class="pron">у нас было бы</td><td><button class="say" data-say="wir hätten" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de">h<span class="end">ättet</span></td><td class="pron">у вас было бы</td><td><button class="say" data-say="ihr hättet" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de">h<span class="end">ätten</span></td><td class="pron">у них было бы</td><td><button class="say" data-say="sie hätten" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="tabpane" data-pane="koennen">
+        <div class="tblwrap"><table>
+          <caption>können (мочь) — Konjunktiv II · könnte</caption>
+          <thead><tr><th>Лицо</th><th>Konjunktiv II</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de">k<span class="end">önnte</span></td><td class="pron">я мог бы</td><td><button class="say" data-say="ich könnte" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de">k<span class="end">önntest</span></td><td class="pron">ты мог бы</td><td><button class="say" data-say="du könntest" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de">k<span class="end">önnte</span></td><td class="pron">он мог бы</td><td><button class="say" data-say="er könnte" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de">k<span class="end">önnten</span></td><td class="pron">мы могли бы</td><td><button class="say" data-say="wir könnten" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de">k<span class="end">önntet</span></td><td class="pron">вы могли бы</td><td><button class="say" data-say="ihr könntet" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de">k<span class="end">önnten</span></td><td class="pron">они могли бы</td><td><button class="say" data-say="sie könnten" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Именно эта форма стоит за «Könnten Sie mir helfen?» — вежливейшая просьба о помощи.</p>
+      </div>
+
+      <div class="tabpane" data-pane="muessen">
+        <div class="tblwrap"><table>
+          <caption>müssen (быть должным) — Konjunktiv II · müsste</caption>
+          <thead><tr><th>Лицо</th><th>Konjunktiv II</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de">m<span class="end">üsste</span></td><td class="pron">мне пришлось бы</td><td><button class="say" data-say="ich müsste" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de">m<span class="end">üsstest</span></td><td class="pron">тебе пришлось бы</td><td><button class="say" data-say="du müsstest" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de">m<span class="end">üsste</span></td><td class="pron">ему пришлось бы</td><td><button class="say" data-say="er müsste" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de">m<span class="end">üssten</span></td><td class="pron">нам пришлось бы</td><td><button class="say" data-say="wir müssten" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de">m<span class="end">üsstet</span></td><td class="pron">вам пришлось бы</td><td><button class="say" data-say="ihr müsstet" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de">m<span class="end">üssten</span></td><td class="pron">им пришлось бы</td><td><button class="say" data-say="sie müssten" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="tabpane" data-pane="wuerde">
+        <div class="tblwrap"><table>
+          <caption>würde + machen (делать) — ленивый способ для почти всех глаголов</caption>
+          <thead><tr><th>Лицо</th><th>würde</th><th>Infinitiv</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de">würde</td><td class="de">machen</td><td><button class="say" data-say="ich würde machen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de">würde<span class="end">st</span></td><td class="de">machen</td><td><button class="say" data-say="du würdest machen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de">würde</td><td class="de">machen</td><td><button class="say" data-say="er würde machen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de">würde<span class="end">n</span></td><td class="de">machen</td><td><button class="say" data-say="wir würden machen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de">würde<span class="end">t</span></td><td class="de">machen</td><td><button class="say" data-say="ihr würdet machen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de">würde<span class="end">n</span></td><td class="de">machen</td><td><button class="say" data-say="sie würden machen" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Инфинитив не спрягается. Спрягается только würde. Инфинитив просто ждёт в конце предложения.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 08 UNREAL CONDITIONALS: present vs past toggle ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">08</span><span class="eyebrow">Интерактив · нереальные условия</span></div>
+    <h2 class="title reveal">Wenn, которого не было</h2>
+    <p class="lead reveal d1">Одна и та же мысль — «если бы у меня было время» — звучит по-разному в настоящем и в прошлом. Переключи и сравни.</p>
+
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <div class="toggle-row">
+        <div class="toggle" id="condToggle">
+          <button class="on" data-c="present">Настоящее · Gegenwart</button>
+          <button data-c="past">Прошлое · Vergangenheit</button>
+        </div>
+      </div>
+
+      <div class="condpane show" data-cond="present">
+        <div class="formula">
+          <span class="tok t1" style="background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)">Wenn + Subjekt … K2-Verb</span>
+          <span class="op t2">,</span>
+          <span class="tok stem t3">würde/K2</span>
+          <span class="op t4">+</span>
+          <span class="tok end t5">Subjekt … Infinitiv</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Wenn ich Zeit <span class="hl">hätte</span>, <span class="hl">würde</span> ich reisen.</span>
+          <button class="say" data-say="Wenn ich Zeit hätte, würde ich reisen." data-lang="de-DE">▶</button>
+          <span class="ru">Если бы у меня было время, я бы путешествовал.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Wenn ich Geld <span class="hl">hätte</span>, <span class="hl">würde</span> ich ein Auto kaufen.</span>
+          <button class="say" data-say="Wenn ich Geld hätte, würde ich ein Auto kaufen." data-lang="de-DE">▶</button>
+          <span class="ru">Если бы у меня были деньги, я бы купил машину.</span>
+        </div>
+        <p class="note">Глагол в Nebensatz (после wenn) уходит в <b>конец</b>. В Hauptsatz — <b>инверсия</b>: сначала глагол, потом подлежащее.</p>
+      </div>
+
+      <div class="condpane" data-cond="past">
+        <div class="formula">
+          <span class="tok t1" style="background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)">Wenn + Subjekt … hätte/wäre</span>
+          <span class="op t2">,</span>
+          <span class="tok stem t3">hätte/wäre</span>
+          <span class="op t4">+</span>
+          <span class="tok end t5">Subjekt … Partizip II</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Wenn er das gewusst <span class="hl">hätte</span>, <span class="hl">wäre</span> er nicht gekommen.</span>
+          <button class="say" data-say="Wenn er das gewusst hätte, wäre er nicht gekommen." data-lang="de-DE">▶</button>
+          <span class="ru">Если бы он это знал, он бы не пришёл.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Wenn ich früher aufgestanden <span class="hl">wäre</span>, <span class="hl">hätte</span> ich den Bus nicht verpasst.</span>
+          <button class="say" data-say="Wenn ich früher aufgestanden wäre, hätte ich den Bus nicht verpasst." data-lang="de-DE">▶</button>
+          <span class="ru">Если бы я встал раньше, я бы не опоздал на автобус.</span>
+        </div>
+        <p class="note">Konjunktiv II der Vergangenheit — это <b>hätte/wäre + Partizip II</b>. Обычный K2 говорит о том, чего нет. Этот — о том, чего уже не изменить.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 09 SVG DIAGRAM: conditional sentence structure (self-drawing) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">09</span><span class="eyebrow">Диаграмма · анатомия Wenn-предложения</span></div>
+    <h2 class="title reveal">Как склеены две половины</h2>
+    <div class="panel tilt diagram-card reveal d1">
+      <svg class="dia" id="condDia" viewBox="0 0 680 300" role="img" aria-label="Схема нереального условного предложения">
+        <defs>
+          <linearGradient id="gFrost2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dbe5ef"/><stop offset="1" stop-color="#7f96aa"/></linearGradient>
+          <linearGradient id="gCream2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#efe8d6"/><stop offset="1" stop-color="#d5c8a6"/></linearGradient>
+          <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c8a869"/></marker>
+        </defs>
+        <!-- Nebensatz box -->
+        <rect x="20" y="30" width="300" height="90" rx="14" fill="url(#gCream2)"/>
+        <text x="170" y="60" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="17" fill="#20262e">Wenn ich Zeit hätte</text>
+        <text x="170" y="84" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#3a4048">Nebensatz · глагол в конце</text>
+        <text x="170" y="104" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#5a5138">если бы у меня было время</text>
+
+        <!-- Hauptsatz box -->
+        <rect x="360" y="30" width="300" height="90" rx="14" fill="url(#gFrost2)"/>
+        <text x="510" y="60" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="17" fill="#0b1219">würde ich reisen</text>
+        <text x="510" y="84" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#22303c">Hauptsatz · инверсия</text>
+        <text x="510" y="104" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#22303c">я бы путешествовал</text>
+
+        <!-- connecting arrow drawn on scroll -->
+        <path class="draw-line" d="M320 75 L360 75" stroke="#c8a869" stroke-width="3" fill="none" marker-end="url(#ar2)"/>
+
+        <!-- comma marker -->
+        <circle class="draw-line" cx="340" cy="75" r="5" fill="#c8a869" stroke-dasharray="40" stroke-dashoffset="40"/>
+
+        <!-- labels below -->
+        <g font-family="Manrope,sans-serif" font-size="13" fill="#93a1b0">
+          <path class="draw-line" d="M170 130 L170 190" stroke="#7f96aa" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+          <path class="draw-line" d="M510 130 L510 190" stroke="#7f96aa" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+          <rect x="70" y="196" width="200" height="60" rx="10" fill="#0e1620" stroke="#2a3a49"/>
+          <text x="170" y="220" text-anchor="middle" fill="#dbe5ef" font-weight="700">Verb-final</text>
+          <text x="170" y="240" text-anchor="middle" fill="#93a1b0" font-size="11">спрягаемый глагол — последний</text>
+          <rect x="410" y="196" width="200" height="60" rx="10" fill="#0e1620" stroke="#2a3a49"/>
+          <text x="510" y="220" text-anchor="middle" fill="#dbe5ef" font-weight="700">Verb-second</text>
+          <text x="510" y="240" text-anchor="middle" fill="#93a1b0" font-size="11">глагол сразу после запятой</text>
+        </g>
+        <text x="340" y="285" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="13" fill="#c8a869">две половины, одна гипотеза</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 10 POLITENESS PHRASEBOOK (flip cards) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">10</span><span class="eyebrow">Разговорник · вежливость</span></div>
+    <h2 class="title reveal">Грубая версия vs Konjunktiv II</h2>
+    <p class="lead reveal d1">Жми на карточку. Слева — как звучит прямое требование. Справа — как звучит воспитанный человек.</p>
+
+    <div class="grid c2 flipzone" style="margin-top:18px">
+      <div class="flipcard reveal d1" data-de-front="Ich will einen Kaffee." data-de-back="Ich hätte gern einen Kaffee.">
+        <div class="flipcard-inner">
+          <div class="flipface front">
+            <span class="fliptag">Грубо</span>
+            <span class="de">Ich will einen Kaffee.</span>
+            <span style="color:var(--muted);font-size:13px">Я хочу кофе. — звучит как приказ официанту.</span>
+          </div>
+          <div class="flipface back">
+            <span class="fliptag" style="color:var(--gold)">Konjunktiv II</span>
+            <span class="de">Ich hätte gern einen Kaffee.</span>
+            <span style="color:var(--muted);font-size:13px">Я бы хотел кофе. — стандартная вежливая формула заказа.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flipcard reveal d2" data-de-front="Hilf mir!" data-de-back="Könnten Sie mir helfen?">
+        <div class="flipcard-inner">
+          <div class="flipface front">
+            <span class="fliptag">Грубо</span>
+            <span class="de">Hilf mir!</span>
+            <span style="color:var(--muted);font-size:13px">Помоги мне! — императив без манер.</span>
+          </div>
+          <div class="flipface back">
+            <span class="fliptag" style="color:var(--gold)">Konjunktiv II</span>
+            <span class="de">Könnten Sie mir helfen?</span>
+            <span style="color:var(--muted);font-size:13px">Не могли бы вы мне помочь? — вежливая просьба на Sie.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flipcard reveal d1" data-de-front="Wiederhol das!" data-de-back="Würden Sie das bitte wiederholen?">
+        <div class="flipcard-inner">
+          <div class="flipface front">
+            <span class="fliptag">Грубо</span>
+            <span class="de">Wiederhol das!</span>
+            <span style="color:var(--muted);font-size:13px">Повтори это! — годится разве что для сержанта.</span>
+          </div>
+          <div class="flipface back">
+            <span class="fliptag" style="color:var(--gold)">Konjunktiv II</span>
+            <span class="de">Würden Sie das bitte wiederholen?</span>
+            <span style="color:var(--muted);font-size:13px">Не могли бы вы это повторить? — würde-форма для просьбы.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flipcard reveal d2" data-de-front="Ich störe kurz." data-de-back="Dürfte ich kurz stören?">
+        <div class="flipcard-inner">
+          <div class="flipface front">
+            <span class="fliptag">Грубо</span>
+            <span class="de">Ich störe kurz.</span>
+            <span style="color:var(--muted);font-size:13px">Я тебя ненадолго побеспокою. — звучит как констатация факта.</span>
+          </div>
+          <div class="flipface back">
+            <span class="fliptag" style="color:var(--gold)">Konjunktiv II</span>
+            <span class="de">Dürfte ich kurz stören?</span>
+            <span style="color:var(--muted);font-size:13px">Могу ли я вас ненадолго побеспокоить? — dürfen в K2, максимум вежливости.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="fliphint">нажми на карточку, чтобы перевернуть</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 11 WÜNSCHE (wishes) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">11</span><span class="eyebrow">Желания</span></div>
+    <h2 class="title reveal">Ich wünschte… — мечтать по-немецки</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Wünsche — это когда ты не просишь и не гипотезируешь, а просто вздыхаешь о том, чего нет.</p>
+        <p class="beat dim">Формула та же: hätte, wäre, würde. Но появляется частичка-усилитель — <b>doch</b>.</p>
+        <p class="beat">doch в желании — это тот самый вздох. «Если бы только…»</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich <span class="hl">wünschte</span>, ich hätte mehr Zeit.</span>
+          <button class="say" data-say="Ich wünschte, ich hätte mehr Zeit." data-lang="de-DE">▶</button>
+          <span class="ru">Хотел бы я, чтобы у меня было больше времени.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Wenn ich <span class="hl">doch</span> reich wäre!</span>
+          <button class="say" data-say="Wenn ich doch reich wäre!" data-lang="de-DE">▶</button>
+          <span class="ru">Если бы только я был богат!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 RATSCHLÄGE (advice) + sollte reveal ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">12</span><span class="eyebrow">Разоблачение · sollte</span></div>
+    <h2 class="title reveal">sollte — тайный агент Konjunktiv II</h2>
+    <div class="panel tilt stack reveal d1">
+      <p class="beat">Ты наверняка уже говорил «du solltest mehr schlafen» — и не знал, что это Konjunktiv II.</p>
+      <p class="beat dim">sollte не имеет умлаута, не выглядит экзотично, притворяется обычным словом. А на деле — чистейший субъюнктив совета.</p>
+      <p class="beat pow">Каждый раз, когда ты советуешь через «sollte», ты уже говоришь на Konjunktiv II. Поздравляю, ты справился раньше, чем узнал правило.</p>
+    </div>
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">An deiner Stelle <span class="hl">würde</span> ich das nicht machen.</span>
+        <button class="say" data-say="An deiner Stelle würde ich das nicht machen." data-lang="de-DE">▶</button>
+        <span class="ru">На твоём месте я бы этого не делал.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Du <span class="hl">solltest</span> mehr schlafen.</span>
+        <button class="say" data-say="Du solltest mehr schlafen." data-lang="de-DE">▶</button>
+        <span class="ru">Тебе стоило бы больше спать. — sollte как совет, это K2.</span>
+      </div>
+      <p class="note">Осторожно: <b>sollte</b> может значить и «должен был» (пересказ чужого поручения, почти Präteritum по смыслу). Совет или пересказ — решает только контекст.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 13 SIGNAL WORDS ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">13</span><span class="eyebrow">Словарь · сигнальные слова</span></div>
+    <h2 class="title reveal">Слова, которые зовут Konjunktiv II</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Есть слова-вышибалы. Заходят в предложение — и сразу требуют вежливой лжи.</p>
+        <p class="beat dim">Учуял такое слово — жди wäre, hätte или würde где-то рядом.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="chipwords">
+          <span class="sigword">wenn <span class="ru">если (бы)</span></span>
+          <span class="sigword">als ob <span class="ru">как будто</span></span>
+          <span class="sigword">wenn doch <span class="ru">если бы только</span></span>
+          <span class="sigword">an deiner Stelle <span class="ru">на твоём месте</span></span>
+          <span class="sigword">fast, beinahe <span class="ru">чуть не</span></span>
+          <span class="sigword">könnte, würde <span class="ru">маркеры-глаголы</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="panel tilt reveal d1" style="margin-top:16px">
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Er tut so, <span class="hl">als ob</span> er alles wüsste.</span>
+        <button class="say" data-say="Er tut so, als ob er alles wüsste." data-lang="de-DE">▶</button>
+        <span class="ru">Он ведёт себя так, как будто всё знает.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich wäre <span class="hl">fast</span> gestürzt.</span>
+        <button class="say" data-say="Ich wäre fast gestürzt." data-lang="de-DE">▶</button>
+        <span class="ru">Я чуть не упал. — событие не случилось, но было близко.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 14 MISTAKES ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">14</span><span class="eyebrow">Ловушки</span></div>
+    <h2 class="title reveal">Тут спотыкаются почти все</h2>
+    <div class="panel tilt reveal d1" style="margin-top:16px">
+      <div class="mistake">
+        <span class="no">01</span>
+        <div class="txt"><b>Лепят würde к sein и haben.</b><br>
+        <span class="wrong">ich würde froh sein, wenn…</span> — разговорно прокатит, но звучит как костыль.<br>
+        <span class="right">ich wäre froh, wenn…</span> — носители почти всегда берут настоящую форму K2 для sein и haben.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">02</span>
+        <div class="txt"><b>Забывают умлаут — и меняют смысл целиком.</b><br>
+        <span class="wrong">ich hatte Zeit</span> (Präteritum, «у меня было время» — факт).<br>
+        <span class="right">ich hätte Zeit</span> (Konjunktiv II, «у меня было бы время» — гипотеза). Одна точка над «а» — и предложение врёт по-другому.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">03</span>
+        <div class="txt"><b>Путают порядок слов в Wenn-предложении.</b><br>
+        <span class="wrong">Wenn ich hätte Zeit, ich würde reisen</span> — глагол не туда убежал.<br>
+        <span class="right">Wenn ich Zeit hätte, würde ich reisen</span> — в Nebensatz глагол в конце, в Hauptsatz — сразу после запятой.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">04</span>
+        <div class="txt"><b>Путают sollte-совет и sollte-пересказ.</b><br>
+        Форма одна и та же, смысл разный: «должен был» (пересказ чужого поручения) vs «стоило бы» (совет, Konjunktiv II).<br>
+        <span class="right">Только контекст</span> решает, что перед тобой. Слушай, что вокруг.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 15 CONDITIONAL BUILDER ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">15</span><span class="eyebrow">Тренажёр · конструктор условий</span></div>
+    <h2 class="title reveal">Собери своё Wenn-предложение</h2>
+    <p class="lead reveal d1">Выбери условие и мечту — получишь готовое нереальное предложение с переводом.</p>
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <div class="selrow">
+        <select id="condSel"></select>
+        <select id="wishSel"></select>
+      </div>
+      <div class="builder-out">
+        <div class="de" id="builderDe">—</div>
+        <div class="ru" id="builderRu">выбери условие и желание сверху</div>
+        <div class="cta" style="margin-top:14px;justify-content:center">
+          <button class="say" id="builderSay" data-say="" data-lang="de-DE" style="margin:0">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 16 QUIZ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">16</span><span class="eyebrow">Проверка · мини-квиз</span></div>
+    <h2 class="title reveal">Проверь себя. Без пощады</h2>
+    <div class="panel tilt quiz reveal d1" id="quiz" style="margin-top:16px"></div>
+    <div class="score" id="score"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 17 OUTRO ===================== -->
+<section class="outro">
+  <div class="wrap">
+    <p class="eyebrow reveal">Итог</p>
+    <p class="big reveal d1">Konjunktiv II — костюм вежливости и гипотезы</p>
+    <div class="panel tilt stack reveal d2" style="max-width:640px;margin:22px auto 0;text-align:left">
+      <p class="beat">würde + Infinitiv — ленивый способ, работает почти для всех глаголов.</p>
+      <p class="beat">sein, haben, модальные — используй настоящую форму: wäre, hätte, könnte, müsste.</p>
+      <p class="beat">Wenn-предложения — гипотеза в настоящем через hätte/würde, в прошлом через hätte/wäre + Partizip II.</p>
+      <p class="beat pow">Хочешь звучать вежливо — просто научись врать грамматически правильно.</p>
+      <p class="beat dim">Сказал «Ich hätte gern einen Kaffee» — считай, сдал экзамен на воспитанность.</p>
+    </div>
+    <div class="cta" style="justify-content:center">
+      <button class="btn btn-cream" id="outroPlay">🔊 Слушать итог</button>
+      <button class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ В начало</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROMO / AD ===================== -->
+<section class="promo">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="promo-badge">Личная история</span>
+      <h2 class="title" style="margin-top:14px">Учебник врал. Улица — нет</h2>
+    </div>
+
+    <div class="panel stack promo-story reveal d1" style="margin-top:22px">
+      <p class="beat">У меня была проблема. Я открывал учебник по немецкому и хотел плакать.</p>
+      <p class="beat dim">Там было про «Меня зовут Ганс» и «Стол стоит». А потом я выходил на улицу в Вене, и меня разматывала реальность.</p>
+      <p class="beat">Потому что в жизни тебе нужно не столы описывать, а ругаться в JobCenter, вызывать скорую и объяснять сантехнику, почему из трубы течёт говно.</p>
+      <p class="beat pow">У большинства в голове каша. Куча приложений, сохранённых картинок, открытых вкладок. Толку ноль. Ты всё равно мычишь.</p>
+    </div>
+
+    <div class="panel stack promo-story reveal d2" style="margin-top:16px">
+      <p class="beat">Мы с командой психанули и собрали Платформу в Notion.</p>
+      <p class="beat dim">Это не просто «курсик». Это система, чтобы выжить и заговорить.</p>
+    </div>
+
+    <div class="panel reveal d2" style="margin-top:16px;max-width:680px;margin-left:auto;margin-right:auto">
+      <div class="feat">
+        <div class="ico">📚</div>
+        <div><b>310+ гайдов (A0–C1)</b><p>Как этот, про Konjunktiv II. Без академической духоты. Правило → как юзать, чтобы не звучать роботом.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🤖</div>
+        <div><b>Реальная жизнь, а не учебник</b><p>Симуляторы: переписываешься и говоришь с ИИ, который играет сотрудника банка или диспетчера скорой. Тупишь — он не поймёт. Всё как в жизни.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">📊</div>
+        <div><b>Умный трекер</b><p>Платформа сама пинает тебя, что учить дальше. The Wheel показывает, где ты реально проседаешь.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🗣️</div>
+        <div><b>2500+ слов с озвучкой</b><p>Те, что реально используют немцы. Не те, что пылились в словарях Гёте.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🎬</div>
+        <div><b>Фильмы и книги — уже отсортированы</b><p>Чтобы ты не смотрел «Свинку Пеппу», если у тебя уже B2.</p></div>
+      </div>
+    </div>
+
+    <!-- gallery of real platform screenshots -->
+    <p class="eyebrow center reveal" style="margin-top:40px">Как это выглядит изнутри</p>
+    <div class="gallery reveal d1" id="promoGallery">
+      <div class="gcard">
+        <img src="../assets/platform-dashboard.jpg" alt="Главная страница платформы Stellas Deutsch с подборкой ресурсов" loading="lazy">
+        <div class="gcap">Главная страница <span>Ютуб, мультфильмы, книги, подкасты — всё по уровню</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-wheel.jpg" alt="Диаграмма The Wheel — распределение времени по аспектам" loading="lazy">
+        <div class="gcap">The Wheel <span>Видно, во что реально уходит время — а во что нет</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-flashcards.jpg" alt="Флешкарты и система интервальных повторений слов" loading="lazy">
+        <div class="gcap">Флешкарты + интервалы <span>2500+ слов от A1 до C1, с переводом и повторением</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-habits.jpg" alt="Трекер привычек: чтение, слушание, разговорная практика" loading="lazy">
+        <div class="gcap">Трекер привычек <span>Чтение, слушание, письмо — стрик считается сам</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-grammar.jpg" alt="Раздел Грамматика со списком тем от A0 до C1" loading="lazy">
+        <div class="gcap">Грамматика целиком <span>От алфавита до Konjunktiv II — по уровням, без пропусков</span></div>
+      </div>
+    </div>
+    <p class="scrollrow-hint">листай карточки →</p>
+
+    <div class="pricecard reveal d2">
+      <div class="was">50 €</div>
+      <div class="now">30<sup>€</sup></div>
+      <div class="compare">Это 4 донера в Берлине. Или один коктейль в модном баре.<br>Донер ты съешь и забудешь. Платформа сэкономит годы позора и тысячи евро на репетиторах.</div>
+      <div class="cta" style="justify-content:center;margin-top:20px">
+        <a class="btn btn-cream" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Забрать систему</a>
+      </div>
+    </div>
+
+    <p class="promo-ps reveal">P.S. Платформа работает офлайн. Скачал Notion — и учишься хоть в бункере, хоть в метро. Никаких отмазок.</p>
+  </div>
+</section>
+
+<footer>
+  <svg class="flogo" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="#c8d3de">
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+    </g>
+    <g fill="none" stroke="#c8d3de" stroke-width="4.4" stroke-linecap="round">
+      <path d="M100 116 Q54 78 16 74"/><path d="M99 122 Q56 92 26 92"/><path d="M97 128 Q58 106 38 110"/>
+      <path d="M100 116 Q146 78 184 74"/><path d="M101 122 Q144 92 174 92"/><path d="M103 128 Q142 106 162 110"/>
+    </g>
+    <g fill="#c8d3de"><path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/></g>
+  </svg>
+  <p>Konjunktiv II · гайд по немецкому в стиле <b>Шынгыса</b> · B1</p>
+  <p style="margin-top:8px;font-size:12px;opacity:.7">Озвучка работает через голосовой движок браузера (Web Speech API). Лучше всего в Chrome / Edge / Safari.</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ================= progress bar ================= */
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';},{passive:true});
+
+/* ================= feathers ================= */
+(function(){const c=document.getElementById('feathers');const N=window.innerWidth<640?9:16;
+for(let i=0;i<N;i++){const f=document.createElement('div');f.className='feather';
+const s=.5+Math.random()*1.1;f.style.left=(Math.random()*100)+'vw';
+f.style.transform='scale('+s+')';f.style.animationDuration=(9+Math.random()*12)+'s';
+f.style.animationDelay=(-Math.random()*15)+'s';f.style.opacity=(.08+Math.random()*.18);c.appendChild(f);}})();
+
+/* ================= reveal ================= */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+if(e.target.id&&e.target.id.startsWith('f'))return;io.unobserve(e.target);}});},{threshold:.16});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.formula').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),3500); // safety
+
+/* ================= usage chart ================= */
+const chart=document.getElementById('usageChart');
+const cio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+chart.querySelectorAll('.cfill').forEach(f=>f.style.width=f.dataset.w+'%');cio.disconnect();}});},{threshold:.3});
+cio.observe(chart);
+
+/* ================= self-drawing SVG diagram ================= */
+const condDia=document.getElementById('condDia');
+const dio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+condDia.classList.add('in');dio.disconnect();}});},{threshold:.3});
+dio.observe(condDia);
+
+/* ================= hover tilt on panels (mouse-follow 3D) ================= */
+(function(){
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!supportsHover || reduced) return;
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.add('tilt');
+    p.addEventListener('mousemove',e=>{
+      const r=p.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-0.5;
+      const y=(e.clientY-r.top)/r.height-0.5;
+      p.style.transform='perspective(900px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateZ(0)';
+    });
+    p.addEventListener('mouseleave',()=>{p.style.transform='none';});
+  });
+})();
+
+/* ================= TTS ================= */
+let VOICES=[];
+function loadVoices(){VOICES=speechSynthesis.getVoices();}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(lang){const base=lang.split('-')[0];
+return VOICES.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||VOICES.find(v=>v.lang.toLowerCase().startsWith(base))||null;}
+let curBtn=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function speak(text,lang,btn){
+  if(!('speechSynthesis' in window)){toast('Браузер не поддерживает озвучку 🙈');return;}
+  speechSynthesis.cancel();
+  if(curBtn){curBtn.classList.remove('playing');if(curBtn===btn){curBtn=null;return;}}
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang.startsWith('de')?.86:.98;u.pitch=1;
+  const v=pickVoice(lang);if(v)u.voice=v;
+  if(btn){btn.classList.add('playing');curBtn=btn;
+    u.onend=u.onerror=()=>{btn.classList.remove('playing');if(curBtn===btn)curBtn=null;};}
+  speechSynthesis.speak(u);
+  if(lang.startsWith('de')&&!pickVoice('de-DE')&&!pickVoice('de')){toast('Нет немецкого голоса в системе — читаю доступным 🗣️');}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;
+if(!b.dataset.say)return;speak(b.dataset.say,b.dataset.lang||'de-DE',b);});
+
+/* hero / outro RU voiceovers */
+const introText="Заказывал кофе в Вене. Сказал прямо: их виль айнен кафе. Официант посмотрел как на грубияна. Потому что это не просьба, это требование. Через неделю я сказал: их хэттэ герн айнен кафе. И мир стал добрее. Konjunktiv II это режим как будто. Вежливые просьбы, желания, нереальные условия, советы.";
+const outroText="Итог. Konjunktiv II это костюм вежливости и гипотезы. Вюрдэ плюс инфинитив — ленивый способ, работает почти для всех глаголов. Зайн, хабэн и модальные глаголы используют настоящую форму: вэрэ, хэттэ, кёнтэ, мюстэ. Вэн-предложения строят гипотезу в настоящем через хэттэ и вюрдэ, а в прошлом через хэттэ или вэрэ плюс партицип цвай. Хочешь звучать вежливо — научись врать грамматически правильно.";
+document.getElementById('heroPlay').onclick=function(){speak(introText,'ru-RU',null);toast('▶ Вступление · Konjunktiv II');};
+document.getElementById('outroPlay').onclick=function(){speak(outroText,'ru-RU',null);toast('▶ Итог');};
+
+/* ================= hero typewriter effect ================= */
+(function(){
+  const el=document.getElementById('heroType');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const full='<b>Именно эта форма</b> просит кофе, врёт про идеальную жизнь и спасает тебя от грубости.';
+  if(reduced){el.innerHTML=full;return;}
+  const plain='Именно эта форма просит кофе, врёт про идеальную жизнь и спасает тебя от грубости.';
+  const boldLen='Именно эта форма'.length;
+  el.innerHTML='<span id="typeSpan"></span><span class="typecursor">&nbsp;</span>';
+  const span=document.getElementById('typeSpan');
+  let i=0;
+  function tick(){
+    if(i<=plain.length){
+      const shown=plain.slice(0,i);
+      if(i<=boldLen){span.innerHTML='<b>'+shown+'</b>';}
+      else{span.innerHTML='<b>'+plain.slice(0,boldLen)+'</b>'+plain.slice(boldLen,i);}
+      i++;
+      setTimeout(tick,32);
+    }
+  }
+  setTimeout(tick,900);
+})();
+
+/* ================= tabs ================= */
+document.getElementById('tblTabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
+document.querySelectorAll('#tblTabs .tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('show',p.dataset.pane===t.dataset.p));});
+
+/* ================= conditional present/past toggle ================= */
+document.getElementById('condToggle').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.querySelectorAll('#condToggle button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('.condpane').forEach(p=>p.classList.toggle('show',p.dataset.cond===b.dataset.c));});
+
+/* ================= flip cards ================= */
+document.querySelectorAll('.flipcard').forEach(card=>{
+  card.addEventListener('click',()=>card.classList.toggle('flipped'));
+  card.setAttribute('tabindex','0');
+  card.setAttribute('role','button');
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('flipped');}});
+});
+
+/* ================= conditional builder ================= */
+const CONDITIONS=[
+ {id:'zeit',de:'Wenn ich Zeit hätte',ru:'если бы у меня было время'},
+ {id:'geld',de:'Wenn ich Geld hätte',ru:'если бы у меня были деньги'},
+ {id:'reich',de:'Wenn ich reich wäre',ru:'если бы я был богат'},
+ {id:'sprache',de:'Wenn ich besser Deutsch könnte',ru:'если бы я лучше знал немецкий'},
+ {id:'wetter',de:'Wenn das Wetter besser wäre',ru:'если бы погода была лучше'}
+];
+const WISHES=[
+ {id:'reisen',de:'würde ich um die Welt reisen',ru:'я бы путешествовал по миру'},
+ {id:'auto',de:'würde ich ein Auto kaufen',ru:'я бы купил машину'},
+ {id:'haus',de:'würde ich ein Haus kaufen',ru:'я бы купил дом'},
+ {id:'job',de:'würde ich meinen Job kündigen',ru:'я бы уволился с работы'},
+ {id:'garten',de:'würde ich im Garten sitzen',ru:'я бы сидел в саду'}
+];
+const condSel=document.getElementById('condSel'),wishSel=document.getElementById('wishSel');
+CONDITIONS.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.de;condSel.appendChild(o);});
+WISHES.forEach(w=>{const o=document.createElement('option');o.value=w.id;o.textContent=w.de;wishSel.appendChild(o);});
+function renderBuilder(){
+  const c=CONDITIONS.find(x=>x.id===condSel.value)||CONDITIONS[0];
+  const w=WISHES.find(x=>x.id===wishSel.value)||WISHES[0];
+  const deSentence=c.de+', '+w.de+'.';
+  const ruSentence=(c.ru.charAt(0).toUpperCase()+c.ru.slice(1))+', '+w.ru+'.';
+  document.getElementById('builderDe').textContent=deSentence;
+  document.getElementById('builderRu').textContent=ruSentence;
+  document.getElementById('builderSay').dataset.say=deSentence;
+}
+condSel.onchange=renderBuilder;wishSel.onchange=renderBuilder;renderBuilder();
+
+/* ================= quiz ================= */
+const QS=[
+ {q:'Какая формула работает почти для любого глагола в Konjunktiv II?',o:['würde + Infinitiv','Präteritum + ge-','haben + Partizip II'],a:0},
+ {q:'sein в Konjunktiv II (ich) — это...',o:['war','wäre','sei'],a:1},
+ {q:'Ich ___ gern einen Kaffee. (вежливый заказ)',o:['will','hätte','habe'],a:1},
+ {q:'Könnten Sie mir helfen? — это форма какого глагола?',o:['können','kennen','kommen'],a:0},
+ {q:'Почему sollen и wollen не получают умлаут в K2?',o:['это исключения без причины','в корне нет гласной a/o/u','они вообще не имеют формы K2'],a:1},
+ {q:'Wenn ich Zeit ___, würde ich reisen.',o:['habe','hätte','hatte'],a:1},
+ {q:'Konjunktiv II der Vergangenheit строится как...',o:['würde + Infinitiv','hätte/wäre + Partizip II','war + Partizip II'],a:1},
+ {q:'Du solltest mehr schlafen — что здесь sollte?',o:['простое прошедшее','Konjunktiv II, совет','ошибка'],a:1}
+];
+let done=0,right=0;
+const quiz=document.getElementById('quiz'),scoreEl=document.getElementById('score');
+QS.forEach((item,i)=>{const d=document.createElement('div');d.className='q';
+let opts='';item.o.forEach((o,j)=>{opts+='<button class="opt" data-i="'+i+'" data-j="'+j+'">'+o+'</button>';});
+d.innerHTML='<div class="qq">'+(i+1)+'. '+item.q+'</div><div class="opts">'+opts+'</div>';quiz.appendChild(d);});
+quiz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+const i=+b.dataset.i,j=+b.dataset.j;const parent=b.parentElement;
+if(parent.dataset.done)return;parent.dataset.done='1';
+const correct=QS[i].a;done++;
+parent.querySelectorAll('.opt').forEach(o=>{o.disabled=true;
+if(+o.dataset.j===correct)o.classList.add('correct');});
+if(j===correct){right++;}else{b.classList.add('wrong');}
+if(done===QS.length){const pct=Math.round(right/QS.length*100);
+let verdict=pct===100?'Идеально. Konjunktiv II сдался.':pct>=70?'Крепко. Почти носитель вежливости.':pct>=40?'Норм. Ещё разок таблицы — и полетишь.':'Не беда. Пролистай вверх и вернись.';
+scoreEl.innerHTML='Результат: <b>'+right+' / '+QS.length+'</b> · '+verdict;
+scoreEl.scrollIntoView({behavior:'smooth',block:'center'});}
+else{scoreEl.innerHTML='Отвечено: <b>'+done+' / '+QS.length+'</b>';}});
+</script>
+</body>
+</html>

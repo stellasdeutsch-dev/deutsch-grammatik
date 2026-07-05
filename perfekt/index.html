@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PERFEKT — разговорное прошедшее немецкого · в стиле Шынгыса</title>
+<meta name="description" content="Perfekt по-человечески. Partizip II, haben или sein, порядок слов, таблицы, озвучка, тренажёр. Разговорное прошедшее немецкого — без занудства.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070a; --bg2:#0a0e14; --panel:#0d131b; --panel2:#111a24;
+  --ink:#e9eef3; --muted:#93a1b0; --silver:#c8d3de;
+  --frost1:#dbe5ef; --frost2:#7f96aa;
+  --cream1:#efe8d6; --cream2:#d5c8a6; --cream-ink:#20262e;
+  --line:rgba(200,216,232,.14); --line2:rgba(200,216,232,.28);
+  --gold:#c8a869; --good:#7fd6a6; --bad:#e79191;
+  --shadow:0 20px 60px rgba(0,0,0,.55);
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #12202e 0%, transparent 55%),
+    radial-gradient(900px 600px at 90% 20%, #0f1922 0%, transparent 60%),
+    linear-gradient(180deg,#05070a 0%, #070b10 40%, #05070a 100%);
+  color:var(--ink); font-family:var(--sans); font-weight:400;
+  line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  font-size:16px; letter-spacing:.1px;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- scroll progress ---------- */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--frost2),var(--frost1),var(--cream1));box-shadow:0 0 12px rgba(219,229,239,.5)}
+
+/* ---------- falling feathers ---------- */
+.feathers{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.feather{position:absolute;top:-60px;width:22px;height:22px;opacity:.22;
+  background:no-repeat center/contain;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 3C10 4 3.5 12.5 3 20.5c0 .5.6.8 1 .4C7 17 12 12 20 8c.6-.3.3-1-.3-.9C13 8.4 8 12 5.4 16.2 7 10 12.6 4.8 20.8 3.9 21.4 3.8 21.5 3 21 3z' fill='%23aeb9c6'/></svg>");
+  animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translateY(-60px) translateX(0) rotate(0deg);opacity:0}
+  10%{opacity:.22}
+  100%{transform:translateY(105vh) translateX(60px) rotate(320deg);opacity:.05}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px;position:relative;z-index:3}
+section{position:relative;z-index:3;padding:56px 0}
+.eyebrow{font-family:var(--sans);font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  font-size:11px;color:var(--frost2)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;margin:0}
+h2.title{font-size:clamp(26px,7vw,54px);text-transform:uppercase;letter-spacing:.02em;
+  overflow-wrap:break-word;word-break:break-word;hyphens:auto;
+  background:linear-gradient(180deg,#f4f8fc 0%,#aebdcb 70%,#8496a7 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 2px 30px rgba(150,180,210,.12);margin:.2em 0 .5em}
+.lead{color:var(--muted);font-size:clamp(15px,4.2vw,18px);max-width:60ch}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);border:0;margin:0}
+
+/* ---------- reveal anim ---------- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}
+.js .reveal.d3{transition-delay:.24s}.js .reveal.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important}.feather{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:80px 18px 60px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;top:12%;width:2px;height:60%;
+  background:linear-gradient(180deg,transparent,rgba(200,216,232,.35),transparent);opacity:.5}
+.hero::before{left:8%;transform:rotate(9deg)}
+.hero::after{right:8%;transform:rotate(-9deg)}
+@media(max-width:640px){.hero::before,.hero::after{display:none}}
+.logo{width:118px;height:118px;filter:drop-shadow(0 6px 24px rgba(200,220,240,.25));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero h1{font-size:clamp(40px,12.5vw,120px);letter-spacing:.01em;margin-top:14px;overflow-wrap:break-word;max-width:100%;
+  background:linear-gradient(180deg,#fbfdff,#b9c7d6 55%,#7f93a6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:var(--serif);font-style:italic;color:var(--silver);font-size:clamp(16px,4.6vw,22px);margin-top:2px}
+.hero .pitch{margin:22px auto 0;max-width:34ch;color:var(--muted);font-size:clamp(15px,4.3vw,18px)}
+.hero .pitch b{color:var(--ink);font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.chip{border:1px solid var(--line2);border-radius:12px;padding:9px 14px;background:rgba(17,26,36,.6);
+  backdrop-filter:blur(6px);font-size:12px;color:var(--silver);letter-spacing:.05em}
+.chip b{display:block;font-family:var(--serif);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em}
+.cta{display:inline-flex;gap:10px;align-items:center;margin-top:30px;flex-wrap:wrap;justify-content:center}
+.btn{font-family:var(--serif);font-weight:700;letter-spacing:.03em;border:0;cursor:pointer;
+  padding:15px 26px;border-radius:14px;font-size:16px;transition:transform .15s ease,box-shadow .25s ease;
+  text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-cream{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink);
+  box-shadow:0 14px 34px rgba(214,200,166,.18)}
+.btn-cream:hover{box-shadow:0 18px 44px rgba(214,200,166,.3)}
+.btn-ghost{background:rgba(18,28,38,.55);color:var(--silver);border:1px solid var(--line2)}
+.scrollhint{margin-top:34px;color:var(--frost2);font-size:11px;letter-spacing:.3em;text-transform:uppercase;animation:blink 2.4s infinite}
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ---------- cards / panels ---------- */
+.panel{background:linear-gradient(180deg,rgba(19,28,39,.9),rgba(11,17,24,.9));
+  border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- hover-tilt on panels (added) ---------- */
+.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.tilt:hover{box-shadow:0 26px 70px rgba(0,0,0,.6)}
+@media(prefers-reduced-motion:reduce){.tilt{transition:none!important}}
+
+/* narrative blocks in Shyngys style */
+.beat{font-size:clamp(17px,4.7vw,21px);line-height:1.5;color:var(--ink);margin:0 0 4px}
+.beat.dim{color:var(--muted)}
+.beat.pow{font-family:var(--serif);font-weight:700;font-size:clamp(19px,5.4vw,26px);
+  background:linear-gradient(180deg,#f2f6fa,#aebccb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stack .beat{margin-bottom:10px}
+.stack .beat:last-child{margin-bottom:0}
+
+/* ---------- de examples with TTS ---------- */
+.ex{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);
+  border-radius:12px;background:rgba(15,24,33,.7);margin:8px 0;flex-wrap:wrap}
+.ex .de{font-family:var(--serif);font-size:clamp(16px,4.6vw,19px);color:#fff}
+.ex .de .hl{color:var(--gold);font-style:italic}
+.ex .ru{color:var(--muted);font-size:13px;width:100%;order:3}
+.ex .flag{font-size:15px}
+.say{margin-left:auto;order:2;display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid var(--line2);
+  background:rgba(219,229,239,.06);color:var(--frost1);cursor:pointer;transition:.2s;font-size:16px}
+.say:hover{background:rgba(219,229,239,.16)}
+.say.playing{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink);
+  box-shadow:0 0 0 4px rgba(219,229,239,.14);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(219,229,239,.12)}50%{box-shadow:0 0 0 9px rgba(219,229,239,.03)}}
+
+/* ---------- FORMULA ---------- */
+.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:18px 0}
+.tok{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.8vw,22px);padding:12px 16px;
+  border-radius:12px;border:1px solid var(--line2);background:rgba(17,26,36,.7);white-space:nowrap}
+.tok.stem{background:linear-gradient(180deg,rgba(219,229,239,.14),rgba(127,150,170,.1));color:#eaf1f8}
+.tok.suf{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)}
+.tok.end{border-style:dashed;color:var(--silver)}
+.op{font-family:var(--serif);font-size:22px;color:var(--frost2)}
+.arrow{font-size:22px;color:var(--gold)}
+.formula .tok{opacity:0;transform:translateY(10px) scale(.96);animation:pop .5s forwards}
+.formula.in .t1{animation-delay:.05s}.formula.in .t2{animation-delay:.25s}
+.formula.in .t3{animation-delay:.45s}.formula.in .t4{animation-delay:.65s}
+.formula.in .t5{animation-delay:.85s}.formula.in .t6{animation-delay:1.05s}
+.formula:not(.in) .tok{animation:none;opacity:1;transform:none}
+@keyframes pop{to{opacity:1;transform:none}}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.note b{color:var(--gold)}
+
+/* ---------- TABLES ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.03em;padding:10px 15px;border-radius:11px;
+  border:1px solid var(--line2);background:rgba(15,24,33,.6);color:var(--muted);cursor:pointer;transition:.2s}
+.tab.active{background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219;border-color:transparent}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+caption{caption-side:top;text-align:left;font-family:var(--serif);font-weight:700;color:var(--silver);
+  padding:14px 16px 6px;font-size:16px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:rgba(17,26,36,.9);color:var(--frost2);font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+tbody tr:nth-child(odd){background:rgba(255,255,255,.015)}
+td .pron{color:var(--muted)}
+td.de{font-family:var(--serif);color:#fff;font-size:15px}
+td .end{color:var(--gold);font-weight:700}
+td .say{width:32px;height:32px;min-width:32px;font-size:13px;margin:0}
+.tabpane{display:none}.tabpane.show{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- diagrams ---------- */
+.dia{width:100%;height:auto;display:block}
+.diagram-card{padding:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* usage bar chart */
+.chart{margin-top:8px}
+.crow{margin:14px 0}
+.clab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;color:var(--silver)}
+.ctrack{height:16px;border-radius:9px;background:rgba(255,255,255,.05);overflow:hidden;border:1px solid var(--line)}
+.cfill{height:100%;width:0;border-radius:9px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.cfill.perf{background:linear-gradient(90deg,#5f7488,#aebfd0)}
+.cfill.prat{background:linear-gradient(90deg,var(--cream2),var(--cream1))}
+
+/* ---------- separable prefix demo (ge- insertion) ---------- */
+.prefix-demo{font-family:var(--serif);font-size:clamp(17px,5vw,24px);color:#fff;text-align:center;
+  padding:20px;min-height:70px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.pref{display:inline-block;padding:4px 12px;border-radius:9px;background:linear-gradient(180deg,var(--cream1),var(--cream2));
+  color:var(--cream-ink);transition:transform .7s cubic-bezier(.5,-0.3,.3,1.4),opacity .5s;font-weight:700}
+.prefix-demo.split .pref{transform:translateX(30vw)}
+.slot{opacity:.35;font-style:italic}
+.slot.on{opacity:1;color:var(--gold)}
+.geblob{display:inline-block;padding:4px 10px;border-radius:9px;background:rgba(200,168,105,.16);
+  border:1px dashed var(--gold);color:var(--gold);font-weight:700;opacity:0;transform:scale(.4);
+  transition:opacity .5s,transform .5s cubic-bezier(.5,-0.3,.3,1.4)}
+.geblob.on{opacity:1;transform:scale(1)}
+
+/* ---------- QUIZ ---------- */
+.quiz{margin-top:8px}
+.q{border-bottom:1px solid var(--line);padding:18px 0}
+.q:last-child{border-bottom:0}
+.q .qq{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.6vw,19px);margin-bottom:12px;color:#fff}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;border:1px solid var(--line2);background:rgba(15,24,33,.6);color:var(--ink);
+  padding:13px 15px;border-radius:11px;cursor:pointer;font-family:var(--sans);font-size:15px;transition:.15s}
+.opt:hover{border-color:var(--frost2);background:rgba(20,32,44,.8)}
+.opt.correct{background:rgba(127,214,166,.14);border-color:var(--good);color:#d9f5e6}
+.opt.wrong{background:rgba(231,145,145,.13);border-color:var(--bad);color:#f6dede}
+.opt:disabled{cursor:default}
+.score{margin-top:18px;text-align:center;font-family:var(--serif);font-size:20px;color:var(--silver);min-height:28px}
+.score b{color:var(--gold)}
+
+/* ---------- conjugator ---------- */
+.selrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+select{font-family:var(--sans);font-weight:600;background:rgba(15,24,33,.9);color:var(--ink);
+  border:1px solid var(--line2);border-radius:11px;padding:12px 14px;font-size:15px;flex:1;min-width:180px}
+.badge{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:20px;
+  border:1px solid var(--line2);color:var(--frost2)}
+
+/* ---------- outro ---------- */
+.outro{text-align:center;padding:80px 18px}
+.outro .big{font-family:var(--serif);font-weight:900;font-size:clamp(26px,7.5vw,46px);text-transform:uppercase;
+  letter-spacing:.03em;background:linear-gradient(180deg,#f6fafe,#a9b9c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{border-top:1px solid var(--line);padding:34px 18px;text-align:center;color:var(--muted);font-size:13px;position:relative;z-index:3}
+footer .flogo{width:44px;height:44px;margin:0 auto 12px;opacity:.85}
+footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--line2)}
+
+.sectlabel{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.sectlabel .num{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.1em}
+
+/* ---------- ablaut / signal chips ---------- */
+.ablaut-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-family:var(--serif);font-weight:700}
+.av{padding:8px 13px;border-radius:9px;font-size:clamp(14px,4vw,17px)}
+.av.p1{background:rgba(219,229,239,.12);color:#eaf1f8}
+.av.p2{background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219}
+.av.p3{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)}
+.av-arrow{color:var(--frost2);font-family:var(--sans)}
+.chipwords{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.sigword{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;
+  border:1px solid var(--line2);background:rgba(15,24,33,.7);font-family:var(--serif);font-weight:700;
+  color:var(--gold);font-size:14px}
+.sigword span.ru{color:var(--muted);font-weight:400;font-family:var(--sans);font-size:12px}
+
+/* ---------- mistakes panel ---------- */
+.mistake{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.mistake:last-child{border-bottom:0}
+.mistake .no{font-family:var(--serif);font-weight:900;color:var(--bad);font-size:22px;min-width:30px}
+.mistake .txt b{color:#fff}
+.mistake .wrong{color:var(--bad);text-decoration:line-through;opacity:.8}
+.mistake .right{color:var(--good);font-weight:700}
+
+/* ---------- flip card (added) ---------- */
+.flipzone{perspective:1200px;margin:8px 0}
+.flipcard{position:relative;width:100%;min-height:118px;cursor:pointer}
+.flipcard-inner{position:relative;width:100%;height:100%;min-height:118px;transition:transform .7s cubic-bezier(.2,.7,.2,1);
+  transform-style:preserve-3d}
+.flipcard.flipped .flipcard-inner{transform:rotateY(180deg)}
+.flipface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.flipfront{background:rgba(15,24,33,.7)}
+.flipback{background:linear-gradient(180deg,rgba(200,168,105,.12),rgba(15,24,33,.9));transform:rotateY(180deg);
+  border-color:rgba(200,168,105,.4)}
+.fliphint{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--frost2);text-align:center;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.flipcard-inner{transition:none}}
+
+/* ---------- count-up stat (added) ---------- */
+.statrow{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:18px 0}
+.statbox{text-align:center;min-width:140px}
+.statnum{font-family:var(--serif);font-weight:900;font-size:clamp(34px,9vw,58px);
+  background:linear-gradient(180deg,#fff6e2,var(--gold) 80%);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.statlbl{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-top:6px}
+
+/* ---------- subordinate clause flip demo (added) ---------- */
+.subdemo{font-family:var(--serif);font-size:clamp(16px,4.6vw,21px);color:#fff;text-align:center;
+  padding:20px;min-height:80px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.subtok{display:inline-block;padding:5px 11px;border-radius:8px;transition:all .6s cubic-bezier(.2,.7,.2,1)}
+.subtok.verb{background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219;font-weight:700}
+.subtok.part{background:rgba(219,229,239,.12)}
+.subdemo.flipped .subtok.verb{order:99}
+
+/* ---------- SVG draw-in lines (added) ---------- */
+.drawline{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.4s ease}
+.dia.in .drawline{stroke-dashoffset:0}
+
+/* ---------- promo / ad section ---------- */
+.promo{background:
+    radial-gradient(700px 400px at 20% 0%, rgba(200,168,105,.08), transparent 60%),
+    linear-gradient(180deg,#070a0f,#0a0e15 40%,#070a0f);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:70px 0}
+.promo-badge{display:inline-block;padding:7px 16px;border-radius:20px;background:rgba(231,145,145,.12);
+  border:1px solid rgba(231,145,145,.35);color:#f3b8b8;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.promo h2.title{background:linear-gradient(180deg,#fff6e2,var(--gold) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.promo-story{max-width:680px;margin:0 auto}
+.feat{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.feat:last-child{border-bottom:0}
+.feat .ico{font-size:22px;min-width:36px;text-align:center}
+.feat b{color:#fff;font-family:var(--serif);font-size:16px}
+.feat p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.gallery{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 18px;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{height:6px}
+.gallery::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+.gcard{scroll-snap-align:center;flex:0 0 78%;max-width:340px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line2);background:var(--panel2);box-shadow:var(--shadow)}
+@media(min-width:640px){.gcard{flex-basis:44%}}
+@media(min-width:980px){.gcard{flex-basis:29%}}
+.gcard img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+.gcap{padding:12px 14px;font-family:var(--serif);font-weight:700;color:var(--silver);font-size:14px}
+.gcap span{display:block;font-family:var(--sans);font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.scrollrow-hint{text-align:center;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--frost2);margin-top:-6px}
+.pricecard{max-width:420px;margin:30px auto 0;text-align:center;border-radius:20px;padding:30px 24px;
+  background:linear-gradient(180deg,rgba(200,168,105,.1),rgba(17,26,36,.9));border:1px solid rgba(200,168,105,.35)}
+.pricecard .was{color:var(--muted);text-decoration:line-through;font-size:16px}
+.pricecard .now{font-family:var(--serif);font-weight:900;font-size:52px;color:#fff;line-height:1}
+.pricecard .now sup{font-size:22px;color:var(--gold)}
+.pricecard .compare{color:var(--muted);font-size:13px;margin-top:8px}
+.promo-ps{max-width:640px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:13px;font-style:italic}
+
+/* toast for TTS unsupported */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;
+  background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:12px 18px;border-radius:12px;
+  font-size:13px;z-index:200;transition:.3s;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* --- mobile grid overflow guard (injected) --- */
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid>*{min-width:0}
+.formula{flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="feathers" id="feathers" aria-hidden="true"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <!-- LOGO -->
+  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Логотип">
+    <g fill="#ffffff">
+      <!-- stars -->
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(64,54) scale(.5)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(134,50) scale(.62)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(160,62) scale(.34)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <path d="M40 46a9 9 0 1 0 3.6 16.2A11 11 0 1 1 40 46z"/>
+    </g>
+    <!-- bird: line-art wings + body -->
+    <g fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- left wing feathers -->
+      <path d="M100 116 Q54 78 16 74"/>
+      <path d="M99 122 Q56 92 26 92"/>
+      <path d="M97 128 Q58 106 38 110"/>
+      <path d="M95 134 Q62 120 50 126"/>
+      <!-- right wing feathers -->
+      <path d="M100 116 Q146 78 184 74"/>
+      <path d="M101 122 Q144 92 174 92"/>
+      <path d="M103 128 Q142 106 162 110"/>
+      <path d="M105 134 Q138 120 150 126"/>
+    </g>
+    <g fill="#ffffff">
+      <!-- head/neck -->
+      <path d="M100 104c-5 0-9 4-9 10 0 5 4 9 9 9s9-4 9-9c0-6-4-10-9-10z"/>
+      <!-- body + tail feathers -->
+      <path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/>
+      <path d="M100 150c-4 8-9 12-15 14 5 1 10-1 15-5 5 4 10 6 15 5-6-2-11-6-15-14z"/>
+    </g>
+  </svg>
+
+  <p class="eyebrow reveal">Немецкий · Уровень A2 · Грамматика без занудства</p>
+  <h1 class="reveal d1">PERFEKT</h1>
+  <div class="sub reveal d1">разговорное прошедшее немецкого</div>
+  <p class="pitch reveal d2">Учил немецкий. Дошёл до прошедшего. Думал, есть Perfekt — и хватит. <b>А немецкий смотрит на меня и говорит: не спеши.</b></p>
+
+  <div class="meta reveal d3">
+    <div class="chip">формат<b>онлайн-гайд</b></div>
+    <div class="chip">уровень<b>A2</b></div>
+    <div class="chip">на разбор<b>8 минут</b></div>
+  </div>
+
+  <div class="cta reveal d3">
+    <button class="btn btn-cream" onclick="document.getElementById('intro').scrollIntoView()">Разобраться</button>
+    <button class="btn btn-ghost" id="heroPlay">🔊 Слушать вступление</button>
+  </div>
+  <div class="scrollhint">листай вниз ↓</div>
+</header>
+
+<!-- ===================== 01 INTRO (Shyngys narrative) ===================== -->
+<section id="intro">
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">01</span><span class="eyebrow">С чего всё началось</span></div>
+    <h2 class="title reveal">Немецкий достал разговорное прошедшее</h2>
+    <div class="panel tilt stack reveal d1" style="max-width:720px">
+      <p class="beat">Учил немецкий. Дошёл до прошедшего времени.</p>
+      <p class="beat dim">Думал, есть Perfekt — и хватит. Ich habe gemacht. Красиво. Спокойно.</p>
+      <p class="beat">А немецкий смотрит на меня и говорит: не спеши.</p>
+      <p class="beat pow">Есть ещё одно. Präteritum. Но это потом.</p>
+      <p class="beat dim">Сегодня разбираемся с тем, что реально звучит на улице, на кухне, в переписке. С Perfekt.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 02 WHAT IS IT ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">02</span><span class="eyebrow">Что это вообще</span></div>
+    <h2 class="title reveal">Двойное прошедшее. Вспомогательный + смысловой</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Perfekt — это команда из двух. haben или sein на второй позиции. Partizip II — в самом конце.</p>
+        <p class="beat dim">Präteritum идёт один. Perfekt всегда тащит напарника.</p>
+        <p class="beat">Живёт в разговоре. В переписке. В чате с другом.</p>
+        <p class="beat">Там, где болтают, а не пишут роман.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de">Ich <span class="hl">habe</span> Pizza <span class="hl">gegessen</span>.</span>
+          <button class="say" data-say="Ich habe Pizza gegessen." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">Я съел пиццу. — так говорят вслух.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de">Er <span class="hl">ist</span> ins Kino <span class="hl">gegangen</span>.</span>
+          <button class="say" data-say="Er ist ins Kino gegangen." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">Он пошёл в кино. — тоже Perfekt, но с sein.</span>
+        </div>
+        <p class="note">Одно действие. <b>Два кусочка глагола.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 DIAGRAM: usage speech vs writing ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">03</span><span class="eyebrow">Диаграмма · где кто живёт</span></div>
+    <h2 class="title reveal">Речь любит Perfekt. И почти только его</h2>
+    <div class="panel tilt diagram-card reveal d1">
+      <div class="chart" id="usageChart">
+        <div class="crow">
+          <div class="clab"><span>🗣️ В разговоре</span><span class="cnum">Perfekt</span></div>
+          <div class="ctrack"><div class="cfill perf" data-w="92"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>🗣️ В разговоре</span><span class="cnum">Präteritum</span></div>
+          <div class="ctrack"><div class="cfill prat" data-w="16"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>💬 В переписке / чате</span><span class="cnum">Perfekt</span></div>
+          <div class="ctrack"><div class="cfill perf" data-w="88"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>📖 На письме / в новостях</span><span class="cnum">Perfekt</span></div>
+          <div class="ctrack"><div class="cfill perf" data-w="38"></div></div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:linear-gradient(90deg,#5f7488,#aebfd0)"></span>Perfekt</span>
+        <span><span class="dot" style="background:linear-gradient(90deg,var(--cream2),var(--cream1))"></span>Präteritum</span>
+      </div>
+      <p class="note" style="margin-top:14px">Это <b>рабочая лошадка</b> устного немецкого. Если сомневаешься, какое прошедшее выбрать в разговоре — почти всегда прав Perfekt.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 04 FORMULA: weak verbs Partizip II ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">04</span><span class="eyebrow">Формула · слабые глаголы</span></div>
+    <h2 class="title reveal">Слабые глаголы послушные</h2>
+    <p class="lead reveal d1">Не выпендриваются. Не меняют нутро. Берут основу, надевают ge- спереди и -t сзади. Всё.</p>
+
+    <div class="panel tilt reveal d2" style="margin-top:20px">
+      <div class="formula" id="f1">
+        <span class="tok stem t1">ge</span>
+        <span class="op t2">+</span>
+        <span class="tok suf t3">основа</span>
+        <span class="op t4">+</span>
+        <span class="tok end t5">t</span>
+      </div>
+      <p class="note">Обёртка спереди и сзади. Основа между ними спокойно спит.</p>
+    </div>
+
+    <div class="grid c2" style="margin-top:16px">
+      <div class="panel tilt reveal d1">
+        <div class="formula" id="f2">
+          <span class="tok t1" style="background:rgba(17,26,36,.7)">machen</span>
+          <span class="arrow t2">→</span>
+          <span class="tok stem t3">ge</span>
+          <span class="tok suf t4">mach</span>
+          <span class="tok end t5">t</span>
+          <span class="arrow t6">→</span>
+          <span class="tok t6" style="background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219">gemacht</span>
+        </div>
+        <div class="ex" style="margin-top:8px">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe das <span class="hl">gemacht</span>.</span>
+          <button class="say" data-say="Ich habe das gemacht." data-lang="de-DE">▶</button>
+          <span class="ru">Я это сделал.</span>
+        </div>
+      </div>
+
+      <div class="panel tilt reveal d2">
+        <div class="formula" id="f3">
+          <span class="tok t1" style="background:rgba(17,26,36,.7)">arbeiten</span>
+          <span class="arrow t2">→</span>
+          <span class="tok stem t3">ge</span>
+          <span class="tok suf t4">arbeit</span>
+          <span class="tok end t5" style="background:rgba(200,168,105,.16);border-color:var(--gold);color:var(--gold)">e</span>
+          <span class="tok end t5">t</span>
+          <span class="arrow t6">→</span>
+          <span class="tok t6" style="background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219">gearbeitet</span>
+        </div>
+        <p class="note">Основа кончается на <b>-t</b> или <b>-d</b>? Язык ломается. Вставляем <b>-e-</b> для дыхания.</p>
+        <div class="ex" style="margin-top:6px">
+          <span class="flag">🇩🇪</span><span class="de">Er hat den ganzen Tag <span class="hl">gearbeitet</span>.</span>
+          <button class="say" data-say="Er hat den ganzen Tag gearbeitet." data-lang="de-DE">▶</button>
+          <span class="ru">Он работал весь день.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 STRONG verbs / Ablaut connection ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">05</span><span class="eyebrow">Формула · сильные глаголы</span></div>
+    <h2 class="title reveal">Сильные глаголы с характером</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Меняют нутро. Гласная прыгает. Окончание — не -t, а -en.</p>
+        <p class="beat dim">Ablaut. Звучит как имя дракона. Работает как расписание поездов.</p>
+        <p class="beat">singen становится gesungen. lesen становится gelesen. gehen — вообще gegangen, с сюрпризом.</p>
+        <p class="beat pow">Формулы нет. Есть только память и списки.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe ein Lied <span class="hl">gesungen</span>.</span>
+          <button class="say" data-say="Ich habe ein Lied gesungen." data-lang="de-DE">▶</button>
+          <span class="ru">Я спел песню. (singen → gesungen)</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe ein Buch <span class="hl">gelesen</span>.</span>
+          <button class="say" data-say="Ich habe ein Buch gelesen." data-lang="de-DE">▶</button>
+          <span class="ru">Я прочитал книгу. (lesen → gelesen)</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Er ist nach Hause <span class="hl">gegangen</span>.</span>
+          <button class="say" data-say="Er ist nach Hause gegangen." data-lang="de-DE">▶</button>
+          <span class="ru">Он пошёл домой. (gehen → gegangen)</span>
+        </div>
+        <p class="note">Та же гласная-путешественница, что в Präteritum. Знаешь один маршрут — узнаёшь и второй.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 06 -ieren exception ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">06</span><span class="eyebrow">Исключение · глаголы на -ieren</span></div>
+    <h2 class="title reveal">-ieren слишком элегантны для ge-</h2>
+    <div class="panel tilt stack reveal d1">
+      <p class="beat">Глаголы на -ieren пришли из французского и латыни. Держатся особняком.</p>
+      <p class="beat dim">Никакого ge- спереди. Только -t сзади. Это их привилегия.</p>
+      <p class="beat">studieren, telefonieren, fotografieren — список длинный, а правило короткое.</p>
+    </div>
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <div class="formula" id="f4">
+        <span class="tok t1" style="background:rgba(17,26,36,.7)">studieren</span>
+        <span class="arrow t2">→</span>
+        <span class="tok suf t3">studier</span>
+        <span class="tok end t4">t</span>
+        <span class="arrow t5">→</span>
+        <span class="tok t5" style="background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)">studiert</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich habe in Berlin <span class="hl">studiert</span>.</span>
+        <button class="say" data-say="Ich habe in Berlin studiert." data-lang="de-DE">▶</button>
+        <span class="ru">Я учился в университете в Берлине.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Sie hat mit ihm <span class="hl">telefoniert</span>.</span>
+        <button class="say" data-say="Sie hat mit ihm telefoniert." data-lang="de-DE">▶</button>
+        <span class="ru">Она с ним созвонилась.</span>
+      </div>
+      <p class="note">Никакого <b>ge-</b>. Ноль. Забудь, что оно вообще существует для этой группы.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 inseparable prefix exception ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">07</span><span class="eyebrow">Исключение · неотделяемые приставки</span></div>
+    <h2 class="title reveal">be-, ver-, er- тоже не пускают ge-</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">be-, ge-, er-, ver-, zer-, ent-, emp-, miss- — приставки-крепости. Сидят прямо на глаголе. Никуда не бегут.</p>
+        <p class="beat dim">И именно поэтому ge- к ним не приклеивается. Место уже занято.</p>
+        <p class="beat pow">besuchen → besucht. verstehen → verstanden. erklären → erklärt.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe meine Oma <span class="hl">besucht</span>.</span>
+          <button class="say" data-say="Ich habe meine Oma besucht." data-lang="de-DE">▶</button>
+          <span class="ru">Я навестил бабушку.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe das nicht <span class="hl">verstanden</span>.</span>
+          <button class="say" data-say="Ich habe das nicht verstanden." data-lang="de-DE">▶</button>
+          <span class="ru">Я этого не понял.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Er hat alles gut <span class="hl">erklärt</span>.</span>
+          <button class="say" data-say="Er hat alles gut erklärt." data-lang="de-DE">▶</button>
+          <span class="ru">Он всё хорошо объяснил.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 08 separable prefix ge-insertion (interactive) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">08</span><span class="eyebrow">Интерактив · отделяемая приставка</span></div>
+    <h2 class="title reveal">А тут ge- прячется прямо в середину</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">У aufmachen приставка auf отделяемая. Но в Partizip II она не убегает в конец предложения — она остаётся при глаголе.</p>
+        <p class="beat dim">Просто ge- втискивается прямо между приставкой и корнем. Как гость, который проходит без очереди.</p>
+        <p class="beat">auf + ge + macht = aufgemacht. anrufen → angerufen. einkaufen → eingekauft.</p>
+        <button class="btn btn-cream" id="prefBtn" style="margin-top:6px">▶ Показать вставку ge-</button>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="prefix-demo" id="prefDemo">
+          <span class="pref">auf</span>
+          <span class="geblob" id="geBlob">ge</span>
+          <span>macht</span>
+        </div>
+        <div class="ex" style="margin-top:6px">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe das Fenster <span class="hl">aufgemacht</span>.</span>
+          <button class="say" data-say="Ich habe das Fenster aufgemacht." data-lang="de-DE">▶</button>
+          <span class="ru">Я открыл окно.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe dich <span class="hl">angerufen</span>.</span>
+          <button class="say" data-say="Ich habe dich angerufen." data-lang="de-DE">▶</button>
+          <span class="ru">Я тебе позвонил.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 haben vs sein decision tree ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">09</span><span class="eyebrow">Диаграмма · дерево решений</span></div>
+    <h2 class="title reveal">haben или sein? Спроси у глагола</h2>
+    <div class="panel tilt diagram-card reveal d1">
+      <svg class="dia" id="hsDia" viewBox="0 0 680 440" role="img" aria-label="Дерево решений: haben или sein в Perfekt">
+        <defs>
+          <linearGradient id="gFrost" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dbe5ef"/><stop offset="1" stop-color="#7f96aa"/></linearGradient>
+          <linearGradient id="gCream" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#efe8d6"/><stop offset="1" stop-color="#d5c8a6"/></linearGradient>
+          <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#7f96aa"/></marker>
+        </defs>
+        <!-- connectors, drawn-in on scroll -->
+        <g fill="none" stroke="#7f96aa" stroke-width="2" marker-end="url(#ar)">
+          <path class="drawline" d="M340 78 L170 150"/>
+          <path class="drawline" d="M340 78 L340 150"/>
+          <path class="drawline" d="M340 78 L510 150"/>
+          <path class="drawline" d="M170 214 L170 290"/>
+          <path class="drawline" d="M340 214 L340 290"/>
+          <path class="drawline" d="M510 214 L510 290"/>
+        </g>
+        <!-- root -->
+        <g>
+          <rect x="228" y="30" width="224" height="48" rx="12" fill="url(#gCream)"/>
+          <text x="340" y="60" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="17" fill="#20262e">Что делает глагол?</text>
+        </g>
+        <!-- three branches -->
+        <g font-family="Manrope,sans-serif" font-weight="700" font-size="13">
+          <rect x="64" y="154" width="212" height="60" rx="12" fill="#0e1620" stroke="#2a3a49"/>
+          <text x="170" y="178" text-anchor="middle" fill="#dbe5ef">Движение / смена состояния</text>
+          <text x="170" y="198" text-anchor="middle" fill="#93a1b0" font-size="11">gehen, fahren, aufwachen…</text>
+
+          <rect x="264" y="154" width="152" height="60" rx="12" fill="#0e1620" stroke="#2a3a49"/>
+          <text x="340" y="182" text-anchor="middle" fill="#dbe5ef">sein / bleiben</text>
+          <text x="340" y="200" text-anchor="middle" fill="#93a1b0" font-size="11">сами по себе</text>
+
+          <rect x="424" y="154" width="172" height="60" rx="12" fill="#0e1620" stroke="#2a3a49"/>
+          <text x="510" y="178" text-anchor="middle" fill="#dbe5ef">Всё остальное</text>
+          <text x="510" y="198" text-anchor="middle" fill="#93a1b0" font-size="11">переходные, возвратные</text>
+        </g>
+        <!-- results -->
+        <g font-family="Manrope,sans-serif" font-size="14">
+          <rect x="90" y="294" width="160" height="86" rx="12" fill="url(#gFrost)"/>
+          <text x="170" y="328" text-anchor="middle" font-weight="900" fill="#0b1219" font-size="26">sein</text>
+          <text x="170" y="352" text-anchor="middle" fill="#22303c" font-size="12">er ist gegangen</text>
+          <text x="170" y="368" text-anchor="middle" fill="#22303c" font-size="12">er ist aufgewacht</text>
+
+          <rect x="260" y="294" width="160" height="86" rx="12" fill="url(#gFrost)"/>
+          <text x="340" y="328" text-anchor="middle" font-weight="900" fill="#0b1219" font-size="26">sein</text>
+          <text x="340" y="352" text-anchor="middle" fill="#22303c" font-size="12">er ist geblieben</text>
+          <text x="340" y="368" text-anchor="middle" fill="#22303c" font-size="12">исключение-само-по-себе</text>
+
+          <rect x="430" y="294" width="160" height="86" rx="12" fill="url(#gCream)"/>
+          <text x="510" y="328" text-anchor="middle" font-weight="900" fill="#20262e" font-size="26">haben</text>
+          <text x="510" y="352" text-anchor="middle" fill="#3a4048" font-size="12">er hat gegessen</text>
+          <text x="510" y="368" text-anchor="middle" fill="#3a4048" font-size="12">sich hat gewaschen</text>
+        </g>
+      </svg>
+      <p class="note" style="margin-top:6px">По умолчанию — <b>haben</b>. sein берёт на себя только особый список: движение, смена состояния, плюс сам sein и bleiben.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 10 flip cards: sein/haben reasoning ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">10</span><span class="eyebrow">Переверни карточку · почему так</span></div>
+    <h2 class="title reveal">Клик — и увидишь логику</h2>
+    <p class="lead reveal d1">Три примера. На лицевой стороне — предложение. На обороте — почему выбран именно этот вспомогательный глагол.</p>
+    <div class="grid c3" style="margin-top:16px">
+      <div class="panel tilt reveal d1" style="padding:14px">
+        <div class="flipzone">
+          <div class="flipcard" data-flip="1">
+            <div class="flipcard-inner">
+              <div class="flipface flipfront">
+                <span class="de" style="font-family:var(--serif);font-size:17px;color:#fff">Ich <b style="color:var(--gold)">habe</b> Pizza gegessen.</span>
+                <span class="ru" style="color:var(--muted);font-size:13px">Я съел пиццу.</span>
+              </div>
+              <div class="flipface flipback">
+                <span style="font-family:var(--serif);font-weight:700;color:var(--gold);font-size:15px">Почему haben?</span>
+                <span style="font-size:13px;color:var(--ink)">essen — переходный глагол. Есть прямой объект: Pizza. Значит haben.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="fliphint">нажми на карточку</p>
+      </div>
+      <div class="panel tilt reveal d2" style="padding:14px">
+        <div class="flipzone">
+          <div class="flipcard" data-flip="1">
+            <div class="flipcard-inner">
+              <div class="flipface flipfront">
+                <span class="de" style="font-family:var(--serif);font-size:17px;color:#fff">Er <b style="color:var(--gold)">ist</b> ins Kino gegangen.</span>
+                <span class="ru" style="color:var(--muted);font-size:13px">Он пошёл в кино.</span>
+              </div>
+              <div class="flipface flipback">
+                <span style="font-family:var(--serif);font-weight:700;color:var(--gold);font-size:15px">Почему sein?</span>
+                <span style="font-size:13px;color:var(--ink)">gehen — глагол движения. Меняет место. Значит sein, без вариантов.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="fliphint">нажми на карточку</p>
+      </div>
+      <div class="panel tilt reveal d3" style="padding:14px">
+        <div class="flipzone">
+          <div class="flipcard" data-flip="1">
+            <div class="flipcard-inner">
+              <div class="flipface flipfront">
+                <span class="de" style="font-family:var(--serif);font-size:17px;color:#fff">Sie <b style="color:var(--gold)">ist</b> um acht aufgestanden.</span>
+                <span class="ru" style="color:var(--muted);font-size:13px">Она встала в восемь.</span>
+              </div>
+              <div class="flipface flipback">
+                <span style="font-family:var(--serif);font-weight:700;color:var(--gold);font-size:15px">Почему sein?</span>
+                <span style="font-size:13px;color:var(--ink)">aufstehen — смена состояния: из «лежит» в «стоит». Значит sein.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="fliphint">нажми на карточку</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 11 count-up stat ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">11</span><span class="eyebrow">Цифра · масштаб проблемы</span></div>
+    <h2 class="title reveal">Список сильных глаголов не маленький</h2>
+    <div class="panel tilt reveal d1">
+      <div class="statrow">
+        <div class="statbox">
+          <div class="statnum" data-count="150" id="statStrong">0</div>
+          <div class="statlbl">сильных глаголов на памяти нужно держать</div>
+        </div>
+        <div class="statbox">
+          <div class="statnum" data-count="8" id="statPrefix">0</div>
+          <div class="statlbl">неотделяемых приставок без ge-</div>
+        </div>
+        <div class="statbox">
+          <div class="statnum" data-count="92" id="statPct">0</div>
+          <div class="statlbl">% разговорного прошедшего — это Perfekt</div>
+        </div>
+      </div>
+      <p class="note">Звучит пугающе. На деле — 5 групп Ablaut из прошлого гайда покрывают большинство из них. Учи маршрутами, а не поштучно.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 12 word order Satzklammer ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">12</span><span class="eyebrow">Формула · порядок слов</span></div>
+    <h2 class="title reveal">Глагол разрывают на два конца предложения</h2>
+    <div class="panel tilt reveal d1">
+      <p class="beat">haben или sein встаёт на позицию 2. Partizip II улетает в самый конец. Между ними — рамка, Satzklammer.</p>
+      <div class="formula" id="f5" style="margin-top:14px">
+        <span class="tok t1" style="background:rgba(17,26,36,.7)">Subjekt</span>
+        <span class="op t2">+</span>
+        <span class="tok stem t3">haben/sein</span>
+        <span class="op t4">+</span>
+        <span class="tok t5" style="background:rgba(17,26,36,.7)">…</span>
+        <span class="op t6">+</span>
+        <span class="tok suf t6">Partizip II</span>
+      </div>
+      <div class="ex" style="margin-top:10px">
+        <span class="flag">🇩🇪</span><span class="de">Ich <span class="hl">habe</span> gestern einen Film <span class="hl">gesehen</span>.</span>
+        <button class="say" data-say="Ich habe gestern einen Film gesehen." data-lang="de-DE">▶</button>
+        <span class="ru">Я вчера посмотрел фильм.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich <span class="hl">bin</span> nach Berlin <span class="hl">gefahren</span>.</span>
+        <button class="say" data-say="Ich bin nach Berlin gefahren." data-lang="de-DE">▶</button>
+        <span class="ru">Я поехал в Берлин.</span>
+      </div>
+      <p class="note">Всё, что накопилось в середине — время, место, дополнения — сидит внутри рамки. Partizip II ждёт снаружи, в конце.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13 subordinate clause flip demo ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">13</span><span class="eyebrow">Интерактив · придаточное предложение</span></div>
+    <h2 class="title reveal">В придаточном haben/sein тоже убегает в конец</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">weil, dass и прочие союзы выгоняют спрягаемый глагол в самый конец.</p>
+        <p class="beat dim">В Perfekt это значит: сначала Partizip II, а потом уже haben или sein — последним словом.</p>
+        <button class="btn btn-cream" id="subBtn" style="margin-top:6px">▶ Отправить глагол в конец</button>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="subdemo" id="subDemo">
+          <span>…, weil ich einen Film</span>
+          <span class="subtok verb" id="subVerb">habe</span>
+          <span class="subtok part" id="subPart">gesehen</span>
+        </div>
+        <div class="ex" style="margin-top:6px">
+          <span class="flag">🇩🇪</span><span class="de">…, weil ich einen Film <span class="hl">gesehen habe</span>.</span>
+          <button class="say" data-say="Ich bin froh, weil ich einen Film gesehen habe." data-lang="de-DE">▶</button>
+          <span class="ru">…потому что я посмотрел фильм.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich bin froh, dass ich das Buch <span class="hl">gelesen habe</span>.</span>
+          <button class="say" data-say="Ich bin froh, dass ich das Buch gelesen habe." data-lang="de-DE">▶</button>
+          <span class="ru">Я рад, что прочитал книгу.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 14 signal words ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">14</span><span class="eyebrow">Словарь · сигнальные слова</span></div>
+    <h2 class="title reveal">Слова, которые зовут Perfekt</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Есть слова-вышибалы разговорного стиля. Заходят в реплику — и сразу тянут Perfekt.</p>
+        <p class="beat dim">Особенно в устных рассказах о недавнем. Учуял такое слово — жди haben/sein плюс Partizip II.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="chipwords">
+          <span class="sigword">gestern <span class="ru">вчера</span></span>
+          <span class="sigword">letzte Woche <span class="ru">на прошлой неделе</span></span>
+          <span class="sigword">vor zwei Tagen <span class="ru">два дня назад</span></span>
+          <span class="sigword">schon <span class="ru">уже</span></span>
+          <span class="sigword">gerade <span class="ru">только что</span></span>
+          <span class="sigword">noch nicht <span class="ru">ещё не</span></span>
+          <span class="sigword">jemals <span class="ru">когда-либо</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="panel tilt reveal d1" style="margin-top:16px">
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de"><span class="hl">Gestern</span> habe ich Deutsch gelernt.</span>
+        <button class="say" data-say="Gestern habe ich Deutsch gelernt." data-lang="de-DE">▶</button>
+        <span class="ru">Вчера я учил немецкий.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich habe das <span class="hl">schon</span> gemacht.</span>
+        <button class="say" data-say="Ich habe das schon gemacht." data-lang="de-DE">▶</button>
+        <span class="ru">Я это уже сделал.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Warst du <span class="hl">jemals</span> in Berlin?</span>
+        <button class="say" data-say="Bist du jemals in Berlin gewesen?" data-lang="de-DE">▶</button>
+        <span class="ru">Ты когда-нибудь был в Берлине?</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 15 negation & question formulas ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">15</span><span class="eyebrow">Формулы · отрицание и вопрос</span></div>
+    <h2 class="title reveal">Спорим и спрашиваем в Perfekt</h2>
+    <div class="grid c2">
+      <div class="panel tilt reveal d1">
+        <p class="beat pow" style="margin-bottom:10px">Отрицание</p>
+        <div class="formula" style="margin:10px 0">
+          <span class="tok t1" style="background:rgba(17,26,36,.7)">Subjekt</span>
+          <span class="op t2">+</span>
+          <span class="tok stem t3">haben/sein</span>
+          <span class="op t4">+</span>
+          <span class="tok suf t5">nicht</span>
+          <span class="op t6">+</span>
+          <span class="tok end t6">Partizip II</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe das <span class="hl">nicht</span> gemacht.</span>
+          <button class="say" data-say="Ich habe das nicht gemacht." data-lang="de-DE">▶</button>
+          <span class="ru">Я этого не делал.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe mein Handy <span class="hl">verloren</span>.</span>
+          <button class="say" data-say="Ich habe mein Handy verloren." data-lang="de-DE">▶</button>
+          <span class="ru">Я потерял телефон.</span>
+        </div>
+        <p class="note"><b>nicht</b> встаёт прямо перед Partizip II. Почти всегда. Это его законное место.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <p class="beat pow" style="margin-bottom:10px">Вопрос</p>
+        <div class="formula" style="margin:10px 0">
+          <span class="tok t1" style="background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)">W-Wort</span>
+          <span class="op t2">+</span>
+          <span class="tok stem t3">haben/sein</span>
+          <span class="op t4">+</span>
+          <span class="tok t5" style="background:rgba(17,26,36,.7)">Subjekt</span>
+          <span class="op t6">+</span>
+          <span class="tok suf t6">Partizip II?</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de"><span class="hl">Was</span> hast du gemacht?</span>
+          <button class="say" data-say="Was hast du gemacht?" data-lang="de-DE">▶</button>
+          <span class="ru">Что ты делал?</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de"><span class="hl">Wohin</span> bist du gefahren?</span>
+          <button class="say" data-say="Wohin bist du gefahren?" data-lang="de-DE">▶</button>
+          <span class="ru">Куда ты поехал?</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de"><span class="hl">Bist</span> du zu Hause geblieben?</span>
+          <button class="say" data-say="Bist du zu Hause geblieben?" data-lang="de-DE">▶</button>
+          <span class="ru">Ты остался дома? — без W-слова глагол сам прыгает вперёд.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 16 mistakes panel ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">16</span><span class="eyebrow">Ловушки</span></div>
+    <h2 class="title reveal">Тут спотыкаются почти все</h2>
+    <div class="panel tilt reveal d1" style="margin-top:16px">
+      <div class="mistake">
+        <span class="no">01</span>
+        <div class="txt"><b>Забывают отправить Partizip II в конец придаточного.</b><br>
+        <span class="wrong">…, weil ich habe einen Film gesehen</span> — глагол застрял не на своём месте.<br>
+        <span class="right">…, weil ich einen Film gesehen habe.</span> haben уходит в самый конец, после Partizip II.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">02</span>
+        <div class="txt"><b>Берут haben там, где нужен sein для глаголов движения.</b><br>
+        <span class="wrong">Ich habe nach Hause gegangen</span> — ухо носителя вздрагивает.<br>
+        <span class="right">Ich bin nach Hause gegangen.</span> gehen — движение. Значит sein, без обсуждений.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">03</span>
+        <div class="txt"><b>Клеят ge- к глаголам на -ieren.</b><br>
+        <span class="wrong">ich habe getelefoniert</span> — лишняя деталь, которой там не место.<br>
+        <span class="right">ich habe telefoniert.</span> -ieren-глаголы обходятся без ge- вообще.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">04</span>
+        <div class="txt"><b>Клеят ge- к глаголам с неотделяемой приставкой.</b><br>
+        <span class="wrong">ich habe geverstanden</span> — так по-немецки не звучит никогда.<br>
+        <span class="right">ich habe verstanden.</span> be-, ver-, er- и компания не пускают ge- к себе.</div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Маленький бонус: <b>sein</b> и <b>haben</b> сами про себя чаще всего говорят через Präteritum, даже в устной речи — <b>«Ich hatte kein Geld»</b>, а не «Ich habe kein Geld gehabt». Если уже смотрел гайд про Präteritum — узнал знакомых.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 17 conjugation tables (tabbed) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">17</span><span class="eyebrow">Таблицы спряжения · с озвучкой</span></div>
+    <h2 class="title reveal">Всё спряжение под рукой</h2>
+    <p class="lead reveal d1">Жми ▶ у любой формы — услышишь, как звучит. Окончания и вспомогательный глагол подсвечены золотом.</p>
+
+    <div class="panel tilt reveal d2" style="margin-top:18px">
+      <div class="tabs" id="tblTabs">
+        <button class="tab active" data-p="weak">Слабый · machen</button>
+        <button class="tab" data-p="strong">Сильный · singen</button>
+        <button class="tab" data-p="sein">sein · gehen</button>
+        <button class="tab" data-p="haben">haben · essen</button>
+        <button class="tab" data-p="reflex">Возвратный · sich waschen</button>
+      </div>
+
+      <div class="tabpane show" data-pane="weak">
+        <div class="tblwrap"><table>
+          <caption>machen (делать) — слабый · haben + gemacht</caption>
+          <thead><tr><th>Лицо</th><th>Perfekt</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de"><span class="end">habe</span> gemacht</td><td class="pron">я делал</td><td><button class="say" data-say="ich habe gemacht" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de"><span class="end">hast</span> gemacht</td><td class="pron">ты делал</td><td><button class="say" data-say="du hast gemacht" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de"><span class="end">hat</span> gemacht</td><td class="pron">он делал</td><td><button class="say" data-say="er hat gemacht" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de"><span class="end">haben</span> gemacht</td><td class="pron">мы делали</td><td><button class="say" data-say="wir haben gemacht" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de"><span class="end">habt</span> gemacht</td><td class="pron">вы делали</td><td><button class="say" data-say="ihr habt gemacht" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de"><span class="end">haben</span> gemacht</td><td class="pron">они делали</td><td><button class="say" data-say="sie haben gemacht" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="tabpane" data-pane="strong">
+        <div class="tblwrap"><table>
+          <caption>singen (петь) — сильный · haben + gesungen</caption>
+          <thead><tr><th>Лицо</th><th>Perfekt</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de"><span class="end">habe</span> gesungen</td><td class="pron">я пел</td><td><button class="say" data-say="ich habe gesungen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de"><span class="end">hast</span> gesungen</td><td class="pron">ты пел</td><td><button class="say" data-say="du hast gesungen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de"><span class="end">hat</span> gesungen</td><td class="pron">он пел</td><td><button class="say" data-say="er hat gesungen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de"><span class="end">haben</span> gesungen</td><td class="pron">мы пели</td><td><button class="say" data-say="wir haben gesungen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de"><span class="end">habt</span> gesungen</td><td class="pron">вы пели</td><td><button class="say" data-say="ihr habt gesungen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de"><span class="end">haben</span> gesungen</td><td class="pron">они пели</td><td><button class="say" data-say="sie haben gesungen" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Partizip II <b>gesungen</b> не меняется ни разу. Меняется только haben.</p>
+      </div>
+
+      <div class="tabpane" data-pane="sein">
+        <div class="tblwrap"><table>
+          <caption>gehen (идти) — глагол движения · sein + gegangen</caption>
+          <thead><tr><th>Лицо</th><th>Perfekt</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de"><span class="end">bin</span> gegangen</td><td class="pron">я шёл</td><td><button class="say" data-say="ich bin gegangen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de"><span class="end">bist</span> gegangen</td><td class="pron">ты шёл</td><td><button class="say" data-say="du bist gegangen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de"><span class="end">ist</span> gegangen</td><td class="pron">он шёл</td><td><button class="say" data-say="er ist gegangen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de"><span class="end">sind</span> gegangen</td><td class="pron">мы шли</td><td><button class="say" data-say="wir sind gegangen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de"><span class="end">seid</span> gegangen</td><td class="pron">вы шли</td><td><button class="say" data-say="ihr seid gegangen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de"><span class="end">sind</span> gegangen</td><td class="pron">они шли</td><td><button class="say" data-say="sie sind gegangen" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="tabpane" data-pane="haben">
+        <div class="tblwrap"><table>
+          <caption>essen (есть) — переходный · haben + gegessen</caption>
+          <thead><tr><th>Лицо</th><th>Perfekt</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de"><span class="end">habe</span> gegessen</td><td class="pron">я ел</td><td><button class="say" data-say="ich habe gegessen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de"><span class="end">hast</span> gegessen</td><td class="pron">ты ел</td><td><button class="say" data-say="du hast gegessen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de"><span class="end">hat</span> gegessen</td><td class="pron">он ел</td><td><button class="say" data-say="er hat gegessen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de"><span class="end">haben</span> gegessen</td><td class="pron">мы ели</td><td><button class="say" data-say="wir haben gegessen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de"><span class="end">habt</span> gegessen</td><td class="pron">вы ели</td><td><button class="say" data-say="ihr habt gegessen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de"><span class="end">haben</span> gegessen</td><td class="pron">они ели</td><td><button class="say" data-say="sie haben gegessen" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="tabpane" data-pane="reflex">
+        <div class="tblwrap"><table>
+          <caption>sich waschen (мыться) — возвратный · всегда haben</caption>
+          <thead><tr><th>Лицо</th><th>Perfekt</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de"><span class="end">habe</span> mich gewaschen</td><td class="pron">я умылся</td><td><button class="say" data-say="ich habe mich gewaschen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de"><span class="end">hast</span> dich gewaschen</td><td class="pron">ты умылся</td><td><button class="say" data-say="du hast dich gewaschen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de"><span class="end">hat</span> sich gewaschen</td><td class="pron">он умылся</td><td><button class="say" data-say="er hat sich gewaschen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de"><span class="end">haben</span> uns gewaschen</td><td class="pron">мы умылись</td><td><button class="say" data-say="wir haben uns gewaschen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de"><span class="end">habt</span> euch gewaschen</td><td class="pron">вы умылись</td><td><button class="say" data-say="ihr habt euch gewaschen" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de"><span class="end">haben</span> sich gewaschen</td><td class="pron">они умылись</td><td><button class="say" data-say="sie haben sich gewaschen" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Возвратные глаголы всегда берут <b>haben</b>. Даже если по смыслу что-то «происходит с телом» — это не движение в грамматическом смысле.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 18 conjugator tool ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">18</span><span class="eyebrow">Тренажёр · спрягалка</span></div>
+    <h2 class="title reveal">Выбери глагол — получи весь Perfekt</h2>
+    <div class="panel tilt reveal d1" style="margin-top:16px">
+      <div class="selrow">
+        <select id="verbSel"></select>
+        <span class="badge" id="verbBadge">—</span>
+      </div>
+      <div class="tblwrap"><table id="conjTbl">
+        <thead><tr><th>Лицо</th><th>Perfekt</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 19 QUIZ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">19</span><span class="eyebrow">Проверка · мини-квиз</span></div>
+    <h2 class="title reveal">Проверь себя. Без пощады</h2>
+    <div class="panel quiz tilt reveal d1" id="quiz" style="margin-top:16px"></div>
+    <div class="score" id="score"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== OUTRO ===================== -->
+<section class="outro">
+  <div class="wrap">
+    <p class="eyebrow reveal">Итог</p>
+    <p class="big reveal d1">Perfekt — разговорный рабочий конь немецкого</p>
+    <div class="panel stack tilt reveal d2" style="max-width:640px;margin:22px auto 0;text-align:left">
+      <p class="beat">Слабые — считаются. ge + основа + t.</p>
+      <p class="beat">Сильные — запоминаются. ge + изменённая основа + en.</p>
+      <p class="beat">-ieren и неотделяемые приставки — без ge- вообще.</p>
+      <p class="beat">haben по умолчанию. sein — только для движения, смены состояния и себя самого.</p>
+      <p class="beat pow">Не бойся Perfekt. Это то, что реально говорят на улице.</p>
+      <p class="beat dim">Заговорил на кухне с другом-немцем — считай, познакомился с Perfekt лично.</p>
+    </div>
+    <div class="cta" style="justify-content:center">
+      <button class="btn btn-cream" id="outroPlay">🔊 Слушать итог</button>
+      <button class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ В начало</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROMO / AD ===================== -->
+<section class="promo">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="promo-badge">Личная история</span>
+      <h2 class="title" style="margin-top:14px">Учебник врал. Улица — нет</h2>
+    </div>
+
+    <div class="panel stack promo-story reveal d1" style="margin-top:22px">
+      <p class="beat">У меня была проблема. Я открывал учебник по немецкому и хотел плакать.</p>
+      <p class="beat dim">Там было про «Меня зовут Ганс» и «Стол стоит». А потом я выходил на улицу в Вене, и меня разматывала реальность.</p>
+      <p class="beat">Потому что в жизни тебе нужно не столы описывать, а ругаться в JobCenter, вызывать скорую и объяснять сантехнику, почему из трубы течёт говно.</p>
+      <p class="beat pow">У большинства в голове каша. Куча приложений, сохранённых картинок, открытых вкладок. Толку ноль. Ты всё равно мычишь.</p>
+    </div>
+
+    <div class="panel stack promo-story reveal d2" style="margin-top:16px">
+      <p class="beat">Мы с командой психанули и собрали Платформу в Notion.</p>
+      <p class="beat dim">Это не просто «курсик». Это система, чтобы выжить и заговорить.</p>
+    </div>
+
+    <div class="panel reveal d2" style="margin-top:16px;max-width:680px;margin-left:auto;margin-right:auto">
+      <div class="feat">
+        <div class="ico">📚</div>
+        <div><b>310+ гайдов (A0–C1)</b><p>Как этот, про Perfekt. Без академической духоты. Правило → как юзать, чтобы не звучать роботом.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🤖</div>
+        <div><b>Реальная жизнь, а не учебник</b><p>Симуляторы: переписываешься и говоришь с ИИ, который играет сотрудника банка или диспетчера скорой. Тупишь — он не поймёт. Всё как в жизни.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">📊</div>
+        <div><b>Умный трекер</b><p>Платформа сама пинает тебя, что учить дальше. The Wheel показывает, где ты реально проседаешь.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🗣️</div>
+        <div><b>2500+ слов с озвучкой</b><p>Те, что реально используют немцы. Не те, что пылились в словарях Гёте.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🎬</div>
+        <div><b>Фильмы и книги — уже отсортированы</b><p>Чтобы ты не смотрел «Свинку Пеппу», если у тебя уже B2.</p></div>
+      </div>
+    </div>
+
+    <!-- gallery of real platform screenshots -->
+    <p class="eyebrow center reveal" style="margin-top:40px">Как это выглядит изнутри</p>
+    <div class="gallery reveal d1" id="promoGallery">
+      <div class="gcard">
+        <img src="../assets/platform-dashboard.jpg" alt="Главная страница платформы Stellas Deutsch с подборкой ресурсов" loading="lazy">
+        <div class="gcap">Главная страница <span>Ютуб, мультфильмы, книги, подкасты — всё по уровню</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-wheel.jpg" alt="Диаграмма The Wheel — распределение времени по аспектам" loading="lazy">
+        <div class="gcap">The Wheel <span>Видно, во что реально уходит время — а во что нет</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-flashcards.jpg" alt="Флешкарты и система интервальных повторений слов" loading="lazy">
+        <div class="gcap">Флешкарты + интервалы <span>2500+ слов от A1 до C1, с переводом и повторением</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-habits.jpg" alt="Трекер привычек: чтение, слушание, разговорная практика" loading="lazy">
+        <div class="gcap">Трекер привычек <span>Чтение, слушание, письмо — стрик считается сам</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-grammar.jpg" alt="Раздел Грамматика со списком тем от A0 до C1" loading="lazy">
+        <div class="gcap">Грамматика целиком <span>От алфавита до Konjunktiv II — по уровням, без пропусков</span></div>
+      </div>
+    </div>
+    <p class="scrollrow-hint">листай карточки →</p>
+
+    <div class="pricecard reveal d2">
+      <div class="was">50 €</div>
+      <div class="now">30<sup>€</sup></div>
+      <div class="compare">Это 4 донера в Берлине. Или один коктейль в модном баре.<br>Донер ты съешь и забудешь. Платформа сэкономит годы позора и тысячи евро на репетиторах.</div>
+      <div class="cta" style="justify-content:center;margin-top:20px">
+        <a class="btn btn-cream" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Забрать систему</a>
+      </div>
+    </div>
+
+    <p class="promo-ps reveal">P.S. Платформа работает офлайн. Скачал Notion — и учишься хоть в бункере, хоть в метро. Никаких отмазок.</p>
+  </div>
+</section>
+
+<footer>
+  <svg class="flogo" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="#c8d3de">
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+    </g>
+    <g fill="none" stroke="#c8d3de" stroke-width="4.4" stroke-linecap="round">
+      <path d="M100 116 Q54 78 16 74"/><path d="M99 122 Q56 92 26 92"/><path d="M97 128 Q58 106 38 110"/>
+      <path d="M100 116 Q146 78 184 74"/><path d="M101 122 Q144 92 174 92"/><path d="M103 128 Q142 106 162 110"/>
+    </g>
+    <g fill="#c8d3de"><path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/></g>
+  </svg>
+  <p>Perfekt · гайд по немецкому в стиле <b>Шынгыса</b> · A2</p>
+  <p style="margin-top:8px;font-size:12px;opacity:.7">Озвучка работает через голосовой движок браузера (Web Speech API). Лучше всего в Chrome / Edge / Safari.</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ================= progress bar ================= */
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';},{passive:true});
+
+/* ================= feathers ================= */
+(function(){const c=document.getElementById('feathers');const N=window.innerWidth<640?9:16;
+for(let i=0;i<N;i++){const f=document.createElement('div');f.className='feather';
+const s=.5+Math.random()*1.1;f.style.left=(Math.random()*100)+'vw';
+f.style.transform='scale('+s+')';f.style.animationDuration=(9+Math.random()*12)+'s';
+f.style.animationDelay=(-Math.random()*15)+'s';f.style.opacity=(.08+Math.random()*.18);c.appendChild(f);}})();
+
+/* ================= reveal ================= */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+if(e.target.id&&e.target.id.startsWith('f'))return;io.unobserve(e.target);}});},{threshold:.16});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.formula').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),3500); // safety
+
+/* ================= usage chart ================= */
+const chart=document.getElementById('usageChart');
+const cio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+chart.querySelectorAll('.cfill').forEach(f=>f.style.width=f.dataset.w+'%');cio.disconnect();}});},{threshold:.3});
+cio.observe(chart);
+
+/* ================= SVG draw-in lines on scroll ================= */
+const hsDia=document.getElementById('hsDia');
+if(hsDia){const dio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+hsDia.classList.add('in');dio.disconnect();}});},{threshold:.25});
+dio.observe(hsDia);}
+
+/* ================= count-up numbers ================= */
+const statEls=document.querySelectorAll('.statnum[data-count]');
+if(statEls.length){
+  const animateCount=(el)=>{
+    const target=parseInt(el.dataset.count,10);
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){el.textContent=target;return;}
+    const dur=1200;const start=performance.now();
+    function step(now){
+      const p=Math.min(1,(now-start)/dur);
+      const eased=1-Math.pow(1-p,3);
+      el.textContent=Math.round(eased*target);
+      if(p<1)requestAnimationFrame(step);else el.textContent=target;
+    }
+    requestAnimationFrame(step);
+  };
+  const sio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+    animateCount(e.target);sio.unobserve(e.target);}});},{threshold:.5});
+  statEls.forEach(el=>sio.observe(el));
+}
+
+/* ================= hover tilt on panels ================= */
+(function(){
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch=window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if(reduced||isTouch)return;
+  document.querySelectorAll('.tilt').forEach(card=>{
+    card.addEventListener('mousemove',(e)=>{
+      const r=card.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-0.5;
+      const y=(e.clientY-r.top)/r.height-0.5;
+      card.style.transform='perspective(900px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg) translateZ(0)';
+    });
+    card.addEventListener('mouseleave',()=>{card.style.transform='';});
+  });
+})();
+
+/* ================= flip cards ================= */
+document.addEventListener('click',e=>{
+  const fc=e.target.closest('.flipcard');
+  if(!fc)return;
+  fc.classList.toggle('flipped');
+});
+
+/* ================= TTS ================= */
+let VOICES=[];
+function loadVoices(){VOICES=speechSynthesis.getVoices();}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(lang){const base=lang.split('-')[0];
+return VOICES.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||VOICES.find(v=>v.lang.toLowerCase().startsWith(base))||null;}
+let curBtn=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function speak(text,lang,btn){
+  if(!('speechSynthesis' in window)){toast('Браузер не поддерживает озвучку 🙈');return;}
+  speechSynthesis.cancel();
+  if(curBtn){curBtn.classList.remove('playing');if(curBtn===btn){curBtn=null;return;}}
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang.startsWith('de')?.86:.98;u.pitch=1;
+  const v=pickVoice(lang);if(v)u.voice=v;
+  if(btn){btn.classList.add('playing');curBtn=btn;
+    u.onend=u.onerror=()=>{btn.classList.remove('playing');if(curBtn===btn)curBtn=null;};}
+  speechSynthesis.speak(u);
+  if(lang.startsWith('de')&&!pickVoice('de-DE')&&!pickVoice('de')){toast('Нет немецкого голоса в системе — читаю доступным 🗣️');}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;
+speak(b.dataset.say,b.dataset.lang||'de-DE',b);});
+
+/* hero / outro RU voiceovers */
+const introText="Учил немецкий. Дошёл до прошедшего времени. Думал, есть перфект и хватит. А немецкий говорит: не спеши. Перфект — это команда из двух: хабэн или зайн на второй позиции, и партицип цвай в конце предложения. Это то прошедшее, которое реально звучит в разговоре.";
+const outroText="Итог. Перфект — это разговорный рабочий конь немецкого. Слабые глаголы считаются: ге плюс основа плюс т. Сильные запоминаются: ге плюс изменённая основа плюс эн. Глаголы на ирен и с неотделяемыми приставками обходятся без ге вообще. Хабэн — это выбор по умолчанию. Зайн берут только глаголы движения, смены состояния, и сам зайн. Не бойся перфекта. Это то, что реально говорят на улице.";
+document.getElementById('heroPlay').onclick=function(){speak(introText,'ru-RU',null);toast('▶ Вступление · Perfekt');};
+document.getElementById('outroPlay').onclick=function(){speak(outroText,'ru-RU',null);toast('▶ Итог');};
+
+/* ================= tabs ================= */
+document.getElementById('tblTabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
+document.querySelectorAll('#tblTabs .tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('show',p.dataset.pane===t.dataset.p));});
+
+/* ================= separable prefix: ge- insertion demo ================= */
+const pd=document.getElementById('prefDemo'),pb=document.getElementById('prefBtn'),geBlob=document.getElementById('geBlob');
+pb.onclick=function(){const on=geBlob.classList.toggle('on');
+if(on){pb.textContent='↺ Убрать ge-';setTimeout(()=>speak('Ich habe das Fenster aufgemacht.','de-DE',null),350);}
+else{pb.textContent='▶ Показать вставку ge-';}};
+
+/* ================= subordinate clause word-order flip demo ================= */
+const subDemo=document.getElementById('subDemo'),subBtn=document.getElementById('subBtn');
+const subVerb=document.getElementById('subVerb'),subPart=document.getElementById('subPart');
+subBtn.onclick=function(){const flipped=subDemo.classList.toggle('flipped');
+if(flipped){
+  subDemo.innerHTML='<span>…, weil ich einen Film</span>';
+  subDemo.appendChild(subPart);subDemo.appendChild(subVerb);
+  subBtn.textContent='↺ Вернуть обратно';
+  setTimeout(()=>speak('..., weil ich einen Film gesehen habe.','de-DE',null),350);
+}else{
+  subDemo.innerHTML='<span>…, weil ich einen Film</span>';
+  subDemo.appendChild(subVerb);subDemo.appendChild(subPart);
+  subBtn.textContent='▶ Отправить глагол в конец';
+}};
+
+/* ================= conjugator ================= */
+const VERBS={
+ machen:{type:'слабый · haben',ru:'делать',aux:'haben',part:'gemacht',f:{'ich':'habe','du':'hast','er/sie/es':'hat','wir':'haben','ihr':'habt','sie/Sie':'haben'}},
+ lernen:{type:'слабый · haben',ru:'учить',aux:'haben',part:'gelernt',f:{'ich':'habe','du':'hast','er/sie/es':'hat','wir':'haben','ihr':'habt','sie/Sie':'haben'}},
+ arbeiten:{type:'слабый · +e · haben',ru:'работать',aux:'haben',part:'gearbeitet',f:{'ich':'habe','du':'hast','er/sie/es':'hat','wir':'haben','ihr':'habt','sie/Sie':'haben'}},
+ spielen:{type:'слабый · haben',ru:'играть',aux:'haben',part:'gespielt',f:{'ich':'habe','du':'hast','er/sie/es':'hat','wir':'haben','ihr':'habt','sie/Sie':'haben'}},
+ lesen:{type:'сильный · haben',ru:'читать',aux:'haben',part:'gelesen',f:{'ich':'habe','du':'hast','er/sie/es':'hat','wir':'haben','ihr':'habt','sie/Sie':'haben'}},
+ singen:{type:'сильный · haben',ru:'петь',aux:'haben',part:'gesungen',f:{'ich':'habe','du':'hast','er/sie/es':'hat','wir':'haben','ihr':'habt','sie/Sie':'haben'}},
+ essen:{type:'сильный · haben',ru:'есть',aux:'haben',part:'gegessen',f:{'ich':'habe','du':'hast','er/sie/es':'hat','wir':'haben','ihr':'habt','sie/Sie':'haben'}},
+ gehen:{type:'сильный · sein',ru:'идти',aux:'sein',part:'gegangen',f:{'ich':'bin','du':'bist','er/sie/es':'ist','wir':'sind','ihr':'seid','sie/Sie':'sind'}},
+ fahren:{type:'сильный · sein',ru:'ехать',aux:'sein',part:'gefahren',f:{'ich':'bin','du':'bist','er/sie/es':'ist','wir':'sind','ihr':'seid','sie/Sie':'sind'}},
+ aufstehen:{type:'сильный · sein',ru:'вставать',aux:'sein',part:'aufgestanden',f:{'ich':'bin','du':'bist','er/sie/es':'ist','wir':'sind','ihr':'seid','sie/Sie':'sind'}},
+ bleiben:{type:'сильный · sein',ru:'оставаться',aux:'sein',part:'geblieben',f:{'ich':'bin','du':'bist','er/sie/es':'ist','wir':'sind','ihr':'seid','sie/Sie':'sind'}},
+ studieren:{type:'-ieren · haben',ru:'учиться в вузе',aux:'haben',part:'studiert',f:{'ich':'habe','du':'hast','er/sie/es':'hat','wir':'haben','ihr':'habt','sie/Sie':'haben'}},
+ verstehen:{type:'неотд. приставка · haben',ru:'понимать',aux:'haben',part:'verstanden',f:{'ich':'habe','du':'hast','er/sie/es':'hat','wir':'haben','ihr':'habt','sie/Sie':'haben'}},
+ aufmachen:{type:'отд. приставка · haben',ru:'открывать',aux:'haben',part:'aufgemacht',f:{'ich':'habe','du':'hast','er/sie/es':'hat','wir':'haben','ihr':'habt','sie/Sie':'haben'}}
+};
+const sel=document.getElementById('verbSel');
+Object.keys(VERBS).forEach(k=>{const o=document.createElement('option');o.value=k;
+const lbl=VERBS[k].lbl||k;o.textContent=lbl+' — '+VERBS[k].ru;sel.appendChild(o);});
+const PRON={'ich':'ich','du':'du','er/sie/es':'er','wir':'wir','ihr':'ihr','sie/Sie':'sie'};
+function renderConj(k){const v=VERBS[k];
+document.getElementById('verbBadge').textContent=v.type;
+const tb=document.querySelector('#conjTbl tbody');tb.innerHTML='';
+Object.keys(v.f).forEach(p=>{const aux=v.f[p];const tr=document.createElement('tr');
+tr.innerHTML='<td>'+p+'</td><td class="de"><span class="end">'+aux+'</span> '+v.part+'</td><td><button class="say" data-say="'+PRON[p]+' '+aux+' '+v.part+'" data-lang="de-DE">▶</button></td>';
+tb.appendChild(tr);});}
+sel.onchange=()=>renderConj(sel.value);renderConj('machen');
+
+/* ================= quiz ================= */
+const QS=[
+ {q:'Perfekt чаще всего живёт в...',o:['официальных документах','разговоре и переписке','сказках'],a:1},
+ {q:'Partizip II глагола machen — это...',o:['machte','gemacht','gemachen'],a:1},
+ {q:'Почему studieren → studiert, без ge-?',o:['это исключение по памяти','глаголы на -ieren не берут ge-','опечатка'],a:1},
+ {q:'Ich ___ nach Hause gegangen. (движение → sein)',o:['habe','bin','hat'],a:1},
+ {q:'Ich habe meine Oma besucht — почему нет ge- перед besucht?',o:['besuchen — неотделяемая приставка be-','это сильный глагол','ge- потерялся случайно'],a:0},
+ {q:'В придаточном «…, weil ich einen Film…» глагол haben встаёт...',o:['на второе место','в самый конец, после Partizip II','перед подлежащим'],a:1},
+ {q:'sich waschen (возвратный) в Perfekt берёт...',o:['sein','haben всегда','то sein, то haben'],a:1},
+ {q:'Какой вспомогательный глагол выбран по умолчанию, если сомневаешься?',o:['sein','haben','можно любой'],a:1}
+];
+let done=0,right=0;
+const quiz=document.getElementById('quiz'),scoreEl=document.getElementById('score');
+QS.forEach((item,i)=>{const d=document.createElement('div');d.className='q';
+let opts='';item.o.forEach((o,j)=>{opts+='<button class="opt" data-i="'+i+'" data-j="'+j+'">'+o+'</button>';});
+d.innerHTML='<div class="qq">'+(i+1)+'. '+item.q+'</div><div class="opts">'+opts+'</div>';quiz.appendChild(d);});
+quiz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+const i=+b.dataset.i,j=+b.dataset.j;const parent=b.parentElement;
+if(parent.dataset.done)return;parent.dataset.done='1';
+const correct=QS[i].a;done++;
+parent.querySelectorAll('.opt').forEach(o=>{o.disabled=true;
+if(+o.dataset.j===correct)o.classList.add('correct');});
+if(j===correct){right++;}else{b.classList.add('wrong');}
+if(done===QS.length){const pct=Math.round(right/QS.length*100);
+let verdict=pct===100?'Идеально. Perfekt сдался.':pct>=70?'Крепко. Почти носитель разговорного немецкого.':pct>=40?'Норм. Ещё разок таблицы — и полетишь.':'Не беда. Пролистай вверх и вернись.';
+scoreEl.innerHTML='Результат: <b>'+right+' / '+QS.length+'</b> · '+verdict;
+scoreEl.scrollIntoView({behavior:'smooth',block:'center'});}
+else{scoreEl.innerHTML='Отвечено: <b>'+done+' / '+QS.length+'</b>';}});
+</script>
+</body>
+</html>

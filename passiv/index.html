@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PASSIV — немецкий прячет виноватого · в стиле Шынгыса</title>
+<meta name="description" content="Passiv по-человечески. Vorgangspassiv, Zustandspassiv, worden vs geworden, модальные глаголы в пассиве. Формулы, таблицы, озвучка, тренажёр.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070a; --bg2:#0a0e14; --panel:#0d131b; --panel2:#111a24;
+  --ink:#e9eef3; --muted:#93a1b0; --silver:#c8d3de;
+  --frost1:#dbe5ef; --frost2:#7f96aa;
+  --cream1:#efe8d6; --cream2:#d5c8a6; --cream-ink:#20262e;
+  --line:rgba(200,216,232,.14); --line2:rgba(200,216,232,.28);
+  --gold:#c8a869; --good:#7fd6a6; --bad:#e79191;
+  --shadow:0 20px 60px rgba(0,0,0,.55);
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #12202e 0%, transparent 55%),
+    radial-gradient(900px 600px at 90% 20%, #0f1922 0%, transparent 60%),
+    linear-gradient(180deg,#05070a 0%, #070b10 40%, #05070a 100%);
+  color:var(--ink); font-family:var(--sans); font-weight:400;
+  line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  font-size:16px; letter-spacing:.1px;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- scroll progress ---------- */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--frost2),var(--frost1),var(--cream1));box-shadow:0 0 12px rgba(219,229,239,.5)}
+
+/* ---------- falling feathers ---------- */
+.feathers{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.feather{position:absolute;top:-60px;width:22px;height:22px;opacity:.22;
+  background:no-repeat center/contain;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 3C10 4 3.5 12.5 3 20.5c0 .5.6.8 1 .4C7 17 12 12 20 8c.6-.3.3-1-.3-.9C13 8.4 8 12 5.4 16.2 7 10 12.6 4.8 20.8 3.9 21.4 3.8 21.5 3 21 3z' fill='%23aeb9c6'/></svg>");
+  animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translateY(-60px) translateX(0) rotate(0deg);opacity:0}
+  10%{opacity:.22}
+  100%{transform:translateY(105vh) translateX(60px) rotate(320deg);opacity:.05}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px;position:relative;z-index:3}
+section{position:relative;z-index:3;padding:56px 0}
+.eyebrow{font-family:var(--sans);font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  font-size:11px;color:var(--frost2)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;margin:0}
+h2.title{font-size:clamp(26px,7vw,54px);text-transform:uppercase;letter-spacing:.02em;
+  overflow-wrap:break-word;word-break:break-word;hyphens:auto;
+  background:linear-gradient(180deg,#f4f8fc 0%,#aebdcb 70%,#8496a7 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 2px 30px rgba(150,180,210,.12);margin:.2em 0 .5em}
+.lead{color:var(--muted);font-size:clamp(15px,4.2vw,18px);max-width:60ch}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);border:0;margin:0}
+
+/* ---------- reveal anim ---------- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}
+.js .reveal.d3{transition-delay:.24s}.js .reveal.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important}.feather{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:80px 18px 60px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;top:12%;width:2px;height:60%;
+  background:linear-gradient(180deg,transparent,rgba(200,216,232,.35),transparent);opacity:.5}
+.hero::before{left:8%;transform:rotate(9deg)}
+.hero::after{right:8%;transform:rotate(-9deg)}
+@media(max-width:640px){.hero::before,.hero::after{display:none}}
+.logo{width:118px;height:118px;filter:drop-shadow(0 6px 24px rgba(200,220,240,.25));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero h1{font-size:clamp(40px,12.5vw,120px);letter-spacing:.01em;margin-top:14px;overflow-wrap:break-word;max-width:100%;
+  background:linear-gradient(180deg,#fbfdff,#b9c7d6 55%,#7f93a6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:var(--serif);font-style:italic;color:var(--silver);font-size:clamp(16px,4.6vw,22px);margin-top:2px}
+.hero .pitch{margin:22px auto 0;max-width:36ch;color:var(--muted);font-size:clamp(15px,4.3vw,18px)}
+.hero .pitch b{color:var(--ink);font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.chip{border:1px solid var(--line2);border-radius:12px;padding:9px 14px;background:rgba(17,26,36,.6);
+  backdrop-filter:blur(6px);font-size:12px;color:var(--silver);letter-spacing:.05em}
+.chip b{display:block;font-family:var(--serif);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em}
+.cta{display:inline-flex;gap:10px;align-items:center;margin-top:30px;flex-wrap:wrap;justify-content:center}
+.btn{font-family:var(--serif);font-weight:700;letter-spacing:.03em;border:0;cursor:pointer;
+  padding:15px 26px;border-radius:14px;font-size:16px;transition:transform .15s ease,box-shadow .25s ease;
+  text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-cream{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink);
+  box-shadow:0 14px 34px rgba(214,200,166,.18)}
+.btn-cream:hover{box-shadow:0 18px 44px rgba(214,200,166,.3)}
+.btn-ghost{background:rgba(18,28,38,.55);color:var(--silver);border:1px solid var(--line2)}
+.scrollhint{margin-top:34px;color:var(--frost2);font-size:11px;letter-spacing:.3em;text-transform:uppercase;animation:blink 2.4s infinite}
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ---------- cards / panels ---------- */
+.panel{background:linear-gradient(180deg,rgba(19,28,39,.9),rgba(11,17,24,.9));
+  border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- hover-tilt (new) ---------- */
+.tilt{transform-style:preserve-3d;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease;will-change:transform}
+.tilt:hover{box-shadow:0 26px 70px rgba(0,0,0,.6)}
+@media(hover:none){.tilt{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.tilt{transition:none!important;transform:none!important}}
+
+/* narrative blocks in Shyngys style */
+.beat{font-size:clamp(17px,4.7vw,21px);line-height:1.5;color:var(--ink);margin:0 0 4px}
+.beat.dim{color:var(--muted)}
+.beat.pow{font-family:var(--serif);font-weight:700;font-size:clamp(19px,5.4vw,26px);
+  background:linear-gradient(180deg,#f2f6fa,#aebccb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stack .beat{margin-bottom:10px}
+.stack .beat:last-child{margin-bottom:0}
+
+/* ---------- de examples with TTS ---------- */
+.ex{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);
+  border-radius:12px;background:rgba(15,24,33,.7);margin:8px 0;flex-wrap:wrap}
+.ex .de{font-family:var(--serif);font-size:clamp(16px,4.6vw,19px);color:#fff}
+.ex .de .hl{color:var(--gold);font-style:italic}
+.ex .ru{color:var(--muted);font-size:13px;width:100%;order:3}
+.ex .flag{font-size:15px}
+.say{margin-left:auto;order:2;display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid var(--line2);
+  background:rgba(219,229,239,.06);color:var(--frost1);cursor:pointer;transition:.2s;font-size:16px}
+.say:hover{background:rgba(219,229,239,.16)}
+.say.playing{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink);
+  box-shadow:0 0 0 4px rgba(219,229,239,.14);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(219,229,239,.12)}50%{box-shadow:0 0 0 9px rgba(219,229,239,.03)}}
+
+/* ---------- FORMULA ---------- */
+.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:18px 0}
+.tok{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.8vw,22px);padding:12px 16px;
+  border-radius:12px;border:1px solid var(--line2);background:rgba(17,26,36,.7);white-space:nowrap}
+.tok.stem{background:linear-gradient(180deg,rgba(219,229,239,.14),rgba(127,150,170,.1));color:#eaf1f8}
+.tok.suf{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)}
+.tok.end{border-style:dashed;color:var(--silver)}
+.op{font-family:var(--serif);font-size:22px;color:var(--frost2)}
+.arrow{font-size:22px;color:var(--gold)}
+.formula .tok{opacity:0;transform:translateY(10px) scale(.96);animation:pop .5s forwards}
+.formula.in .t1{animation-delay:.05s}.formula.in .t2{animation-delay:.25s}
+.formula.in .t3{animation-delay:.45s}.formula.in .t4{animation-delay:.65s}
+.formula.in .t5{animation-delay:.85s}.formula.in .t6{animation-delay:1.05s}
+.formula:not(.in) .tok{animation:none;opacity:1;transform:none}
+@keyframes pop{to{opacity:1;transform:none}}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.note b{color:var(--gold)}
+
+/* ---------- TABLES ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.03em;padding:10px 15px;border-radius:11px;
+  border:1px solid var(--line2);background:rgba(15,24,33,.6);color:var(--muted);cursor:pointer;transition:.2s}
+.tab.active{background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219;border-color:transparent}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+caption{caption-side:top;text-align:left;font-family:var(--serif);font-weight:700;color:var(--silver);
+  padding:14px 16px 6px;font-size:16px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:rgba(17,26,36,.9);color:var(--frost2);font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+tbody tr:nth-child(odd){background:rgba(255,255,255,.015)}
+td .pron{color:var(--muted)}
+td.de{font-family:var(--serif);color:#fff;font-size:15px}
+td .end{color:var(--gold);font-weight:700}
+td .say{width:32px;height:32px;min-width:32px;font-size:13px;margin:0}
+.tabpane{display:none}.tabpane.show{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- diagrams ---------- */
+.dia{width:100%;height:auto;display:block}
+.diagram-card{padding:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* usage bar chart */
+.chart{margin-top:8px}
+.crow{margin:14px 0}
+.clab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;color:var(--silver)}
+.ctrack{height:16px;border-radius:9px;background:rgba(255,255,255,.05);overflow:hidden;border:1px solid var(--line)}
+.cfill{height:100%;width:0;border-radius:9px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.cfill.perf{background:linear-gradient(90deg,#5f7488,#aebfd0)}
+.cfill.prat{background:linear-gradient(90deg,var(--cream2),var(--cream1))}
+
+/* ---------- draw-in SVG lines (new) ---------- */
+.drawline{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.dia.in .drawline{stroke-dashoffset:0}
+.dia.in .drawline.l2{transition-delay:.3s}
+.dia.in .drawline.l3{transition-delay:.6s}
+.dia.in .slideobj{transition:transform 1s cubic-bezier(.3,.1,.2,1) .5s,opacity .6s ease .5s}
+.dia:not(.in) .slideobj{opacity:0}
+.dia.in .slideobj{opacity:1}
+@media(prefers-reduced-motion:reduce){.drawline{stroke-dashoffset:0!important;transition:none!important}.dia .slideobj{transform:none!important;opacity:1!important;transition:none!important}}
+
+/* ---------- flip card (new) ---------- */
+.flipzone{perspective:1400px}
+.flipcard{position:relative;width:100%;min-height:230px;cursor:pointer}
+.flipinner{position:relative;width:100%;height:100%;min-height:230px;transition:transform .7s cubic-bezier(.3,.1,.2,1);
+  transform-style:preserve-3d}
+.flipcard.flipped .flipinner{transform:rotateY(180deg)}
+.flipface{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;border:1px solid var(--line2);
+  padding:20px;display:flex;flex-direction:column;justify-content:center;background:rgba(15,24,33,.85)}
+.flipface.front{background:linear-gradient(180deg,rgba(127,150,170,.14),rgba(15,24,33,.9))}
+.flipface.back{transform:rotateY(180deg);background:linear-gradient(180deg,rgba(200,168,105,.14),rgba(15,24,33,.92))}
+.fliptag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+.fliphint{text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--frost2);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.flipinner{transition:none}}
+
+/* ---------- sentence rearrange (new) ---------- */
+.rearrange{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:64px;align-items:center;padding:10px}
+.chip-word{font-family:var(--serif);font-weight:700;font-size:clamp(14px,4vw,18px);padding:9px 14px;border-radius:10px;
+  border:1px solid var(--line2);background:rgba(17,26,36,.75);color:#eaf1f8;transition:transform .7s cubic-bezier(.3,.1,.2,1),
+  background .5s ease,color .5s ease,opacity .5s ease;white-space:nowrap}
+.chip-word.subj{background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219}
+.chip-word.verb{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)}
+.chip-word.obj{background:rgba(200,168,105,.22);border-color:rgba(200,168,105,.5);color:#fff}
+.chip-word.ghost{opacity:.25;font-style:italic}
+.chip-word.fade-out{opacity:0;transform:scale(.7)}
+
+/* ---------- separable prefix demo ---------- */
+.prefix-demo{font-family:var(--serif);font-size:clamp(17px,5vw,24px);color:#fff;text-align:center;
+  padding:20px;min-height:70px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.pref{display:inline-block;padding:4px 12px;border-radius:9px;background:linear-gradient(180deg,var(--cream1),var(--cream2));
+  color:var(--cream-ink);transition:transform .7s cubic-bezier(.5,-0.3,.3,1.4),opacity .5s;font-weight:700}
+.prefix-demo.split .pref{transform:translateX(30vw)}
+.slot{opacity:.35;font-style:italic}
+.slot.on{opacity:1;color:var(--gold)}
+
+/* ---------- QUIZ ---------- */
+.quiz{margin-top:8px}
+.q{border-bottom:1px solid var(--line);padding:18px 0}
+.q:last-child{border-bottom:0}
+.q .qq{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.6vw,19px);margin-bottom:12px;color:#fff}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;border:1px solid var(--line2);background:rgba(15,24,33,.6);color:var(--ink);
+  padding:13px 15px;border-radius:11px;cursor:pointer;font-family:var(--sans);font-size:15px;transition:.15s}
+.opt:hover{border-color:var(--frost2);background:rgba(20,32,44,.8)}
+.opt.correct{background:rgba(127,214,166,.14);border-color:var(--good);color:#d9f5e6}
+.opt.wrong{background:rgba(231,145,145,.13);border-color:var(--bad);color:#f6dede}
+.opt:disabled{cursor:default}
+.score{margin-top:18px;text-align:center;font-family:var(--serif);font-size:20px;color:var(--silver);min-height:28px}
+.score b{color:var(--gold)}
+
+/* ---------- conjugator / selects ---------- */
+.selrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+select{font-family:var(--sans);font-weight:600;background:rgba(15,24,33,.9);color:var(--ink);
+  border:1px solid var(--line2);border-radius:11px;padding:12px 14px;font-size:15px;flex:1;min-width:180px}
+.badge{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:20px;
+  border:1px solid var(--line2);color:var(--frost2)}
+
+/* ---------- outro ---------- */
+.outro{text-align:center;padding:80px 18px}
+.outro .big{font-family:var(--serif);font-weight:900;font-size:clamp(26px,7.5vw,46px);text-transform:uppercase;
+  letter-spacing:.03em;background:linear-gradient(180deg,#f6fafe,#a9b9c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{border-top:1px solid var(--line);padding:34px 18px;text-align:center;color:var(--muted);font-size:13px;position:relative;z-index:3}
+footer .flogo{width:44px;height:44px;margin:0 auto 12px;opacity:.85}
+footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--line2)}
+
+.sectlabel{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.sectlabel .num{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.1em}
+
+/* ---------- signal chips ---------- */
+.chipwords{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.sigword{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;
+  border:1px solid var(--line2);background:rgba(15,24,33,.7);font-family:var(--serif);font-weight:700;
+  color:var(--gold);font-size:14px}
+.sigword span.ru{color:var(--muted);font-weight:400;font-family:var(--sans);font-size:12px}
+
+/* ---------- mistakes panel ---------- */
+.mistake{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.mistake:last-child{border-bottom:0}
+.mistake .no{font-family:var(--serif);font-weight:900;color:var(--bad);font-size:22px;min-width:30px}
+.mistake .txt b{color:#fff}
+.mistake .wrong{color:var(--bad);text-decoration:line-through;opacity:.8}
+.mistake .right{color:var(--good);font-weight:700}
+
+/* ---------- warning / callout box (new, for worden vs geworden) ---------- */
+.callout{border:1px solid rgba(231,145,145,.4);background:
+    radial-gradient(500px 260px at 15% 0%, rgba(231,145,145,.12), transparent 60%),
+    linear-gradient(180deg,rgba(19,28,39,.95),rgba(11,17,24,.95));
+  border-radius:18px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.callout::before{content:"⚠";position:absolute;top:-10px;right:6px;font-size:110px;opacity:.06;line-height:1}
+.callout-badge{display:inline-block;padding:6px 14px;border-radius:20px;background:rgba(231,145,145,.16);
+  border:1px solid rgba(231,145,145,.4);color:#f3b8b8;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+.vs-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:16px 0}
+.vs-box{padding:14px 20px;border-radius:12px;font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.6vw,20px)}
+.vs-box.no{background:rgba(231,145,145,.14);border:1px solid var(--bad);color:#f6dede;text-decoration:line-through}
+.vs-box.yes{background:rgba(127,214,166,.14);border:1px solid var(--good);color:#d9f5e6}
+.vs-vs{font-family:var(--sans);color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- promo / ad section ---------- */
+.promo{background:
+    radial-gradient(700px 400px at 20% 0%, rgba(200,168,105,.08), transparent 60%),
+    linear-gradient(180deg,#070a0f,#0a0e15 40%,#070a0f);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:70px 0}
+.promo-badge{display:inline-block;padding:7px 16px;border-radius:20px;background:rgba(231,145,145,.12);
+  border:1px solid rgba(231,145,145,.35);color:#f3b8b8;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.promo h2.title{background:linear-gradient(180deg,#fff6e2,var(--gold) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.promo-story{max-width:680px;margin:0 auto}
+.feat{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.feat:last-child{border-bottom:0}
+.feat .ico{font-size:22px;min-width:36px;text-align:center}
+.feat b{color:#fff;font-family:var(--serif);font-size:16px}
+.feat p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.gallery{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 18px;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{height:6px}
+.gallery::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+.gcard{scroll-snap-align:center;flex:0 0 78%;max-width:340px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line2);background:var(--panel2);box-shadow:var(--shadow)}
+@media(min-width:640px){.gcard{flex-basis:44%}}
+@media(min-width:980px){.gcard{flex-basis:29%}}
+.gcard img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+.gcap{padding:12px 14px;font-family:var(--serif);font-weight:700;color:var(--silver);font-size:14px}
+.gcap span{display:block;font-family:var(--sans);font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.scrollrow-hint{text-align:center;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--frost2);margin-top:-6px}
+.pricecard{max-width:420px;margin:30px auto 0;text-align:center;border-radius:20px;padding:30px 24px;
+  background:linear-gradient(180deg,rgba(200,168,105,.1),rgba(17,26,36,.9));border:1px solid rgba(200,168,105,.35)}
+.pricecard .was{color:var(--muted);text-decoration:line-through;font-size:16px}
+.pricecard .now{font-family:var(--serif);font-weight:900;font-size:52px;color:#fff;line-height:1}
+.pricecard .now sup{font-size:22px;color:var(--gold)}
+.pricecard .compare{color:var(--muted);font-size:13px;margin-top:8px}
+.promo-ps{max-width:640px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:13px;font-style:italic}
+
+/* toast for TTS unsupported */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;
+  background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:12px 18px;border-radius:12px;
+  font-size:13px;z-index:200;transition:.3s;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* --- mobile grid overflow guard (injected) --- */
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid>*{min-width:0}
+.formula{flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="feathers" id="feathers" aria-hidden="true"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <!-- LOGO -->
+  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Логотип">
+    <g fill="#ffffff">
+      <!-- stars -->
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(64,54) scale(.5)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(134,50) scale(.62)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(160,62) scale(.34)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <path d="M40 46a9 9 0 1 0 3.6 16.2A11 11 0 1 1 40 46z"/>
+    </g>
+    <!-- bird: line-art wings + body -->
+    <g fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- left wing feathers -->
+      <path d="M100 116 Q54 78 16 74"/>
+      <path d="M99 122 Q56 92 26 92"/>
+      <path d="M97 128 Q58 106 38 110"/>
+      <path d="M95 134 Q62 120 50 126"/>
+      <!-- right wing feathers -->
+      <path d="M100 116 Q146 78 184 74"/>
+      <path d="M101 122 Q144 92 174 92"/>
+      <path d="M103 128 Q142 106 162 110"/>
+      <path d="M105 134 Q138 120 150 126"/>
+    </g>
+    <g fill="#ffffff">
+      <!-- head/neck -->
+      <path d="M100 104c-5 0-9 4-9 10 0 5 4 9 9 9s9-4 9-9c0-6-4-10-9-10z"/>
+      <!-- body + tail feathers -->
+      <path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/>
+      <path d="M100 150c-4 8-9 12-15 14 5 1 10-1 15-5 5 4 10 6 15 5-6-2-11-6-15-14z"/>
+    </g>
+  </svg>
+
+  <p class="eyebrow reveal">Немецкий · Уровень B1 · Грамматика без занудства</p>
+  <h1 class="reveal d1">PASSIV</h1>
+  <div class="sub reveal d1">немецкий прячет виноватого</div>
+  <p class="pitch reveal d2">Шёл по Вене. Читал вывески. Никто нигде не назван. <b>Всё просто «делается» само.</b></p>
+
+  <div class="meta reveal d3">
+    <div class="chip">формат<b>онлайн-гайд</b></div>
+    <div class="chip">уровень<b>B1</b></div>
+    <div class="chip">на разбор<b>9 минут</b></div>
+  </div>
+
+  <div class="cta reveal d3">
+    <button class="btn btn-cream" onclick="document.getElementById('intro').scrollIntoView()">Разобраться</button>
+    <button class="btn btn-ghost" id="heroPlay">🔊 Слушать вступление</button>
+  </div>
+  <div class="scrollhint">листай вниз ↓</div>
+</header>
+
+<!-- ===================== 01 INTRO (Shyngys narrative) ===================== -->
+<section id="intro">
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">01</span><span class="eyebrow">С чего всё началось</span></div>
+    <h2 class="title reveal">Вывеска, которая никого не обвиняет</h2>
+    <div class="panel stack reveal d1 tilt" style="max-width:720px">
+      <p class="beat">Стою у магазина в Вене. Дверь закрыта. На табличке: «Hier wird nicht geraucht».</p>
+      <p class="beat dim">Дословно — «здесь не курится». Не «не кури», не «курить запрещено директором». Просто — не курится. Само.</p>
+      <p class="beat">Иду дальше. Стройка. Табличка: «Der Zutritt wird kontrolliert» — вход контролируется. Кем? Молчание.</p>
+      <p class="beat pow">Немецкий обожает прятать виноватого. Это и есть Passiv.</p>
+      <p class="beat dim">Не «кто сделал», а «что происходит». Действие есть. Актёра нет на сцене — он за кулисами.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 02 WHAT IS IT ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">02</span><span class="eyebrow">Что это вообще</span></div>
+    <h2 class="title reveal">Пассив прячет того, кто делает</h2>
+    <div class="grid c2">
+      <div class="panel stack reveal d1 tilt">
+        <p class="beat">В активе есть герой. Он делает. Der Koch kocht die Suppe — повар варит суп.</p>
+        <p class="beat dim">В пассиве повара сдвигают за кулисы. На сцену выходит суп.</p>
+        <p class="beat">Die Suppe wird gekocht. Суп варится. Кем — не важно. Важен процесс.</p>
+        <p class="beat pow">Фокус смещён с деятеля на действие и объект.</p>
+      </div>
+      <div class="panel reveal d2 tilt">
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de">Der Koch <span class="hl">kocht</span> die Suppe.</span>
+          <button class="say" data-say="Der Koch kocht die Suppe." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">Повар варит суп. — актив, герой в кадре</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de">Die Suppe <span class="hl">wird gekocht</span>.</span>
+          <button class="say" data-say="Die Suppe wird gekocht." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">Суп варится. — пассив, повар исчез</span>
+        </div>
+        <p class="note">Одно и то же событие. <b>Разный герой сцены.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 DIAGRAM: usage context ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">03</span><span class="eyebrow">Диаграмма · где живёт пассив</span></div>
+    <h2 class="title reveal">Бюрократия обожает. Кухня — не очень</h2>
+    <div class="panel diagram-card reveal d1 tilt">
+      <div class="chart" id="usageChart">
+        <div class="crow">
+          <div class="clab"><span>📋 Бюрократия / офиц. письма</span><span class="cnum">Passiv</span></div>
+          <div class="ctrack"><div class="cfill perf" data-w="86"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>🔬 Наука / инструкции</span><span class="cnum">Passiv</span></div>
+          <div class="ctrack"><div class="cfill perf" data-w="80"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>🪧 Вывески / объявления</span><span class="cnum">Passiv</span></div>
+          <div class="ctrack"><div class="cfill prat" data-w="68"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>☕ Обычная болтовня на кухне</span><span class="cnum">Passiv</span></div>
+          <div class="ctrack"><div class="cfill prat" data-w="15"></div></div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:linear-gradient(90deg,#5f7488,#aebfd0)"></span>формальные тексты</span>
+        <span><span class="dot" style="background:linear-gradient(90deg,var(--cream2),var(--cream1))"></span>повседневность</span>
+      </div>
+      <p class="note" style="margin-top:14px">Логика простая: там, где важен <b>процесс, а не человек</b>, пассив рулит. В разговоре о себе люди обычно называют себя — актив побеждает.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 04 FORMULA: Vorgangspassiv ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">04</span><span class="eyebrow">Формула · Vorgangspassiv</span></div>
+    <h2 class="title reveal">Пассив процесса. Главный игрок</h2>
+    <p class="lead reveal d1">Vorgangspassiv — это тот пассив, который ты видишь чаще всего. Он про действие в моменте, про сам процесс.</p>
+
+    <div class="panel reveal d2 tilt" style="margin-top:20px">
+      <div class="formula" id="f1">
+        <span class="tok stem t1">Subjekt</span>
+        <span class="op t2">+</span>
+        <span class="tok suf t3">werden</span>
+        <span class="op t4">+</span>
+        <span class="tok end t5">Partizip II</span>
+      </div>
+      <p class="note">werden спрягается и стоит на 2-м месте. Partizip II — в самом конце предложения.</p>
+    </div>
+
+    <div class="grid c3" style="margin-top:16px">
+      <div class="panel reveal d1 tilt">
+        <p class="beat pow" style="font-size:16px;margin-bottom:6px">Präsens</p>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Das Auto <span class="hl">wird repariert</span>.</span>
+          <button class="say" data-say="Das Auto wird repariert." data-lang="de-DE">▶</button>
+          <span class="ru">Машину ремонтируют (сейчас).</span>
+        </div>
+      </div>
+      <div class="panel reveal d2 tilt">
+        <p class="beat pow" style="font-size:16px;margin-bottom:6px">Präteritum</p>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Das Auto <span class="hl">wurde repariert</span>.</span>
+          <button class="say" data-say="Das Auto wurde repariert." data-lang="de-DE">▶</button>
+          <span class="ru">Машину отремонтировали (тогда).</span>
+        </div>
+      </div>
+      <div class="panel reveal d3 tilt">
+        <p class="beat pow" style="font-size:16px;margin-bottom:6px">Futur (редко)</p>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Das Auto <span class="hl">wird repariert werden</span>.</span>
+          <button class="say" data-say="Das Auto wird repariert werden." data-lang="de-DE">▶</button>
+          <span class="ru">Машину отремонтируют (в будущем). — формально, встречается редко</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 CALLOUT: worden vs geworden ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">05</span><span class="eyebrow">Ловушка № 1 · самая знаменитая</span></div>
+    <h2 class="title reveal">Perfekt Passiv. worden, а не geworden</h2>
+    <div class="callout reveal d1 tilt">
+      <span class="callout-badge">⚠ особый случай</span>
+      <p class="beat">В Perfekt Passiv у werden откусывают приставку ge-. Вместо geworden — сокращённое worden.</p>
+      <p class="beat dim">Это единственный глагол в немецком, у которого есть два разных Partizip II в зависимости от роли. geworden — когда werden значит «становиться». worden — когда werden просто помогает строить пассив.</p>
+      <div class="formula" id="f2">
+        <span class="tok stem t1">Subjekt</span>
+        <span class="op t2">+</span>
+        <span class="tok t3" style="background:rgba(17,26,36,.7)">sein</span>
+        <span class="op t4">+</span>
+        <span class="tok end t5">Partizip II</span>
+        <span class="op t6">+</span>
+        <span class="tok suf t6" style="background:linear-gradient(180deg,#f6e7b0,#d9c07a)">worden</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Das Auto <span class="hl">ist repariert worden</span>.</span>
+        <button class="say" data-say="Das Auto ist repariert worden." data-lang="de-DE">▶</button>
+        <span class="ru">Машину отремонтировали (и это готово). — Perfekt Passiv</span>
+      </div>
+      <div class="vs-row">
+        <div class="vs-box no">Das Auto ist repariert geworden.</div>
+        <div class="vs-vs">неверно</div>
+        <div class="vs-box yes">Das Auto ist repariert worden.</div>
+      </div>
+      <p class="note">Запомни так: <b>geworden</b> живёт там, где werden значит «стать» (Er ist Arzt geworden — он стал врачом). Во всех остальных пассивных конструкциях — только <b>worden</b>.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 06 Zustandspassiv + contrast ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">06</span><span class="eyebrow">Формула · Zustandspassiv</span></div>
+    <h2 class="title reveal">Пассив состояния. Дело уже сделано</h2>
+    <p class="lead reveal d1">Zustandspassiv описывает не процесс, а результат. Не «делается», а «уже сделано и так и стоит».</p>
+
+    <div class="panel reveal d2 tilt" style="margin-top:20px">
+      <div class="formula" id="f3">
+        <span class="tok stem t1">Subjekt</span>
+        <span class="op t2">+</span>
+        <span class="tok suf t3">sein</span>
+        <span class="op t4">+</span>
+        <span class="tok end t5">Partizip II</span>
+      </div>
+      <p class="note">sein вместо werden. Формула короче, а разница в смысле — огромная.</p>
+    </div>
+
+    <div class="panel reveal d1 tilt" style="margin-top:16px">
+      <div class="tblwrap"><table>
+        <caption>Процесс vs состояние — 4 пары</caption>
+        <thead><tr><th>⚙️ Vorgangspassiv (процесс)</th><th>🔒 Zustandspassiv (состояние)</th><th>Перевод</th></tr></thead>
+        <tbody>
+          <tr><td class="de">Der Laden <span class="end">wird</span> um 20 Uhr geschlossen.</td><td class="de">Der Laden <span class="end">ist</span> geschlossen.</td><td class="pron">Магазин закрывается в 20:00 / Магазин закрыт.</td></tr>
+          <tr><td class="de">Die Tür <span class="end">wird</span> geöffnet.</td><td class="de">Die Tür <span class="end">ist</span> geöffnet.</td><td class="pron">Дверь открывают / Дверь открыта.</td></tr>
+          <tr><td class="de">Das Zimmer <span class="end">wird</span> aufgeräumt.</td><td class="de">Das Zimmer <span class="end">ist</span> aufgeräumt.</td><td class="pron">Комнату убирают / Комната убрана.</td></tr>
+          <tr><td class="de">Der Brief <span class="end">wird</span> geschrieben.</td><td class="de">Der Brief <span class="end">ist</span> geschrieben.</td><td class="pron">Письмо пишут / Письмо написано.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Левая колонка — кино в процессе съёмки. Правая — уже готовый фильм на полке.</p>
+    </div>
+
+    <!-- FLIP CARD interactive -->
+    <div class="panel reveal d2 tilt" style="margin-top:16px">
+      <p class="beat pow" style="font-size:16px;margin-bottom:10px;text-align:center">Кликни карточку — переверни сценарий</p>
+      <div class="flipzone">
+        <div class="flipcard" id="flipCard">
+          <div class="flipinner">
+            <div class="flipface front">
+              <div class="fliptag">Vorgangspassiv · процесс</div>
+              <div class="ex" style="background:transparent;border:0;padding:6px 0">
+                <span class="flag">🇩🇪</span><span class="de">Der Laden <span class="hl">wird geschlossen</span>.</span>
+                <button class="say" data-say="Der Laden wird geschlossen." data-lang="de-DE">▶</button>
+                <span class="ru">Магазин закрывают прямо сейчас — действие идёт.</span>
+              </div>
+            </div>
+            <div class="flipface back">
+              <div class="fliptag">Zustandspassiv · состояние</div>
+              <div class="ex" style="background:transparent;border:0;padding:6px 0">
+                <span class="flag">🇩🇪</span><span class="de">Der Laden <span class="hl">ist geschlossen</span>.</span>
+                <button class="say" data-say="Der Laden ist geschlossen." data-lang="de-DE">▶</button>
+                <span class="ru">Магазин закрыт — факт, результат, хоть с утра.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="fliphint">👆 нажми, чтобы перевернуть</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 07 von vs durch decision diagram ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">07</span><span class="eyebrow">Диаграмма · von или durch</span></div>
+    <h2 class="title reveal">Кто виноват: человек или сила природы</h2>
+    <div class="grid c2">
+      <div class="panel stack reveal d1 tilt">
+        <p class="beat">Иногда хочется всё же назвать виновника. Пассив это позволяет — необязательно, но можно.</p>
+        <p class="beat dim">Живое существо, которое действует само — бери <b>von + Dativ</b>.</p>
+        <p class="beat dim">Безличная причина, стихия, инструмент — бери <b>durch + Akkusativ</b>.</p>
+        <p class="beat pow">Von — это «кто». Durch — это «из-за чего».</p>
+      </div>
+      <div class="panel reveal d2 tilt">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Das Fenster wurde <span class="hl">von dem Kind</span> zerbrochen.</span>
+          <button class="say" data-say="Das Fenster wurde von dem Kind zerbrochen." data-lang="de-DE">▶</button>
+          <span class="ru">Окно разбил ребёнок. — живой агент, von + Dativ</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Das Dorf wurde <span class="hl">durch den Sturm</span> zerstört.</span>
+          <button class="say" data-say="Das Dorf wurde durch den Sturm zerstört." data-lang="de-DE">▶</button>
+          <span class="ru">Деревню разрушил шторм. — безличная сила, durch + Akkusativ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel diagram-card reveal d3 tilt" style="margin-top:16px">
+      <svg class="dia" id="vonDurchDia" viewBox="0 0 680 320" role="img" aria-label="Диаграмма выбора von или durch">
+        <defs>
+          <linearGradient id="gFrost2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dbe5ef"/><stop offset="1" stop-color="#7f96aa"/></linearGradient>
+          <linearGradient id="gCream2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#efe8d6"/><stop offset="1" stop-color="#d5c8a6"/></linearGradient>
+          <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#7f96aa"/></marker>
+        </defs>
+        <g fill="none" stroke="#7f96aa" stroke-width="2.5" marker-end="url(#ar2)">
+          <path class="drawline l2" d="M340 78 L170 150"/>
+          <path class="drawline l3" d="M340 78 L510 150"/>
+        </g>
+        <g>
+          <rect x="238" y="30" width="204" height="48" rx="12" fill="url(#gCream2)"/>
+          <text x="340" y="60" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="17" fill="#20262e">Кто/что вызвало действие?</text>
+        </g>
+        <g font-family="Manrope,sans-serif" font-weight="700" font-size="14">
+          <rect x="70" y="154" width="200" height="66" rx="12" fill="#0e1620" stroke="#2a3a49"/>
+          <text x="170" y="182" text-anchor="middle" fill="#dbe5ef">Живое существо</text>
+          <text x="170" y="203" text-anchor="middle" fill="#93a1b0" font-size="12">человек, животное, das Kind</text>
+
+          <rect x="410" y="154" width="200" height="66" rx="12" fill="#0e1620" stroke="#2a3a49"/>
+          <text x="510" y="182" text-anchor="middle" fill="#dbe5ef">Сила / причина</text>
+          <text x="510" y="203" text-anchor="middle" fill="#93a1b0" font-size="12">der Sturm, das Feuer, ein Fehler</text>
+        </g>
+        <g class="slideobj" font-family="Manrope,sans-serif" font-size="14" font-weight="800">
+          <rect x="90" y="244" width="160" height="52" rx="12" fill="url(#gFrost2)"/>
+          <text x="170" y="276" text-anchor="middle" fill="#0b1219" font-size="18">von + Dativ</text>
+
+          <rect x="430" y="244" width="160" height="52" rx="12" fill="url(#gCream2)"/>
+          <text x="510" y="276" text-anchor="middle" fill="#20262e" font-size="18">durch + Akk.</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 08 Modalverben passiv formula + table ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">08</span><span class="eyebrow">Формула · Passiv с модальными</span></div>
+    <h2 class="title reveal">Модальный глагол командует, werden терпит</h2>
+    <p class="lead reveal d1">Это конструкция, без которой не живёт ни один договор, ни одна инструкция.</p>
+
+    <div class="panel reveal d2 tilt" style="margin-top:20px">
+      <div class="formula" id="f4">
+        <span class="tok t1" style="background:rgba(17,26,36,.7)">Subjekt</span>
+        <span class="op t2">+</span>
+        <span class="tok stem t3">Modalverb</span>
+        <span class="op t4">+</span>
+        <span class="tok end t5">Partizip II</span>
+        <span class="op t6">+</span>
+        <span class="tok suf t6">werden</span>
+      </div>
+      <p class="note">Модальный глагол спрягается и занимает 2-е место. <b>werden в инфинитиве</b> уезжает в самый конец, после Partizip II.</p>
+    </div>
+
+    <div class="panel reveal d1 tilt" style="margin-top:18px">
+      <div class="tabs" id="modalTabs">
+        <button class="tab active" data-p="muessen">müssen</button>
+        <button class="tab" data-p="koennen2">können</button>
+        <button class="tab" data-p="sollen">sollen</button>
+      </div>
+
+      <div class="tabpane show" data-pane="muessen">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Die Aufgabe <span class="hl">muss gemacht werden</span>.</span>
+          <button class="say" data-say="Die Aufgabe muss gemacht werden." data-lang="de-DE">▶</button>
+          <span class="ru">Задачу нужно сделать. — обязательность</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Der Vertrag <span class="hl">musste unterschrieben werden</span>.</span>
+          <button class="say" data-say="Der Vertrag musste unterschrieben werden." data-lang="de-DE">▶</button>
+          <span class="ru">Договор нужно было подписать.</span>
+        </div>
+      </div>
+      <div class="tabpane" data-pane="koennen2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Das Auto <span class="hl">konnte nicht repariert werden</span>.</span>
+          <button class="say" data-say="Das Auto konnte nicht repariert werden." data-lang="de-DE">▶</button>
+          <span class="ru">Машину не удалось починить. — возможность (отрицательная)</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Diese Frage <span class="hl">kann leicht beantwortet werden</span>.</span>
+          <button class="say" data-say="Diese Frage kann leicht beantwortet werden." data-lang="de-DE">▶</button>
+          <span class="ru">На этот вопрос легко можно ответить.</span>
+        </div>
+      </div>
+      <div class="tabpane" data-pane="sollen">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Der Vertrag <span class="hl">soll morgen unterschrieben werden</span>.</span>
+          <button class="say" data-say="Der Vertrag soll morgen unterschrieben werden." data-lang="de-DE">▶</button>
+          <span class="ru">Договор должны подписать завтра. — предписание, чужая воля</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Die Fenster <span class="hl">sollen geputzt werden</span>.</span>
+          <button class="say" data-say="Die Fenster sollen geputzt werden." data-lang="de-DE">▶</button>
+          <span class="ru">Окна должны быть вымыты.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 09 Active → Passive transformation tool ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">09</span><span class="eyebrow">Интерактив · превращение актива в пассив</span></div>
+    <h2 class="title reveal">Смотри, как объект лезет на трон</h2>
+    <p class="lead reveal d1">Активный Akkusativ-объект становится новым подлежащим. Старое подлежащее — либо исчезает, либо уходит во «von».</p>
+
+    <div class="panel reveal d2 tilt" style="margin-top:18px">
+      <div class="rearrange" id="rearrangeZone">
+        <span class="chip-word subj" data-role="subj">Der Koch</span>
+        <span class="chip-word verb" data-role="verb">kocht</span>
+        <span class="chip-word obj" data-role="obj">die Suppe</span>
+      </div>
+      <div class="cta" style="justify-content:center;margin-top:6px">
+        <button class="btn btn-cream" id="rearrangeBtn">▶ Превратить в пассив</button>
+        <button class="btn btn-ghost" id="rearrangeReset" style="display:none">↺ Вернуть актив</button>
+      </div>
+      <div class="ex" id="rearrangeResult" style="margin-top:14px;display:none">
+        <span class="flag">🇩🇪</span><span class="de">Die Suppe <span class="hl">wird</span> von dem Koch <span class="hl">gekocht</span>.</span>
+        <button class="say" data-say="Die Suppe wird von dem Koch gekocht." data-lang="de-DE">▶</button>
+        <span class="ru">Суп варится поваром. — объект стал подлежащим, повар ушёл во «von»</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 10 Impersonal passive ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">10</span><span class="eyebrow">Занятный факт · безличный пассив</span></div>
+    <h2 class="title reveal">Es wird getanzt. Без подлежащего вообще</h2>
+    <div class="grid c2">
+      <div class="panel stack reveal d1 tilt">
+        <p class="beat">Уникальная штука немецкого: пассив можно строить даже без объекта. От непереходных глаголов тоже.</p>
+        <p class="beat dim">Формальное «es» стоит на первом месте, если ничего другого нет. Если что-то другое есть — «es» пропадает.</p>
+        <p class="beat pow">Смысл не «кто-то танцует это», а просто: происходит танец. Действие ради действия.</p>
+      </div>
+      <div class="panel reveal d2 tilt">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de"><span class="hl">Es wird</span> getanzt.</span>
+          <button class="say" data-say="Es wird getanzt." data-lang="de-DE">▶</button>
+          <span class="ru">Идут танцы. / Народ танцует.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Hier <span class="hl">wird getanzt</span>.</span>
+          <button class="say" data-say="Hier wird getanzt." data-lang="de-DE">▶</button>
+          <span class="ru">Здесь танцуют. — «es» исчезло, т.к. «hier» уже занял первое место</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de"><span class="hl">Es wird</span> gebeten, die Schuhe auszuziehen.</span>
+          <button class="say" data-say="Es wird gebeten, die Schuhe auszuziehen." data-lang="de-DE">▶</button>
+          <span class="ru">Просьба снять обувь. — формальная вежливая просьба</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Sonntags <span class="hl">wird</span> hier <span class="hl">nicht gearbeitet</span>.</span>
+          <button class="say" data-say="Sonntags wird hier nicht gearbeitet." data-lang="de-DE">▶</button>
+          <span class="ru">По воскресеньям здесь не работают. — общее правило, без адресата</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 11 Signal words / contexts ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">11</span><span class="eyebrow">Словарь · сигналы и контексты</span></div>
+    <h2 class="title reveal">Где ты встретишь пассив чаще всего</h2>
+    <div class="grid c2">
+      <div class="panel stack reveal d1 tilt">
+        <p class="beat">Есть контексты-магниты. Заходишь туда — пассив уже ждёт тебя за углом.</p>
+        <p class="beat dim">Официальные бумаги, рецепты, законы, новости, инструкции по сборке мебели — всё это территория пассива.</p>
+      </div>
+      <div class="panel reveal d2 tilt">
+        <div class="chipwords">
+          <span class="sigword">Hier wird... <span class="ru">здесь ... -ся</span></span>
+          <span class="sigword">Es wird gebeten... <span class="ru">просьба...</span></span>
+          <span class="sigword">...muss ... werden <span class="ru">нужно сделать</span></span>
+          <span class="sigword">wurde gegründet <span class="ru">был основан</span></span>
+          <span class="sigword">wird verboten <span class="ru">запрещается</span></span>
+          <span class="sigword">ist geöffnet/geschlossen <span class="ru">открыто/закрыто</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="panel reveal d1 tilt" style="margin-top:16px">
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Die Firma <span class="hl">wurde</span> 1998 <span class="hl">gegründet</span>.</span>
+        <button class="say" data-say="Die Firma wurde 1998 gegründet." data-lang="de-DE">▶</button>
+        <span class="ru">Компания была основана в 1998. — типичный стиль новостей и Википедии</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Rauchen <span class="hl">wird</span> hier <span class="hl">verboten</span>.</span>
+        <button class="say" data-say="Rauchen wird hier verboten." data-lang="de-DE">▶</button>
+        <span class="ru">Курение здесь запрещается. — вывеска, закон</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Das Gemüse <span class="hl">wird</span> klein <span class="hl">geschnitten</span>.</span>
+        <button class="say" data-say="Das Gemüse wird klein geschnitten." data-lang="de-DE">▶</button>
+        <span class="ru">Овощи нарезаются мелко. — рецепт</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 12 Common mistakes ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">12</span><span class="eyebrow">Ловушки</span></div>
+    <h2 class="title reveal">Тут спотыкаются почти все</h2>
+    <div class="panel reveal d1 tilt" style="margin-top:16px">
+      <div class="mistake">
+        <span class="no">01</span>
+        <div class="txt"><b>Лепят geworden вместо worden в Perfekt Passiv.</b><br>
+        <span class="wrong">Das Auto ist repariert geworden</span> — ухо носителя морщится.<br>
+        <span class="right">Das Auto ist repariert worden.</span> geworden — только когда werden значит «становиться».</div>
+      </div>
+      <div class="mistake">
+        <span class="no">02</span>
+        <div class="txt"><b>Путают von и durch.</b><br>
+        <span class="wrong">durch dem Kind</span> — durch требует Akkusativ, не Dativ.<br>
+        <span class="right">durch das Kind</span> (если это причина) или <span class="right">von dem Kind</span> (если это живой агент).</div>
+      </div>
+      <div class="mistake">
+        <span class="no">03</span>
+        <div class="txt"><b>Забывают werden в конце модального пассива.</b><br>
+        <span class="wrong">Die Aufgabe muss gemacht</span> — предложение обрывается, будто повисло в воздухе.<br>
+        <span class="right">Die Aufgabe muss gemacht werden.</span> werden в инфинитиве обязателен.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">04</span>
+        <div class="txt"><b>Путают Vorgangspassiv и Zustandspassiv.</b><br>
+        <span class="wrong">«ist repariert» и «wird repariert» — это одно и то же»</span> — нет, не одно.<br>
+        <span class="right">wird repariert</span> — чинят прямо сейчас. <span class="right">ist repariert</span> — уже починена, состояние.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 13 TABLES (tabbed, full conjugation of Vorgangspassiv) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">13</span><span class="eyebrow">Таблицы спряжения · с озвучкой</span></div>
+    <h2 class="title reveal">werden по лицам — во всех временах</h2>
+    <p class="lead reveal d1">Жми ▶ у любой формы — услышишь, как звучит. Partizip II неизменен, меняется только werden.</p>
+
+    <div class="panel reveal d2 tilt" style="margin-top:18px">
+      <div class="tabs" id="tblTabs">
+        <button class="tab active" data-p="pres">Präsens Passiv</button>
+        <button class="tab" data-p="prat">Präteritum Passiv</button>
+        <button class="tab" data-p="perf">Perfekt Passiv</button>
+        <button class="tab" data-p="zustand">Zustandspassiv</button>
+      </div>
+
+      <div class="tabpane show" data-pane="pres">
+        <div class="tblwrap"><table>
+          <caption>gefragt werden (спрашивать) — Präsens Passiv</caption>
+          <thead><tr><th>Лицо</th><th>Форма</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de"><span class="end">werde</span> gefragt</td><td class="pron">меня спрашивают</td><td><button class="say" data-say="ich werde gefragt" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de"><span class="end">wirst</span> gefragt</td><td class="pron">тебя спрашивают</td><td><button class="say" data-say="du wirst gefragt" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de"><span class="end">wird</span> gefragt</td><td class="pron">его/её спрашивают</td><td><button class="say" data-say="er wird gefragt" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de"><span class="end">werden</span> gefragt</td><td class="pron">нас спрашивают</td><td><button class="say" data-say="wir werden gefragt" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de"><span class="end">werdet</span> gefragt</td><td class="pron">вас спрашивают</td><td><button class="say" data-say="ihr werdet gefragt" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de"><span class="end">werden</span> gefragt</td><td class="pron">их спрашивают</td><td><button class="say" data-say="sie werden gefragt" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="tabpane" data-pane="prat">
+        <div class="tblwrap"><table>
+          <caption>gefragt werden — Präteritum Passiv</caption>
+          <thead><tr><th>Лицо</th><th>Форма</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de"><span class="end">wurde</span> gefragt</td><td class="pron">меня спрашивали</td><td><button class="say" data-say="ich wurde gefragt" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de"><span class="end">wurdest</span> gefragt</td><td class="pron">тебя спрашивали</td><td><button class="say" data-say="du wurdest gefragt" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de"><span class="end">wurde</span> gefragt</td><td class="pron">его/её спрашивали</td><td><button class="say" data-say="er wurde gefragt" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de"><span class="end">wurden</span> gefragt</td><td class="pron">нас спрашивали</td><td><button class="say" data-say="wir wurden gefragt" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de"><span class="end">wurdet</span> gefragt</td><td class="pron">вас спрашивали</td><td><button class="say" data-say="ihr wurdet gefragt" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de"><span class="end">wurden</span> gefragt</td><td class="pron">их спрашивали</td><td><button class="say" data-say="sie wurden gefragt" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="tabpane" data-pane="perf">
+        <div class="tblwrap"><table>
+          <caption>gefragt werden — Perfekt Passiv · внимание на worden</caption>
+          <thead><tr><th>Лицо</th><th>Форма</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de">bin gefragt <span class="end">worden</span></td><td class="pron">меня спросили</td><td><button class="say" data-say="ich bin gefragt worden" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de">bist gefragt <span class="end">worden</span></td><td class="pron">тебя спросили</td><td><button class="say" data-say="du bist gefragt worden" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de">ist gefragt <span class="end">worden</span></td><td class="pron">его/её спросили</td><td><button class="say" data-say="er ist gefragt worden" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de">sind gefragt <span class="end">worden</span></td><td class="pron">нас спросили</td><td><button class="say" data-say="wir sind gefragt worden" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de">seid gefragt <span class="end">worden</span></td><td class="pron">вас спросили</td><td><button class="say" data-say="ihr seid gefragt worden" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de">sind gefragt <span class="end">worden</span></td><td class="pron">их спросили</td><td><button class="say" data-say="sie sind gefragt worden" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Вспомогательный глагол — всегда <b>sein</b>, даже если основной глагол обычно берёт haben. И на конце — <b>worden</b>, никогда geworden.</p>
+      </div>
+
+      <div class="tabpane" data-pane="zustand">
+        <div class="tblwrap"><table>
+          <caption>geöffnet sein (быть открытым) — Zustandspassiv</caption>
+          <thead><tr><th>Лицо</th><th>Форма</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>ich</td><td class="de"><span class="end">bin</span> geöffnet</td><td class="pron">я открыт(а)</td><td><button class="say" data-say="ich bin geöffnet" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>du</td><td class="de"><span class="end">bist</span> geöffnet</td><td class="pron">ты открыт(а)</td><td><button class="say" data-say="du bist geöffnet" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>er/sie/es</td><td class="de"><span class="end">ist</span> geöffnet</td><td class="pron">оно открыто</td><td><button class="say" data-say="es ist geöffnet" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>wir</td><td class="de"><span class="end">sind</span> geöffnet</td><td class="pron">мы открыты</td><td><button class="say" data-say="wir sind geöffnet" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>ihr</td><td class="de"><span class="end">seid</span> geöffnet</td><td class="pron">вы открыты</td><td><button class="say" data-say="ihr seid geöffnet" data-lang="de-DE">▶</button></td></tr>
+            <tr><td>sie/Sie</td><td class="de"><span class="end">sind</span> geöffnet</td><td class="pron">они открыты</td><td><button class="say" data-say="sie sind geöffnet" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 14 Prefix-style demo repurposed: werden position ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">14</span><span class="eyebrow">Интерактив · куда улетает werden</span></div>
+    <h2 class="title reveal">В модальном пассиве werden всегда в хвосте</h2>
+    <div class="grid c2">
+      <div class="panel stack reveal d1 tilt">
+        <p class="beat">В простом Vorgangspassiv werden стоит на 2-м месте, спрягается.</p>
+        <p class="beat dim">Но стоит добавить модальный глагол — werden теряет спряжение, превращается в инфинитив и улетает в конец предложения.</p>
+        <p class="beat">Модальный глагол занимает освободившееся 2-е место.</p>
+        <button class="btn btn-cream" id="prefBtn" style="margin-top:6px">▶ Показать перелёт</button>
+      </div>
+      <div class="panel reveal d2 tilt">
+        <div class="prefix-demo" id="prefDemo">
+          <span>Die Aufgabe muss gemacht</span>
+          <span class="pref">werden</span>
+          <span class="slot">___</span>
+        </div>
+        <div class="ex" style="margin-top:6px">
+          <span class="flag">🇩🇪</span><span class="de">Die Aufgabe muss gemacht <span class="hl">werden</span>.</span>
+          <button class="say" data-say="Die Aufgabe muss gemacht werden." data-lang="de-DE">▶</button>
+          <span class="ru">Задачу нужно сделать. — werden долетело до самого конца</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 15 CONJUGATOR ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">15</span><span class="eyebrow">Тренажёр · спрягалка пассива</span></div>
+    <h2 class="title reveal">Выбери глагол — получи Passiv по лицам</h2>
+    <div class="panel reveal d1 tilt" style="margin-top:16px">
+      <div class="selrow">
+        <select id="verbSel"></select>
+        <span class="badge" id="verbBadge">—</span>
+      </div>
+      <div class="tblwrap"><table id="conjTbl">
+        <thead><tr><th>Лицо</th><th>Präsens Passiv</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 16 QUIZ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">16</span><span class="eyebrow">Проверка · мини-квиз</span></div>
+    <h2 class="title reveal">Проверь себя. Без пощады</h2>
+    <div class="panel quiz reveal d1" id="quiz" style="margin-top:16px"></div>
+    <div class="score" id="score"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 17 OUTRO ===================== -->
+<section class="outro">
+  <div class="wrap">
+    <p class="eyebrow reveal">Итог</p>
+    <p class="big reveal d1">Passiv — грамматика без виноватых</p>
+    <div class="panel stack reveal d2" style="max-width:640px;margin:22px auto 0;text-align:left">
+      <p class="beat">Vorgangspassiv — werden + Partizip II. Про процесс. Кто-то что-то делает прямо сейчас.</p>
+      <p class="beat">Zustandspassiv — sein + Partizip II. Про результат. Дело уже сделано, осталось состояние.</p>
+      <p class="beat">Perfekt Passiv — запомни железно: worden, не geworden.</p>
+      <p class="beat">С модальными глаголами werden уезжает в инфинитиве в самый конец.</p>
+      <p class="beat pow">Хочешь звучать бюрократично и солидно — используй пассив. Хочешь по-человечески — называй героя.</p>
+      <p class="beat dim">Увидел вывеску «Hier wird...» — считай, поздоровался с пассивом лично.</p>
+    </div>
+    <div class="cta" style="justify-content:center">
+      <button class="btn btn-cream" id="outroPlay">🔊 Слушать итог</button>
+      <button class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ В начало</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROMO / AD ===================== -->
+<section class="promo">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="promo-badge">Личная история</span>
+      <h2 class="title" style="margin-top:14px">Учебник врал. Улица — нет</h2>
+    </div>
+
+    <div class="panel stack promo-story reveal d1" style="margin-top:22px">
+      <p class="beat">У меня была проблема. Я открывал учебник по немецкому и хотел плакать.</p>
+      <p class="beat dim">Там было про «Меня зовут Ганс» и «Стол стоит». А потом я выходил на улицу в Вене, и меня разматывала реальность.</p>
+      <p class="beat">Потому что в жизни тебе нужно не столы описывать, а ругаться в JobCenter, вызывать скорую и объяснять сантехнику, почему из трубы течёт говно.</p>
+      <p class="beat pow">У большинства в голове каша. Куча приложений, сохранённых картинок, открытых вкладок. Толку ноль. Ты всё равно мычишь.</p>
+    </div>
+
+    <div class="panel stack promo-story reveal d2" style="margin-top:16px">
+      <p class="beat">Мы с командой психанули и собрали Платформу в Notion.</p>
+      <p class="beat dim">Это не просто «курсик». Это система, чтобы выжить и заговорить.</p>
+    </div>
+
+    <div class="panel reveal d2" style="margin-top:16px;max-width:680px;margin-left:auto;margin-right:auto">
+      <div class="feat">
+        <div class="ico">📚</div>
+        <div><b>310+ гайдов (A0–C1)</b><p>Как этот, про Passiv. Без академической духоты. Правило → как юзать, чтобы не звучать роботом.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🤖</div>
+        <div><b>Реальная жизнь, а не учебник</b><p>Симуляторы: переписываешься и говоришь с ИИ, который играет сотрудника банка или диспетчера скорой. Тупишь — он не поймёт. Всё как в жизни.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">📊</div>
+        <div><b>Умный трекер</b><p>Платформа сама пинает тебя, что учить дальше. The Wheel показывает, где ты реально проседаешь.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🗣️</div>
+        <div><b>2500+ слов с озвучкой</b><p>Те, что реально используют немцы. Не те, что пылились в словарях Гёте.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🎬</div>
+        <div><b>Фильмы и книги — уже отсортированы</b><p>Чтобы ты не смотрел «Свинку Пеппу», если у тебя уже B2.</p></div>
+      </div>
+    </div>
+
+    <!-- gallery of real platform screenshots -->
+    <p class="eyebrow center reveal" style="margin-top:40px">Как это выглядит изнутри</p>
+    <div class="gallery reveal d1" id="promoGallery">
+      <div class="gcard">
+        <img src="../assets/platform-dashboard.jpg" alt="Главная страница платформы Stellas Deutsch с подборкой ресурсов" loading="lazy">
+        <div class="gcap">Главная страница <span>Ютуб, мультфильмы, книги, подкасты — всё по уровню</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-wheel.jpg" alt="Диаграмма The Wheel — распределение времени по аспектам" loading="lazy">
+        <div class="gcap">The Wheel <span>Видно, во что реально уходит время — а во что нет</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-flashcards.jpg" alt="Флешкарты и система интервальных повторений слов" loading="lazy">
+        <div class="gcap">Флешкарты + интервалы <span>2500+ слов от A1 до C1, с переводом и повторением</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-habits.jpg" alt="Трекер привычек: чтение, слушание, разговорная практика" loading="lazy">
+        <div class="gcap">Трекер привычек <span>Чтение, слушание, письмо — стрик считается сам</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-grammar.jpg" alt="Раздел Грамматика со списком тем от A0 до C1" loading="lazy">
+        <div class="gcap">Грамматика целиком <span>От алфавита до Konjunktiv II — по уровням, без пропусков</span></div>
+      </div>
+    </div>
+    <p class="scrollrow-hint">листай карточки →</p>
+
+    <div class="pricecard reveal d2">
+      <div class="was">50 €</div>
+      <div class="now">30<sup>€</sup></div>
+      <div class="compare">Это 4 донера в Берлине. Или один коктейль в модном баре.<br>Донер ты съешь и забудешь. Платформа сэкономит годы позора и тысячи евро на репетиторах.</div>
+      <div class="cta" style="justify-content:center;margin-top:20px">
+        <a class="btn btn-cream" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Забрать систему</a>
+      </div>
+    </div>
+
+    <p class="promo-ps reveal">P.S. Платформа работает офлайн. Скачал Notion — и учишься хоть в бункере, хоть в метро. Никаких отмазок.</p>
+  </div>
+</section>
+
+<footer>
+  <svg class="flogo" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="#c8d3de">
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+    </g>
+    <g fill="none" stroke="#c8d3de" stroke-width="4.4" stroke-linecap="round">
+      <path d="M100 116 Q54 78 16 74"/><path d="M99 122 Q56 92 26 92"/><path d="M97 128 Q58 106 38 110"/>
+      <path d="M100 116 Q146 78 184 74"/><path d="M101 122 Q144 92 174 92"/><path d="M103 128 Q142 106 162 110"/>
+    </g>
+    <g fill="#c8d3de"><path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/></g>
+  </svg>
+  <p>Passiv · гайд по немецкому в стиле <b>Шынгыса</b> · B1</p>
+  <p style="margin-top:8px;font-size:12px;opacity:.7">Озвучка работает через голосовой движок браузера (Web Speech API). Лучше всего в Chrome / Edge / Safari.</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ================= progress bar ================= */
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';},{passive:true});
+
+/* ================= feathers ================= */
+(function(){const c=document.getElementById('feathers');const N=window.innerWidth<640?9:16;
+for(let i=0;i<N;i++){const f=document.createElement('div');f.className='feather';
+const s=.5+Math.random()*1.1;f.style.left=(Math.random()*100)+'vw';
+f.style.transform='scale('+s+')';f.style.animationDuration=(9+Math.random()*12)+'s';
+f.style.animationDelay=(-Math.random()*15)+'s';f.style.opacity=(.08+Math.random()*.18);c.appendChild(f);}})();
+
+/* ================= reveal ================= */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+if(e.target.id&&e.target.id.startsWith('f'))return;io.unobserve(e.target);}});},{threshold:.16});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.formula').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),3500); // safety
+
+/* ================= usage chart ================= */
+const chart=document.getElementById('usageChart');
+const cio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+chart.querySelectorAll('.cfill').forEach(f=>f.style.width=f.dataset.w+'%');cio.disconnect();}});},{threshold:.3});
+cio.observe(chart);
+
+/* ================= draw-in SVG diagram (von/durch) ================= */
+const vdDia=document.getElementById('vonDurchDia');
+const dio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');dio.unobserve(e.target);}});},{threshold:.3});
+dio.observe(vdDia);
+
+/* ================= hover-tilt on panel cards ================= */
+(function(){
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch=window.matchMedia('(hover: none)').matches;
+  if(reduceMotion||isTouch)return;
+  document.querySelectorAll('.tilt').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-0.5;
+      const y=(e.clientY-r.top)/r.height-0.5;
+      const rx=(-y*6).toFixed(2), ry=(x*8).toFixed(2);
+      card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateZ(0)';
+    });
+    card.addEventListener('mouseleave',()=>{card.style.transform='perspective(900px) rotateX(0deg) rotateY(0deg)';});
+  });
+})();
+
+/* ================= TTS ================= */
+let VOICES=[];
+function loadVoices(){VOICES=speechSynthesis.getVoices();}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(lang){const base=lang.split('-')[0];
+return VOICES.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||VOICES.find(v=>v.lang.toLowerCase().startsWith(base))||null;}
+let curBtn=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function speak(text,lang,btn){
+  if(!('speechSynthesis' in window)){toast('Браузер не поддерживает озвучку 🙈');return;}
+  speechSynthesis.cancel();
+  if(curBtn){curBtn.classList.remove('playing');if(curBtn===btn){curBtn=null;return;}}
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang.startsWith('de')?.86:.98;u.pitch=1;
+  const v=pickVoice(lang);if(v)u.voice=v;
+  if(btn){btn.classList.add('playing');curBtn=btn;
+    u.onend=u.onerror=()=>{btn.classList.remove('playing');if(curBtn===btn)curBtn=null;};}
+  speechSynthesis.speak(u);
+  if(lang.startsWith('de')&&!pickVoice('de-DE')&&!pickVoice('de')){toast('Нет немецкого голоса в системе — читаю доступным 🗣️');}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;
+speak(b.dataset.say,b.dataset.lang||'de-DE',b);});
+
+/* hero / outro RU voiceovers */
+const introText="Стою у магазина в Вене. Дверь закрыта. На табличке: здесь не курится. Никто не назван, никто не обвинён. Немецкий обожает прятать виноватого. Это и есть пассив. Не кто сделал, а что происходит.";
+const outroText="Итог. Форгангспассив — это верден плюс партицип цвай, про процесс. Цуштандспассив — это зайн плюс партицип цвай, про результат. В перфект пассив запомни железно: ворден, а не геворден. С модальными глаголами верден уезжает в конец предложения в инфинитиве. Хочешь звучать официально — используй пассив. Хочешь по-человечески — называй героя.";
+document.getElementById('heroPlay').onclick=function(){speak(introText,'ru-RU',null);toast('▶ Вступление · Passiv');};
+document.getElementById('outroPlay').onclick=function(){speak(outroText,'ru-RU',null);toast('▶ Итог');};
+
+/* ================= tabs (shared handler for both tab groups) ================= */
+function wireTabs(containerId){
+  const el=document.getElementById(containerId);
+  if(!el)return;
+  el.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
+  el.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+  const scope=el.parentElement;
+  scope.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('show',p.dataset.pane===t.dataset.p));});
+}
+wireTabs('tblTabs');
+wireTabs('modalTabs');
+
+/* ================= flip card ================= */
+const flipCard=document.getElementById('flipCard');
+flipCard.addEventListener('click',()=>{flipCard.classList.toggle('flipped');});
+flipCard.setAttribute('tabindex','0');
+flipCard.setAttribute('role','button');
+flipCard.setAttribute('aria-label','Перевернуть карточку Vorgangspassiv / Zustandspassiv');
+flipCard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipCard.classList.toggle('flipped');}});
+
+/* ================= separable prefix -> werden position demo ================= */
+const pd=document.getElementById('prefDemo'),pb=document.getElementById('prefBtn');
+pb.onclick=function(){pd.classList.toggle('split');const slot=pd.querySelector('.slot');
+if(pd.classList.contains('split')){slot.textContent='werden';slot.classList.add('on');pb.textContent='↺ Собрать обратно';
+setTimeout(()=>speak('Die Aufgabe muss gemacht werden.','de-DE',null),450);}
+else{slot.textContent='___';slot.classList.remove('on');pb.textContent='▶ Показать перелёт';}};
+
+/* ================= active -> passive sentence rearrangement ================= */
+(function(){
+  const zone=document.getElementById('rearrangeZone');
+  const btn=document.getElementById('rearrangeBtn');
+  const resetBtn=document.getElementById('rearrangeReset');
+  const result=document.getElementById('rearrangeResult');
+  let flipped=false;
+  btn.addEventListener('click',()=>{
+    if(flipped)return;
+    flipped=true;
+    const subj=zone.querySelector('[data-role="subj"]');
+    const verb=zone.querySelector('[data-role="verb"]');
+    const obj=zone.querySelector('[data-role="obj"]');
+    // step 1: fade out old order
+    subj.classList.add('fade-out');
+    verb.classList.add('fade-out');
+    obj.classList.add('fade-out');
+    setTimeout(()=>{
+      // step 2: rewrite as passive chips
+      zone.innerHTML='';
+      const c1=document.createElement('span');c1.className='chip-word obj';c1.textContent='Die Suppe';
+      const c2=document.createElement('span');c2.className='chip-word verb';c2.textContent='wird';
+      const c3=document.createElement('span');c3.className='chip-word ghost';c3.textContent='von dem Koch';
+      const c4=document.createElement('span');c4.className='chip-word subj';c4.textContent='gekocht';
+      [c1,c2,c3,c4].forEach(c=>{c.style.opacity='0';c.style.transform='translateY(-10px) scale(.8)';zone.appendChild(c);});
+      requestAnimationFrame(()=>{
+        setTimeout(()=>{[c1,c2,c3,c4].forEach((c,i)=>{setTimeout(()=>{c.style.opacity='1';c.style.transform='none';},i*140);});},30);
+      });
+      btn.style.display='none';
+      resetBtn.style.display='inline-block';
+      result.style.display='flex';
+    },420);
+  });
+  resetBtn.addEventListener('click',()=>{
+    flipped=false;
+    zone.innerHTML='<span class="chip-word subj" data-role="subj">Der Koch</span><span class="chip-word verb" data-role="verb">kocht</span><span class="chip-word obj" data-role="obj">die Suppe</span>';
+    btn.style.display='inline-block';
+    resetBtn.style.display='none';
+    result.style.display='none';
+  });
+})();
+
+/* ================= conjugator (Passiv Präsens) ================= */
+const VERBS={
+ fragen:{ru:'спрашивать',pp:'gefragt',f:{'ich':'werde gefragt','du':'wirst gefragt','er/sie/es':'wird gefragt','wir':'werden gefragt','ihr':'werdet gefragt','sie/Sie':'werden gefragt'}},
+ machen:{ru:'делать',pp:'gemacht',f:{'ich':'werde gemacht','du':'wirst gemacht','er/sie/es':'wird gemacht','wir':'werden gemacht','ihr':'werdet gemacht','sie/Sie':'werden gemacht'}},
+ reparieren:{ru:'ремонтировать',pp:'repariert',f:{'ich':'werde repariert','du':'wirst repariert','er/sie/es':'wird repariert','wir':'werden repariert','ihr':'werdet repariert','sie/Sie':'werden repariert'}},
+ schließen:{ru:'закрывать',pp:'geschlossen',f:{'ich':'werde geschlossen','du':'wirst geschlossen','er/sie/es':'wird geschlossen','wir':'werden geschlossen','ihr':'werdet geschlossen','sie/Sie':'werden geschlossen'}},
+ öffnen:{ru:'открывать',pp:'geöffnet',f:{'ich':'werde geöffnet','du':'wirst geöffnet','er/sie/es':'wird geöffnet','wir':'werden geöffnet','ihr':'werdet geöffnet','sie/Sie':'werden geöffnet'}},
+ bauen:{ru:'строить',pp:'gebaut',f:{'ich':'werde gebaut','du':'wirst gebaut','er/sie/es':'wird gebaut','wir':'werden gebaut','ihr':'werdet gebaut','sie/Sie':'werden gebaut'}},
+ einladen:{ru:'приглашать',pp:'eingeladen',f:{'ich':'werde eingeladen','du':'wirst eingeladen','er/sie/es':'wird eingeladen','wir':'werden eingeladen','ihr':'werdet eingeladen','sie/Sie':'werden eingeladen'}},
+ kontrollieren:{ru:'проверять',pp:'kontrolliert',f:{'ich':'werde kontrolliert','du':'wirst kontrolliert','er/sie/es':'wird kontrolliert','wir':'werden kontrolliert','ihr':'werdet kontrolliert','sie/Sie':'werden kontrolliert'}}
+};
+const sel=document.getElementById('verbSel');
+Object.keys(VERBS).forEach(k=>{const o=document.createElement('option');o.value=k;
+o.textContent=k+' — '+VERBS[k].ru;sel.appendChild(o);});
+function renderConj(k){const v=VERBS[k];
+document.getElementById('verbBadge').textContent='Partizip II: '+v.pp;
+const tb=document.querySelector('#conjTbl tbody');tb.innerHTML='';
+const pron={'ich':'ich','du':'du','er/sie/es':'er','wir':'wir','ihr':'ihr','sie/Sie':'sie'};
+Object.keys(v.f).forEach(p=>{const form=v.f[p];const tr=document.createElement('tr');
+tr.innerHTML='<td>'+p+'</td><td class="de">'+form+'</td><td><button class="say" data-say="'+pron[p]+' '+form+'" data-lang="de-DE">▶</button></td>';
+tb.appendChild(tr);});}
+sel.onchange=()=>renderConj(sel.value);renderConj('fragen');
+
+/* ================= quiz ================= */
+const QS=[
+ {q:'Passiv чаще всего живёт в...',o:['болтовне на кухне','бюрократии, науке и вывесках','именах собственных'],a:1},
+ {q:'Формула Vorgangspassiv (Präsens) — это...',o:['sein + Partizip II','werden + Partizip II','haben + Partizip II'],a:1},
+ {q:'Das Auto ist repariert ___. (Perfekt Passiv)',o:['geworden','worden','geworden worden'],a:1},
+ {q:'Окно разбил ребёнок — живой агент. Выбери предлог.',o:['durch dem Kind','von dem Kind','durch das Kind'],a:1},
+ {q:'Деревню разрушил шторм — безличная сила. Выбери предлог.',o:['von den Sturm','durch den Sturm','von dem Sturm'],a:1},
+ {q:'Die Aufgabe muss gemacht ___.',o:['werden','geworden','worden'],a:0},
+ {q:'В чём разница между «wird repariert» и «ist repariert»?',o:['разницы нет','первое — процесс, второе — состояние','первое про прошлое, второе про будущее'],a:1},
+ {q:'Es wird getanzt — это пример...',o:['ошибки','безличного пассива без объекта','модального пассива'],a:1}
+];
+let done=0,right=0;
+const quiz=document.getElementById('quiz'),scoreEl=document.getElementById('score');
+QS.forEach((item,i)=>{const d=document.createElement('div');d.className='q';
+let opts='';item.o.forEach((o,j)=>{opts+='<button class="opt" data-i="'+i+'" data-j="'+j+'">'+o+'</button>';});
+d.innerHTML='<div class="qq">'+(i+1)+'. '+item.q+'</div><div class="opts">'+opts+'</div>';quiz.appendChild(d);});
+quiz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+const i=+b.dataset.i,j=+b.dataset.j;const parent=b.parentElement;
+if(parent.dataset.done)return;parent.dataset.done='1';
+const correct=QS[i].a;done++;
+parent.querySelectorAll('.opt').forEach(o=>{o.disabled=true;
+if(+o.dataset.j===correct)o.classList.add('correct');});
+if(j===correct){right++;}else{b.classList.add('wrong');}
+if(done===QS.length){const pct=Math.round(right/QS.length*100);
+let verdict=pct===100?'Идеально. Пассив больше тебя не проведёт.':pct>=70?'Крепко. Виноватого прячешь как носитель.':pct>=40?'Норм. Ещё разок таблицы — и полетишь.':'Не беда. Пролистай вверх и вернись.';
+scoreEl.innerHTML='Результат: <b>'+right+' / '+QS.length+'</b> · '+verdict;
+scoreEl.scrollIntoView({behavior:'smooth',block:'center'});}
+else{scoreEl.innerHTML='Отвечено: <b>'+done+' / '+QS.length+'</b>';}});
+</script>
+</body>
+</html>
