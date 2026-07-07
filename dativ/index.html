@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DATIV — дательный падеж немецкого</title>
+<meta name="description" content="Dativ по-человечески. Кому? Wem? Артикли dem/der/dem/den, дательные предлоги, глаголы с Dativ, местоимения mir/dir/ihm. Таблицы, озвучка, тренажёр.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070a; --bg2:#0a0e14; --panel:#0d131b; --panel2:#111a24;
+  --ink:#e9eef3; --muted:#93a1b0; --silver:#c8d3de;
+  --frost1:#dbe5ef; --frost2:#7f96aa;
+  --cream1:#efe8d6; --cream2:#d5c8a6; --cream-ink:#20262e;
+  --line:rgba(200,216,232,.14); --line2:rgba(200,216,232,.28);
+  --gold:#c8a869; --good:#7fd6a6; --bad:#e79191;
+  --shadow:0 20px 60px rgba(0,0,0,.55);
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #12202e 0%, transparent 55%),
+    radial-gradient(900px 600px at 90% 20%, #0f1922 0%, transparent 60%),
+    linear-gradient(180deg,#05070a 0%, #070b10 40%, #05070a 100%);
+  color:var(--ink); font-family:var(--sans); font-weight:400;
+  line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  font-size:16px; letter-spacing:.1px;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- scroll progress ---------- */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--frost2),var(--frost1),var(--cream1));box-shadow:0 0 12px rgba(219,229,239,.5)}
+
+/* ---------- falling feathers ---------- */
+.feathers{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.feather{position:absolute;top:-60px;width:22px;height:22px;opacity:.22;
+  background:no-repeat center/contain;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 3C10 4 3.5 12.5 3 20.5c0 .5.6.8 1 .4C7 17 12 12 20 8c.6-.3.3-1-.3-.9C13 8.4 8 12 5.4 16.2 7 10 12.6 4.8 20.8 3.9 21.4 3.8 21.5 3 21 3z' fill='%23aeb9c6'/></svg>");
+  animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translateY(-60px) translateX(0) rotate(0deg);opacity:0}
+  10%{opacity:.22}
+  100%{transform:translateY(105vh) translateX(60px) rotate(320deg);opacity:.05}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px;position:relative;z-index:3}
+section{position:relative;z-index:3;padding:56px 0}
+.eyebrow{font-family:var(--sans);font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  font-size:11px;color:var(--frost2)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;margin:0}
+h2.title{font-size:clamp(26px,7vw,54px);text-transform:uppercase;letter-spacing:.02em;
+  overflow-wrap:break-word;word-break:break-word;hyphens:auto;
+  background:linear-gradient(180deg,#f4f8fc 0%,#aebdcb 70%,#8496a7 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 2px 30px rgba(150,180,210,.12);margin:.2em 0 .5em}
+.lead{color:var(--muted);font-size:clamp(15px,4.2vw,18px);max-width:60ch}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);border:0;margin:0}
+
+/* ---------- reveal anim ---------- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}
+.js .reveal.d3{transition-delay:.24s}.js .reveal.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important}.feather{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:80px 18px 60px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;top:12%;width:2px;height:60%;
+  background:linear-gradient(180deg,transparent,rgba(200,216,232,.35),transparent);opacity:.5}
+.hero::before{left:8%;transform:rotate(9deg)}
+.hero::after{right:8%;transform:rotate(-9deg)}
+@media(max-width:640px){.hero::before,.hero::after{display:none}}
+.logo{width:118px;height:118px;filter:drop-shadow(0 6px 24px rgba(200,220,240,.25));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero h1{font-size:clamp(40px,12.5vw,120px);letter-spacing:.01em;margin-top:14px;overflow-wrap:break-word;max-width:100%;
+  background:linear-gradient(180deg,#fbfdff,#b9c7d6 55%,#7f93a6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:var(--serif);font-style:italic;color:var(--silver);font-size:clamp(16px,4.6vw,22px);margin-top:2px}
+.hero .pitch{margin:22px auto 0;max-width:36ch;color:var(--muted);font-size:clamp(15px,4.3vw,18px);min-height:3.4em}
+.hero .pitch b{color:var(--ink);font-weight:700}
+.typecursor{display:inline-block;width:2px;background:var(--gold);margin-left:2px;animation:blinkcur .9s steps(1) infinite}
+@keyframes blinkcur{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.typecursor{display:none}}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.chip{border:1px solid var(--line2);border-radius:12px;padding:9px 14px;background:rgba(17,26,36,.6);
+  backdrop-filter:blur(6px);font-size:12px;color:var(--silver);letter-spacing:.05em}
+.chip b{display:block;font-family:var(--serif);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em}
+.cta{display:inline-flex;gap:10px;align-items:center;margin-top:30px;flex-wrap:wrap;justify-content:center}
+.btn{font-family:var(--serif);font-weight:700;letter-spacing:.03em;border:0;cursor:pointer;
+  padding:15px 26px;border-radius:14px;font-size:16px;transition:transform .15s ease,box-shadow .25s ease;
+  text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-cream{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink);
+  box-shadow:0 14px 34px rgba(214,200,166,.18)}
+.btn-cream:hover{box-shadow:0 18px 44px rgba(214,200,166,.3)}
+.btn-ghost{background:rgba(18,28,38,.55);color:var(--silver);border:1px solid var(--line2)}
+.scrollhint{margin-top:34px;color:var(--frost2);font-size:11px;letter-spacing:.3em;text-transform:uppercase;animation:blink 2.4s infinite}
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ---------- voice picker ---------- */
+.voicepick{display:inline-flex;align-items:center;gap:9px;margin-top:16px;flex-wrap:wrap;justify-content:center;
+  border:1px solid var(--line2);border-radius:14px;padding:8px 12px;background:rgba(13,19,27,.75);
+  backdrop-filter:blur(6px);max-width:100%}
+.voicepick .vplabel{font-size:12px;color:var(--silver);letter-spacing:.04em;white-space:nowrap}
+.voicepick select{font-family:var(--sans);font-weight:600;background:rgba(15,24,33,.9);color:var(--ink);
+  border:1px solid var(--line2);border-radius:10px;padding:9px 11px;font-size:13px;min-width:150px;max-width:60vw;flex:0 1 auto}
+.voicepick .say{margin:0;width:36px;height:36px;min-width:36px;font-size:14px}
+
+/* ---------- cards / panels ---------- */
+.panel{background:linear-gradient(180deg,rgba(19,28,39,.9),rgba(11,17,24,.9));
+  border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);
+  will-change:transform;transform-style:preserve-3d}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+
+/* hover tilt (mouse-follow 3D perspective) */
+.tilt{transition:transform .12s ease-out}
+@media(hover:hover) and (pointer:fine){
+  .tilt-wrap{perspective:900px}
+}
+@media (prefers-reduced-motion:reduce){.tilt{transform:none!important}}
+
+/* narrative blocks in Shyngys style */
+.beat{font-size:clamp(17px,4.7vw,21px);line-height:1.5;color:var(--ink);margin:0 0 4px}
+.beat.dim{color:var(--muted)}
+.beat.pow{font-family:var(--serif);font-weight:700;font-size:clamp(19px,5.4vw,26px);
+  background:linear-gradient(180deg,#f2f6fa,#aebccb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stack .beat{margin-bottom:10px}
+.stack .beat:last-child{margin-bottom:0}
+
+/* ---------- de examples with TTS ---------- */
+.ex{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);
+  border-radius:12px;background:rgba(15,24,33,.7);margin:8px 0;flex-wrap:wrap}
+.ex .de{font-family:var(--serif);font-size:clamp(16px,4.6vw,19px);color:#fff}
+.ex .de .hl{color:var(--gold);font-style:italic}
+.ex .ru{color:var(--muted);font-size:13px;width:100%;order:3}
+.ex .flag{font-size:15px}
+.say{margin-left:auto;order:2;display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid var(--line2);
+  background:rgba(219,229,239,.06);color:var(--frost1);cursor:pointer;transition:.2s;font-size:16px}
+.say:hover{background:rgba(219,229,239,.16)}
+.say.playing{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink);
+  box-shadow:0 0 0 4px rgba(219,229,239,.14);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(219,229,239,.12)}50%{box-shadow:0 0 0 9px rgba(219,229,239,.03)}}
+
+/* ---------- FORMULA ---------- */
+.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:18px 0}
+.tok{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.8vw,22px);padding:12px 16px;
+  border-radius:12px;border:1px solid var(--line2);background:rgba(17,26,36,.7);white-space:nowrap}
+.tok.stem{background:linear-gradient(180deg,rgba(219,229,239,.14),rgba(127,150,170,.1));color:#eaf1f8}
+.tok.suf{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)}
+.tok.end{border-style:dashed;color:var(--silver)}
+.op{font-family:var(--serif);font-size:22px;color:var(--frost2)}
+.arrow{font-size:22px;color:var(--gold)}
+.formula .tok{opacity:0;transform:translateY(10px) scale(.96);animation:pop .5s forwards}
+.formula.in .t1{animation-delay:.05s}.formula.in .t2{animation-delay:.25s}
+.formula.in .t3{animation-delay:.45s}.formula.in .t4{animation-delay:.65s}
+.formula.in .t5{animation-delay:.85s}.formula.in .t6{animation-delay:1.05s}
+.formula:not(.in) .tok{animation:none;opacity:1;transform:none}
+@keyframes pop{to{opacity:1;transform:none}}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.note b{color:var(--gold)}
+
+/* ---------- TABLES ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.03em;padding:10px 15px;border-radius:11px;
+  border:1px solid var(--line2);background:rgba(15,24,33,.6);color:var(--muted);cursor:pointer;transition:.2s}
+.tab.active{background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219;border-color:transparent}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+caption{caption-side:top;text-align:left;font-family:var(--serif);font-weight:700;color:var(--silver);
+  padding:14px 16px 6px;font-size:16px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:rgba(17,26,36,.9);color:var(--frost2);font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+tbody tr:nth-child(odd){background:rgba(255,255,255,.015)}
+td .pron{color:var(--muted)}
+td.de{font-family:var(--serif);color:#fff;font-size:15px}
+td .end{color:var(--gold);font-weight:700}
+td .say{width:32px;height:32px;min-width:32px;font-size:13px;margin:0}
+.tabpane{display:none}.tabpane.show{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- diagrams ---------- */
+.dia{width:100%;height:auto;display:block}
+.diagram-card{padding:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* self-drawing connector lines (SVG scroll-in) */
+.draw-line{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.dia.in .draw-line{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.draw-line{stroke-dashoffset:0;transition:none}}
+
+/* usage bar chart */
+.chart{margin-top:8px}
+.crow{margin:14px 0}
+.clab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;color:var(--silver)}
+.ctrack{height:16px;border-radius:9px;background:rgba(255,255,255,.05);overflow:hidden;border:1px solid var(--line)}
+.cfill{height:100%;width:0;border-radius:9px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.cfill.perf{background:linear-gradient(90deg,#5f7488,#aebfd0)}
+.cfill.prat{background:linear-gradient(90deg,var(--cream2),var(--cream1))}
+
+/* ---------- flip cards (Wo vs Wohin) ---------- */
+.flipzone{perspective:1200px}
+.flipcard{position:relative;width:100%;min-height:150px;cursor:pointer}
+.flipcard-inner{position:relative;width:100%;height:100%;min-height:150px;transition:transform .7s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d}
+.flipcard.flipped .flipcard-inner{transform:rotateY(180deg)}
+.flipface{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:1px solid var(--line2);
+  padding:18px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.flipface.front{background:rgba(231,145,145,.08)}
+.flipface.back{background:linear-gradient(180deg,rgba(219,229,239,.12),rgba(127,150,170,.08));transform:rotateY(180deg)}
+.fliptag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--frost2);font-weight:800}
+.flipface.front .fliptag{color:var(--bad)}
+.flipface .de{font-family:var(--serif);font-size:clamp(16px,4.6vw,20px);color:#fff}
+.fliphint{font-size:11px;color:var(--muted);text-align:center;margin-top:8px;letter-spacing:.08em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.flipcard-inner{transition:none}}
+
+/* ---------- toggle switch ---------- */
+.toggle-row{display:flex;justify-content:center;margin-bottom:16px}
+.toggle{display:inline-flex;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:rgba(15,24,33,.6)}
+.toggle button{font-family:var(--sans);font-weight:700;font-size:13px;padding:11px 20px;border:0;background:transparent;
+  color:var(--muted);cursor:pointer;transition:.2s}
+.toggle button.on{background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219}
+.condpane{display:none}
+.condpane.show{display:block;animation:fade .4s}
+
+/* ---------- QUIZ ---------- */
+.quiz{margin-top:8px}
+.q{border-bottom:1px solid var(--line);padding:18px 0}
+.q:last-child{border-bottom:0}
+.q .qq{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.6vw,19px);margin-bottom:12px;color:#fff}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;border:1px solid var(--line2);background:rgba(15,24,33,.6);color:var(--ink);
+  padding:13px 15px;border-radius:11px;cursor:pointer;font-family:var(--sans);font-size:15px;transition:.15s}
+.opt:hover{border-color:var(--frost2);background:rgba(20,32,44,.8)}
+.opt.correct{background:rgba(127,214,166,.14);border-color:var(--good);color:#d9f5e6}
+.opt.wrong{background:rgba(231,145,145,.13);border-color:var(--bad);color:#f6dede}
+.opt:disabled{cursor:default}
+.score{margin-top:18px;text-align:center;font-family:var(--serif);font-size:20px;color:var(--silver);min-height:28px}
+.score b{color:var(--gold)}
+
+/* ---------- decliner / builder ---------- */
+.selrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+select{font-family:var(--sans);font-weight:600;background:rgba(15,24,33,.9);color:var(--ink);
+  border:1px solid var(--line2);border-radius:11px;padding:12px 14px;font-size:15px;flex:1;min-width:180px}
+.badge{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:20px;
+  border:1px solid var(--line2);color:var(--frost2)}
+.builder-out{margin-top:16px;padding:20px;border-radius:14px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(200,168,105,.08),rgba(17,26,36,.85));text-align:center}
+.builder-out .de{font-family:var(--serif);font-size:clamp(18px,5.2vw,26px);color:#fff;min-height:1.6em}
+.builder-out .ru{color:var(--muted);font-size:14px;margin-top:8px}
+
+/* ---------- outro ---------- */
+.outro{text-align:center;padding:80px 18px}
+.outro .big{font-family:var(--serif);font-weight:900;font-size:clamp(26px,7.5vw,46px);text-transform:uppercase;
+  letter-spacing:.03em;background:linear-gradient(180deg,#f6fafe,#a9b9c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{border-top:1px solid var(--line);padding:34px 18px;text-align:center;color:var(--muted);font-size:13px;position:relative;z-index:3}
+footer .flogo{width:44px;height:44px;margin:0 auto 12px;opacity:.85}
+footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--line2)}
+
+.sectlabel{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.sectlabel .num{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.1em}
+
+/* ---------- signal chips ---------- */
+.chipwords{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.sigword{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;
+  border:1px solid var(--line2);background:rgba(15,24,33,.7);font-family:var(--serif);font-weight:700;
+  color:var(--gold);font-size:14px}
+.sigword span.ru{color:var(--muted);font-weight:400;font-family:var(--sans);font-size:12px}
+
+/* ---------- mistakes panel ---------- */
+.mistake{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.mistake:last-child{border-bottom:0}
+.mistake .no{font-family:var(--serif);font-weight:900;color:var(--bad);font-size:22px;min-width:30px}
+.mistake .txt b{color:#fff}
+.mistake .wrong{color:var(--bad);text-decoration:line-through;opacity:.8}
+.mistake .right{color:var(--good);font-weight:700}
+
+/* ---------- promo / ad section ---------- */
+.promo{background:
+    radial-gradient(700px 400px at 20% 0%, rgba(200,168,105,.08), transparent 60%),
+    linear-gradient(180deg,#070a0f,#0a0e15 40%,#070a0f);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:70px 0}
+.promo-badge{display:inline-block;padding:7px 16px;border-radius:20px;background:rgba(231,145,145,.12);
+  border:1px solid rgba(231,145,145,.35);color:#f3b8b8;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.promo h2.title{background:linear-gradient(180deg,#fff6e2,var(--gold) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.promo-story{max-width:680px;margin:0 auto}
+.feat{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.feat:last-child{border-bottom:0}
+.feat .ico{font-size:22px;min-width:36px;text-align:center}
+.feat b{color:#fff;font-family:var(--serif);font-size:16px}
+.feat p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.gallery{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 18px;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{height:6px}
+.gallery::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+.gcard{scroll-snap-align:center;flex:0 0 78%;max-width:340px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line2);background:var(--panel2);box-shadow:var(--shadow)}
+@media(min-width:640px){.gcard{flex-basis:44%}}
+@media(min-width:980px){.gcard{flex-basis:29%}}
+.gcard img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+.gcap{padding:12px 14px;font-family:var(--serif);font-weight:700;color:var(--silver);font-size:14px}
+.gcap span{display:block;font-family:var(--sans);font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.scrollrow-hint{text-align:center;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--frost2);margin-top:-6px}
+.pricecard{max-width:420px;margin:30px auto 0;text-align:center;border-radius:20px;padding:30px 24px;
+  background:linear-gradient(180deg,rgba(200,168,105,.1),rgba(17,26,36,.9));border:1px solid rgba(200,168,105,.35)}
+.pricecard .was{color:var(--muted);text-decoration:line-through;font-size:16px}
+.pricecard .now{font-family:var(--serif);font-weight:900;font-size:52px;color:#fff;line-height:1}
+.pricecard .now sup{font-size:22px;color:var(--gold)}
+.pricecard .compare{color:var(--muted);font-size:13px;margin-top:8px}
+.promo-ps{max-width:640px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:13px;font-style:italic}
+
+/* toast for TTS unsupported */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;
+  background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:12px 18px;border-radius:12px;
+  font-size:13px;z-index:200;transition:.3s;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* --- mobile grid overflow guard (injected) --- */
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid>*{min-width:0}
+.formula{flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="feathers" id="feathers" aria-hidden="true"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <!-- LOGO -->
+  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Логотип">
+    <g fill="#ffffff">
+      <!-- stars -->
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(64,54) scale(.5)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(134,50) scale(.62)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(160,62) scale(.34)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <path d="M40 46a9 9 0 1 0 3.6 16.2A11 11 0 1 1 40 46z"/>
+    </g>
+    <!-- bird: line-art wings + body -->
+    <g fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 116 Q54 78 16 74"/>
+      <path d="M99 122 Q56 92 26 92"/>
+      <path d="M97 128 Q58 106 38 110"/>
+      <path d="M95 134 Q62 120 50 126"/>
+      <path d="M100 116 Q146 78 184 74"/>
+      <path d="M101 122 Q144 92 174 92"/>
+      <path d="M103 128 Q142 106 162 110"/>
+      <path d="M105 134 Q138 120 150 126"/>
+    </g>
+    <g fill="#ffffff">
+      <path d="M100 104c-5 0-9 4-9 10 0 5 4 9 9 9s9-4 9-9c0-6-4-10-9-10z"/>
+      <path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/>
+      <path d="M100 150c-4 8-9 12-15 14 5 1 10-1 15-5 5 4 10 6 15 5-6-2-11-6-15-14z"/>
+    </g>
+  </svg>
+
+  <p class="eyebrow reveal">Немецкий · Уровень A1–A2 · Грамматика без занудства</p>
+  <h1 class="reveal d1">DATIV</h1>
+  <div class="sub reveal d1">дательный падеж — «кому и для кого»</div>
+  <p class="pitch reveal d2" id="heroType"><b>Именно этот падеж</b> отвечает на вопрос «кому», прячется за предлогами mit, bei, zu и живёт в глаголах helfen и gefallen.</p>
+
+  <div class="meta reveal d3">
+    <div class="chip">формат<b>онлайн-гайд</b></div>
+    <div class="chip">уровень<b>A1–A2</b></div>
+    <div class="chip">на разбор<b>10 минут</b></div>
+  </div>
+
+  <div class="cta reveal d3">
+    <button class="btn btn-cream" onclick="document.getElementById('intro').scrollIntoView()">Разобраться</button>
+    <button class="btn btn-ghost" id="heroPlay">🔊 Слушать вступление</button>
+  </div>
+
+  <!-- VOICE PICKER -->
+  <div class="voicepick reveal d3">
+    <span class="vplabel">🔊 Голос:</span>
+    <select id="voiceSel" aria-label="Выбор немецкого голоса"></select>
+    <button id="voiceTest" class="say" aria-label="Проверить голос">▶</button>
+  </div>
+
+  <div class="scrollhint">листай вниз ↓</div>
+</header>
+
+<!-- ===================== 01 INTRO (narrative) ===================== -->
+<section id="intro">
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">01</span><span class="eyebrow">С чего всё началось</span></div>
+    <h2 class="title reveal">Как я помог не тому человеку</h2>
+    <div class="panel tilt stack reveal d1" style="max-width:720px">
+      <p class="beat">Я хотел сказать «я помогаю мужчине». Сказал: <span style="color:#fff">«Ich helfe den Mann.»</span></p>
+      <p class="beat dim">Немец нахмурился. Я использовал Akkusativ — как будто мужчина это объект, который я куда-то тащу.</p>
+      <p class="beat">А helfen требует Dativ. Помогают не «кого», а «кому». Мелочь? Для немца — целая разница между заботой и насилием.</p>
+      <p class="beat pow">Правильно: «Ich helfe dem Mann.» Одна буква — dem вместо den — и ты снова человек, а не грузчик.</p>
+      <p class="beat dim">Dativ — это про «кому» и «для кого». Разберём, где он прячется, и больше не перепутаем.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 02 WHAT IS IT ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">02</span><span class="eyebrow">Что это вообще</span></div>
+    <h2 class="title reveal">Падеж получателя</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Dativ — это падеж косвенного дополнения. Того, <b>кому</b> достаётся действие. Получателя, адресата, того, для кого.</p>
+        <p class="beat dim">Nominativ — кто делает. Akkusativ — кого/что берут. Dativ — кому дают, кому помогают, кому нравится.</p>
+        <p class="beat">Вопрос один и его надо вбить в рефлекс: <b>Wem?</b> — кому?</p>
+        <p class="beat pow">Учуял «кому» или «для кого» — значит, на сцену выходит Dativ.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de">Ich helfe <span class="hl">dem</span> Mann.</span>
+          <button class="say" data-say="Ich helfe dem Mann." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">Я помогаю мужчине. — кому? dem Mann.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de">Das Buch gehört <span class="hl">der</span> Frau.</span>
+          <button class="say" data-say="Das Buch gehört der Frau." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">Книга принадлежит женщине. — кому? der Frau.</span>
+        </div>
+        <p class="note">Один вопрос на всё: <b>Wem? — кому?</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 DIAGRAM: where Dativ lives ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">03</span><span class="eyebrow">Диаграмма · где живёт Dativ</span></div>
+    <h2 class="title reveal">Четыре адреса «кому»</h2>
+    <div class="panel tilt diagram-card reveal d1">
+      <div class="chart" id="usageChart">
+        <div class="crow">
+          <div class="clab"><span>🚌 Дативные предлоги</span><span class="cnum">mit, bei, zu, nach…</span></div>
+          <div class="ctrack"><div class="cfill perf" data-w="94"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>🤝 Дативные глаголы</span><span class="cnum">helfen, gefallen, danken</span></div>
+          <div class="ctrack"><div class="cfill prat" data-w="78"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>🎁 Косвенный объект</span><span class="cnum">кому даёшь / кому пишешь</span></div>
+          <div class="ctrack"><div class="cfill perf" data-w="70"></div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><span>📍 Wo? — местоположение</span><span class="cnum">auf dem Tisch</span></div>
+          <div class="ctrack"><div class="cfill prat" data-w="60"></div></div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:linear-gradient(90deg,#5f7488,#aebfd0)"></span>сигнал-триггер</span>
+        <span><span class="dot" style="background:linear-gradient(90deg,var(--cream2),var(--cream1))"></span>смысловой Dativ</span>
+      </div>
+      <p class="note" style="margin-top:14px">Запомни главное: <b>mit dem Bus</b> и <b>Das gefällt mir</b> — то, что ты услышишь чаще всего вживую.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 04 ARTICLE TABLE ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">04</span><span class="eyebrow">Артикли · сердце Dativ</span></div>
+    <h2 class="title reveal">der→dem, die→der, das→dem</h2>
+    <p class="lead reveal d1">Всё, что меняется в Dativ, — это артикль (и окончание существительного во множественном числе). Выучил таблицу — считай, выучил падеж.</p>
+
+    <div class="panel tilt reveal d2" style="margin-top:18px">
+      <div class="tblwrap"><table>
+        <caption>Определённый артикль в Dativ · der/die/das/die</caption>
+        <thead><tr><th>Род</th><th>Nominativ</th><th>Dativ</th><th>Пример</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>мужской (m)</td><td class="de">der Mann</td><td class="de"><span class="end">dem</span> Mann</td><td class="pron">мужчине</td><td><button class="say" data-say="dem Mann" data-lang="de-DE">▶</button></td></tr>
+          <tr><td>женский (f)</td><td class="de">die Frau</td><td class="de"><span class="end">der</span> Frau</td><td class="pron">женщине</td><td><button class="say" data-say="der Frau" data-lang="de-DE">▶</button></td></tr>
+          <tr><td>средний (n)</td><td class="de">das Kind</td><td class="de"><span class="end">dem</span> Kind</td><td class="pron">ребёнку</td><td><button class="say" data-say="dem Kind" data-lang="de-DE">▶</button></td></tr>
+          <tr><td>мн. число (pl)</td><td class="de">die Kinder</td><td class="de"><span class="end">den</span> Kinder<span class="end">n</span></td><td class="pron">детям · +n!</td><td><button class="say" data-say="den Kindern" data-lang="de-DE">▶</button></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Обрати внимание: женский <b>der</b> в Dativ выглядит как мужской Nominativ. Не путай — контекст решает. И главное правило снизу ↓</p>
+    </div>
+
+    <div class="panel tilt reveal d1" style="margin-top:16px;border-color:rgba(200,168,105,.45)">
+      <p class="beat pow" style="font-size:18px">Правило плюрального -n. Самое забываемое.</p>
+      <p class="beat dim">Во множественном числе в Dativ существительное <b>добавляет -n</b>, если оно ещё не заканчивается на -n или -s.</p>
+      <div class="ex" style="margin-top:8px">
+        <span class="flag">🇩🇪</span><span class="de">mit <span class="hl">den</span> Kinder<span class="hl">n</span></span>
+        <button class="say" data-say="mit den Kindern" data-lang="de-DE">▶</button>
+        <span class="ru">с детьми — Kinder → Kindern (+n)</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">mit <span class="hl">den</span> Auto<span class="hl">s</span></span>
+        <button class="say" data-say="mit den Autos" data-lang="de-DE">▶</button>
+        <span class="ru">с машинами — Autos уже на -s, ничего не добавляем</span>
+      </div>
+      <p class="note">-n добавляем всегда, кроме случаев, когда слово уже кончается на <b>-n</b> (die Frauen) или <b>-s</b> (die Autos).</p>
+    </div>
+
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <div class="tblwrap"><table>
+        <caption>Неопределённый ein- и отрицательный kein- в Dativ</caption>
+        <thead><tr><th>Род</th><th>ein-</th><th>kein-</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>мужской (m)</td><td class="de">ein<span class="end">em</span> Mann</td><td class="de">kein<span class="end">em</span> Mann</td><td><button class="say" data-say="einem Mann" data-lang="de-DE">▶</button></td></tr>
+          <tr><td>женский (f)</td><td class="de">ein<span class="end">er</span> Frau</td><td class="de">kein<span class="end">er</span> Frau</td><td><button class="say" data-say="einer Frau" data-lang="de-DE">▶</button></td></tr>
+          <tr><td>средний (n)</td><td class="de">ein<span class="end">em</span> Kind</td><td class="de">kein<span class="end">em</span> Kind</td><td><button class="say" data-say="einem Kind" data-lang="de-DE">▶</button></td></tr>
+          <tr><td>мн. число (pl)</td><td class="de">— (нет ein)</td><td class="de">kein<span class="end">en</span> Kinder<span class="end">n</span></td><td><button class="say" data-say="keinen Kindern" data-lang="de-DE">▶</button></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Окончания те же, что у определённого артикля: -em, -er, -em, -en. У множественного ein нет — там только kein.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 05 DATIVE PREPOSITIONS ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">05</span><span class="eyebrow">Предлоги · всегда Dativ</span></div>
+    <h2 class="title reveal">Девять предлогов, которые всегда зовут Dativ</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Есть предлоги-диктаторы. После них — только Dativ. Всегда. Без исключений.</p>
+        <p class="beat dim">Заучи их как считалку: <b>aus, außer, bei, gegenüber, mit, nach, seit, von, zu.</b></p>
+        <p class="beat">Увидел любой из них перед существительным — сразу ставь артикль в Dativ.</p>
+        <p class="beat pow">Это самый частый способ встретить Dativ в жизни.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="chipwords" style="justify-content:flex-start">
+          <span class="sigword">aus <span class="ru">из</span></span>
+          <span class="sigword">außer <span class="ru">кроме</span></span>
+          <span class="sigword">bei <span class="ru">у, при</span></span>
+          <span class="sigword">gegenüber <span class="ru">напротив</span></span>
+          <span class="sigword">mit <span class="ru">с</span></span>
+          <span class="sigword">nach <span class="ru">после, в</span></span>
+          <span class="sigword">seit <span class="ru">с (времени)</span></span>
+          <span class="sigword">von <span class="ru">от, из</span></span>
+          <span class="sigword">zu <span class="ru">к</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel tilt reveal d1" style="margin-top:16px">
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich komme <span class="hl">aus dem</span> Haus.</span>
+        <button class="say" data-say="Ich komme aus dem Haus." data-lang="de-DE">▶</button>
+        <span class="ru">Я выхожу из дома.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich fahre <span class="hl">mit dem</span> Bus.</span>
+        <button class="say" data-say="Ich fahre mit dem Bus." data-lang="de-DE">▶</button>
+        <span class="ru">Я еду на автобусе.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de"><span class="hl">Nach der</span> Arbeit gehe ich nach Hause.</span>
+        <button class="say" data-say="Nach der Arbeit gehe ich nach Hause." data-lang="de-DE">▶</button>
+        <span class="ru">После работы я иду домой.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich lerne Deutsch <span class="hl">seit einem</span> Jahr.</span>
+        <button class="say" data-say="Ich lerne Deutsch seit einem Jahr." data-lang="de-DE">▶</button>
+        <span class="ru">Я учу немецкий уже год.</span>
+      </div>
+    </div>
+
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <p class="beat pow" style="font-size:18px">Слияния — их надо знать наизусть.</p>
+      <p class="beat dim">Некоторые предлоги в жизни всегда сливаются с артиклем. Так короче и так говорят все.</p>
+      <div class="formula" style="margin-top:8px">
+        <span class="tok stem t1">zu&nbsp;dem</span><span class="arrow t2">→</span><span class="tok suf t3">zum</span>
+        <span class="op t4">·</span>
+        <span class="tok stem t5">zu&nbsp;der</span><span class="arrow t6">→</span><span class="tok suf t6">zur</span>
+      </div>
+      <div class="formula" style="margin-top:0">
+        <span class="tok stem t1">bei&nbsp;dem</span><span class="arrow t2">→</span><span class="tok suf t3">beim</span>
+        <span class="op t4">·</span>
+        <span class="tok stem t5">von&nbsp;dem</span><span class="arrow t6">→</span><span class="tok suf t6">vom</span>
+      </div>
+      <div class="ex" style="margin-top:8px">
+        <span class="flag">🇩🇪</span><span class="de">Ich gehe <span class="hl">zum</span> Arzt.</span>
+        <button class="say" data-say="Ich gehe zum Arzt." data-lang="de-DE">▶</button>
+        <span class="ru">Я иду к врачу. (zu dem → zum)</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich bin <span class="hl">beim</span> Freund.</span>
+        <button class="say" data-say="Ich bin beim Freund." data-lang="de-DE">▶</button>
+        <span class="ru">Я у друга. (bei dem → beim)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 06 DATIVE VERBS ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">06</span><span class="eyebrow">Глаголы · требуют Dativ</span></div>
+    <h2 class="title reveal">Глаголы, которым нужен «кому»</h2>
+    <p class="lead reveal d1">Некоторые глаголы просто по своей природе требуют Dativ. Их дополнение — всегда «кому», а не «кого». Их надо знать в лицо.</p>
+
+    <div class="panel tilt reveal d2" style="margin-top:18px">
+      <div class="tblwrap"><table>
+        <caption>Главные дативные глаголы наизусть</caption>
+        <thead><tr><th>Глагол</th><th>Перевод</th><th>Пример</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="de">helfen</td><td class="pron">помогать</td><td class="de">Ich helfe <span class="end">dem</span> Mann.</td><td><button class="say" data-say="Ich helfe dem Mann." data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">danken</td><td class="pron">благодарить</td><td class="de">Ich danke <span class="end">dir</span>.</td><td><button class="say" data-say="Ich danke dir." data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">gefallen</td><td class="pron">нравиться</td><td class="de">Das gefällt <span class="end">mir</span>.</td><td><button class="say" data-say="Das gefällt mir." data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">gehören</td><td class="pron">принадлежать</td><td class="de">Das Buch gehört <span class="end">der</span> Frau.</td><td><button class="say" data-say="Das Buch gehört der Frau." data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">antworten</td><td class="pron">отвечать</td><td class="de">Ich antworte <span class="end">dem</span> Lehrer.</td><td><button class="say" data-say="Ich antworte dem Lehrer." data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">folgen</td><td class="pron">следовать</td><td class="de">Der Hund folgt <span class="end">dem</span> Kind.</td><td><button class="say" data-say="Der Hund folgt dem Kind." data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">passen</td><td class="pron">подходить</td><td class="de">Das passt <span class="end">mir</span> gut.</td><td><button class="say" data-say="Das passt mir gut." data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">schmecken</td><td class="pron">быть по вкусу</td><td class="de">Der Kaffee schmeckt <span class="end">mir</span>.</td><td><button class="say" data-say="Der Kaffee schmeckt mir." data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">gratulieren</td><td class="pron">поздравлять</td><td class="de">Ich gratuliere <span class="end">dir</span>.</td><td><button class="say" data-say="Ich gratuliere dir." data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">glauben</td><td class="pron">верить (кому)</td><td class="de">Ich glaube <span class="end">dir</span>.</td><td><button class="say" data-say="Ich glaube dir." data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">begegnen</td><td class="pron">встречать</td><td class="de">Ich begegne <span class="end">einem</span> Freund.</td><td><button class="say" data-say="Ich begegne einem Freund." data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">zuhören</td><td class="pron">слушать (кого)</td><td class="de">Ich höre <span class="end">dem</span> Lehrer zu.</td><td><button class="say" data-say="Ich höre dem Lehrer zu." data-lang="de-DE">▶</button></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Русский обманывает: «слушать кого» и «благодарить кого» звучат как Akkusativ. Но по-немецки это <b>Dativ</b>. Учи как отдельный список.</p>
+    </div>
+
+    <div class="panel tilt reveal d1" style="margin-top:16px">
+      <p class="beat">Классика, которую слышишь каждый день: <b>gefallen</b> и <b>schmecken</b>.</p>
+      <p class="beat dim">В них подлежащее — это вещь (кофе, фильм), а человек стоит в Dativ. «Кофе нравится мне» = Der Kaffee gefällt mir.</p>
+      <div class="ex" style="margin-top:8px">
+        <span class="flag">🇩🇪</span><span class="de">Das Buch <span class="hl">gefällt</span> <span class="hl">mir</span>.</span>
+        <button class="say" data-say="Das Buch gefällt mir." data-lang="de-DE">▶</button>
+        <span class="ru">Книга мне нравится. — mir, не mich!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 07 WECHSELPRÄPOSITIONEN: Wo vs Wohin ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">07</span><span class="eyebrow">Интерактив · Wo? vs Wohin?</span></div>
+    <h2 class="title reveal">Стоит на месте → Dativ</h2>
+    <p class="lead reveal d1">Есть предлоги-хамелеоны (in, an, auf, unter, über…). Отвечают на «Wo? — где?» → Dativ. Отвечают на «Wohin? — куда?» → Akkusativ. Переключи и сравни.</p>
+
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <div class="toggle-row">
+        <div class="toggle" id="condToggle">
+          <button class="on" data-c="wo">Wo? · где · Dativ</button>
+          <button data-c="wohin">Wohin? · куда · Akkusativ</button>
+        </div>
+      </div>
+
+      <div class="condpane show" data-cond="wo">
+        <div class="formula">
+          <span class="tok t1" style="background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219">Wo?</span>
+          <span class="arrow t2">→</span>
+          <span class="tok stem t3">Präposition</span>
+          <span class="op t4">+</span>
+          <span class="tok suf t5">DATIV</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Das Buch liegt auf <span class="hl">dem</span> Tisch.</span>
+          <button class="say" data-say="Das Buch liegt auf dem Tisch." data-lang="de-DE">▶</button>
+          <span class="ru">Книга лежит на столе. — где? auf dem Tisch (Dativ).</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich bin in <span class="hl">der</span> Schule.</span>
+          <button class="say" data-say="Ich bin in der Schule." data-lang="de-DE">▶</button>
+          <span class="ru">Я в школе. — где? in der Schule (Dativ).</span>
+        </div>
+        <p class="note">Ничего не движется, объект просто <b>находится</b> где-то → Dativ.</p>
+      </div>
+
+      <div class="condpane" data-cond="wohin">
+        <div class="formula">
+          <span class="tok t1" style="background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)">Wohin?</span>
+          <span class="arrow t2">→</span>
+          <span class="tok stem t3">Präposition</span>
+          <span class="op t4">+</span>
+          <span class="tok end t5">AKKUSATIV</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich lege das Buch auf <span class="hl">den</span> Tisch.</span>
+          <button class="say" data-say="Ich lege das Buch auf den Tisch." data-lang="de-DE">▶</button>
+          <span class="ru">Я кладу книгу на стол. — куда? auf den Tisch (Akkusativ).</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich gehe in <span class="hl">die</span> Schule.</span>
+          <button class="say" data-say="Ich gehe in die Schule." data-lang="de-DE">▶</button>
+          <span class="ru">Я иду в школу. — куда? in die Schule (Akkusativ).</span>
+        </div>
+        <p class="note">Есть движение к цели → Akkusativ. Подробно про него — в гайде <a href="../akkusativ/" style="color:var(--gold)">Akkusativ</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 08 INDIRECT OBJECT + word order ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">08</span><span class="eyebrow">Косвенный объект · порядок слов</span></div>
+    <h2 class="title reveal">Кому — Dativ, что — Akkusativ</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Глаголы вроде geben, schenken, zeigen работают с двумя объектами сразу.</p>
+        <p class="beat dim">Кому даёшь — это Dativ (получатель). Что даёшь — это Akkusativ (вещь).</p>
+        <p class="beat">«Ich gebe <b>dem Kind</b> <b>das Buch</b>» — ребёнку (Dativ) книгу (Akkusativ).</p>
+        <p class="beat pow">Когда оба — существительные, порядок такой: сначала Dativ, потом Akkusativ.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="dia" style="padding:6px">
+          <svg viewBox="0 0 320 150" role="img" aria-label="Ich gebe dem Kind das Buch" style="width:100%;height:auto;display:block">
+            <rect x="8" y="20" width="70" height="46" rx="10" fill="#0e1620" stroke="#2a3a49"/>
+            <text x="43" y="42" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="14" fill="#dbe5ef">Ich gebe</text>
+            <text x="43" y="58" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" fill="#93a1b0">кто</text>
+            <rect x="90" y="20" width="100" height="46" rx="10" fill="url(#gF08)"/>
+            <text x="140" y="42" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="14" fill="#0b1219">dem Kind</text>
+            <text x="140" y="58" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" fill="#22303c">Dativ · кому</text>
+            <rect x="202" y="20" width="108" height="46" rx="10" fill="url(#gC08)"/>
+            <text x="256" y="42" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="14" fill="#20262e">das Buch</text>
+            <text x="256" y="58" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" fill="#3a4048">Akkusativ · что</text>
+            <defs>
+              <linearGradient id="gF08" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dbe5ef"/><stop offset="1" stop-color="#7f96aa"/></linearGradient>
+              <linearGradient id="gC08" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#efe8d6"/><stop offset="1" stop-color="#d5c8a6"/></linearGradient>
+            </defs>
+            <text x="160" y="100" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="12" fill="#c8a869">Dativ впереди, Akkusativ следом</text>
+            <text x="160" y="124" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#93a1b0">Я даю ребёнку книгу</text>
+          </svg>
+        </div>
+        <div class="ex" style="margin-top:6px">
+          <span class="flag">🇩🇪</span><span class="de">Ich gebe <span class="hl">dem Kind</span> das Buch.</span>
+          <button class="say" data-say="Ich gebe dem Kind das Buch." data-lang="de-DE">▶</button>
+          <span class="ru">Я даю ребёнку книгу.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich gebe <span class="hl">der Frau</span> das Buch.</span>
+          <button class="say" data-say="Ich gebe der Frau das Buch." data-lang="de-DE">▶</button>
+          <span class="ru">Я даю женщине книгу.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 09 PERSONAL PRONOUNS ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">09</span><span class="eyebrow">Местоимения · с озвучкой</span></div>
+    <h2 class="title reveal">mir, dir, ihm, uns…</h2>
+    <p class="lead reveal d1">Личные местоимения в Dativ используются постоянно: «мне нравится», «помоги мне», «покажи мне». Выучи их как таблицу умножения.</p>
+
+    <div class="panel tilt reveal d2" style="margin-top:18px">
+      <div class="tblwrap"><table>
+        <caption>Личные местоимения в Dativ</caption>
+        <thead><tr><th>Nominativ</th><th>Dativ</th><th>Перевод</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="de">ich</td><td class="de"><span class="end">mir</span></td><td class="pron">мне</td><td><button class="say" data-say="mir" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">du</td><td class="de"><span class="end">dir</span></td><td class="pron">тебе</td><td><button class="say" data-say="dir" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">er</td><td class="de"><span class="end">ihm</span></td><td class="pron">ему</td><td><button class="say" data-say="ihm" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">sie</td><td class="de"><span class="end">ihr</span></td><td class="pron">ей</td><td><button class="say" data-say="ihr" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">es</td><td class="de"><span class="end">ihm</span></td><td class="pron">ему (ср. р.)</td><td><button class="say" data-say="ihm" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">wir</td><td class="de"><span class="end">uns</span></td><td class="pron">нам</td><td><button class="say" data-say="uns" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">ihr</td><td class="de"><span class="end">euch</span></td><td class="pron">вам</td><td><button class="say" data-say="euch" data-lang="de-DE">▶</button></td></tr>
+          <tr><td class="de">sie / Sie</td><td class="de"><span class="end">ihnen / Ihnen</span></td><td class="pron">им / Вам (вежл.)</td><td><button class="say" data-say="ihnen" data-lang="de-DE">▶</button></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Осторожно: <b>ihr</b> = «ей» (Dativ), но <b>ihr</b> же = «вы» (Nominativ). А <b>ihm</b> покрывает и «ему», и средний род «ему».</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 10 EXAMPLES showcase ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">10</span><span class="eyebrow">Живые примеры · жми ▶</span></div>
+    <h2 class="title reveal">Dativ в дикой природе</h2>
+    <p class="lead reveal d1">Шесть фраз, которые ты услышишь в первый же день в Германии. Все — на Dativ. Слушай, повторяй.</p>
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich helfe <span class="hl">dem</span> Mann.</span>
+        <button class="say" data-say="Ich helfe dem Mann." data-lang="de-DE">▶</button>
+        <span class="ru">Я помогаю мужчине.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich fahre <span class="hl">mit dem</span> Bus.</span>
+        <button class="say" data-say="Ich fahre mit dem Bus." data-lang="de-DE">▶</button>
+        <span class="ru">Я еду на автобусе.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Das gefällt <span class="hl">mir</span>.</span>
+        <button class="say" data-say="Das gefällt mir." data-lang="de-DE">▶</button>
+        <span class="ru">Мне это нравится.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Er wohnt <span class="hl">bei den</span> Eltern.</span>
+        <button class="say" data-say="Er wohnt bei den Eltern." data-lang="de-DE">▶</button>
+        <span class="ru">Он живёт у родителей.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de"><span class="hl">Nach der</span> Arbeit gehe ich nach Hause.</span>
+        <button class="say" data-say="Nach der Arbeit gehe ich nach Hause." data-lang="de-DE">▶</button>
+        <span class="ru">После работы я иду домой.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich gebe <span class="hl">der</span> Frau das Buch.</span>
+        <button class="say" data-say="Ich gebe der Frau das Buch." data-lang="de-DE">▶</button>
+        <span class="ru">Я даю женщине книгу.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 11 DECLINER (interactive) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">11</span><span class="eyebrow">Тренажёр · склонятель</span></div>
+    <h2 class="title reveal">Nominativ → Dativ за один клик</h2>
+    <p class="lead reveal d1">Выбери существительное — увидишь, как оно превращается из Nominativ в Dativ. Множественное число подсветит правило -n.</p>
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <div class="selrow">
+        <select id="declSel"></select>
+        <span class="badge" id="declBadge">Nominativ → Dativ</span>
+      </div>
+      <div class="builder-out">
+        <div class="de" id="declDe">—</div>
+        <div class="ru" id="declRu">выбери слово сверху</div>
+        <div class="cta" style="margin-top:14px;justify-content:center">
+          <button class="say" id="declSay" data-say="" data-lang="de-DE" style="margin:0">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 12 MISTAKES ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">12</span><span class="eyebrow">Ловушки</span></div>
+    <h2 class="title reveal">Тут спотыкаются почти все</h2>
+    <div class="panel tilt reveal d1" style="margin-top:16px">
+      <div class="mistake">
+        <span class="no">01</span>
+        <div class="txt"><b>Забывают -n во множественном числе.</b><br>
+        <span class="wrong">mit den Kinder</span> — половина учебника падежа потеряна.<br>
+        <span class="right">mit den Kindern</span> — в Dativ Plural существительное добавляет -n (кроме слов на -n/-s).</div>
+      </div>
+      <div class="mistake">
+        <span class="no">02</span>
+        <div class="txt"><b>Ставят Akkusativ после mit / bei / zu.</b><br>
+        <span class="wrong">mit den Mann</span> (den — это Akkusativ мужского рода).<br>
+        <span class="right">mit dem Mann</span> — эти предлоги всегда требуют Dativ, значит dem, а не den.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">03</span>
+        <div class="txt"><b>Забывают, что helfen / danken / gefallen — дативные.</b><br>
+        <span class="wrong">Ich helfe dich</span> — русское «помогаю тебя» тянет в Akkusativ.<br>
+        <span class="right">Ich helfe dir</span> — helfen требует Dativ: dir, а не dich.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">04</span>
+        <div class="txt"><b>Путают Wo? и Wohin? с предлогами-хамелеонами.</b><br>
+        <span class="wrong">Das Buch liegt auf den Tisch</span> — книга лежит, движения нет.<br>
+        <span class="right">Das Buch liegt auf dem Tisch</span> — «где?» → Dativ. «Куда?» (движение) → Akkusativ.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13 SIGNAL WORDS ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">13</span><span class="eyebrow">Словарь · сигналы Dativ</span></div>
+    <h2 class="title reveal">Слова, которые зовут Dativ</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Есть слова-сигналы. Появились в предложении — жди Dativ рядом.</p>
+        <p class="beat dim">Дативные предлоги, вопрос Wem?, дативные глаголы — всё это триггеры.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="chipwords">
+          <span class="sigword">Wem? <span class="ru">кому?</span></span>
+          <span class="sigword">mit <span class="ru">с (чем/кем)</span></span>
+          <span class="sigword">bei <span class="ru">у, при</span></span>
+          <span class="sigword">zu <span class="ru">к</span></span>
+          <span class="sigword">helfen <span class="ru">помогать</span></span>
+          <span class="sigword">gefallen <span class="ru">нравиться</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="panel tilt reveal d1" style="margin-top:16px">
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de"><span class="hl">Wem</span> gehört das Auto?</span>
+        <button class="say" data-say="Wem gehört das Auto?" data-lang="de-DE">▶</button>
+        <span class="ru">Кому принадлежит машина?</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich wohne <span class="hl">bei einem</span> Freund.</span>
+        <button class="say" data-say="Ich wohne bei einem Freund." data-lang="de-DE">▶</button>
+        <span class="ru">Я живу у друга.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 14 QUIZ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">14</span><span class="eyebrow">Проверка · мини-квиз</span></div>
+    <h2 class="title reveal">Проверь себя. Без пощады</h2>
+    <div class="panel tilt quiz reveal d1" id="quiz" style="margin-top:16px"></div>
+    <div class="score" id="score"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 15 OUTRO ===================== -->
+<section class="outro">
+  <div class="wrap">
+    <p class="eyebrow reveal">Итог</p>
+    <p class="big reveal d1">Dativ — падеж «кому и для кого»</p>
+    <div class="panel tilt stack reveal d2" style="max-width:640px;margin:22px auto 0;text-align:left">
+      <p class="beat">Вопрос один: Wem? — кому. Артикли: der→dem, die→der, das→dem, die(pl)→den.</p>
+      <p class="beat">Во множественном числе существительное добавляет -n: mit den Kindern.</p>
+      <p class="beat">Дативные предлоги — всегда Dativ: aus, außer, bei, gegenüber, mit, nach, seit, von, zu.</p>
+      <p class="beat">Дативные глаголы: helfen, danken, gefallen, gehören. Им нужен «кому», а не «кого».</p>
+      <p class="beat pow">Запомни «dem Mann» и «mir» — и половина немецкой вежливости уже твоя.</p>
+    </div>
+    <div class="cta" style="justify-content:center">
+      <button class="btn btn-cream" id="outroPlay">🔊 Слушать итог</button>
+      <button class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ В начало</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROMO / AD ===================== -->
+<section class="promo">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="promo-badge">Личная история</span>
+      <h2 class="title" style="margin-top:14px">Учебник врал. Улица — нет</h2>
+    </div>
+
+    <div class="panel stack promo-story reveal d1" style="margin-top:22px">
+      <p class="beat">У меня была проблема. Я открывал учебник по немецкому и хотел плакать.</p>
+      <p class="beat dim">Там было про «Меня зовут Ганс» и «Стол стоит». А потом я выходил на улицу в Вене, и меня разматывала реальность.</p>
+      <p class="beat">Потому что в жизни тебе нужно не столы описывать, а ругаться в JobCenter, вызывать скорую и объяснять сантехнику, почему из трубы течёт говно.</p>
+      <p class="beat pow">У большинства в голове каша. Куча приложений, сохранённых картинок, открытых вкладок. Толку ноль. Ты всё равно мычишь.</p>
+    </div>
+
+    <div class="panel stack promo-story reveal d2" style="margin-top:16px">
+      <p class="beat">Мы с командой психанули и собрали Платформу в Notion.</p>
+      <p class="beat dim">Это не просто «курсик». Это система, чтобы выжить и заговорить.</p>
+    </div>
+
+    <div class="panel reveal d2" style="margin-top:16px;max-width:680px;margin-left:auto;margin-right:auto">
+      <div class="feat">
+        <div class="ico">📚</div>
+        <div><b>310+ гайдов (A0–C1)</b><p>Как этот, про Konjunktiv II. Без академической духоты. Правило → как юзать, чтобы не звучать роботом.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🤖</div>
+        <div><b>Реальная жизнь, а не учебник</b><p>Симуляторы: переписываешься и говоришь с ИИ, который играет сотрудника банка или диспетчера скорой. Тупишь — он не поймёт. Всё как в жизни.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">📊</div>
+        <div><b>Умный трекер</b><p>Платформа сама пинает тебя, что учить дальше. The Wheel показывает, где ты реально проседаешь.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🗣️</div>
+        <div><b>2500+ слов с озвучкой</b><p>Те, что реально используют немцы. Не те, что пылились в словарях Гёте.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🎬</div>
+        <div><b>Фильмы и книги — уже отсортированы</b><p>Чтобы ты не смотрел «Свинку Пеппу», если у тебя уже B2.</p></div>
+      </div>
+    </div>
+
+    <!-- gallery of real platform screenshots -->
+    <p class="eyebrow center reveal" style="margin-top:40px">Как это выглядит изнутри</p>
+    <div class="gallery reveal d1" id="promoGallery">
+      <div class="gcard">
+        <img src="../assets/platform-dashboard.jpg" alt="Главная страница платформы Stellas Deutsch с подборкой ресурсов" loading="lazy">
+        <div class="gcap">Главная страница <span>Ютуб, мультфильмы, книги, подкасты — всё по уровню</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-wheel.jpg" alt="Диаграмма The Wheel — распределение времени по аспектам" loading="lazy">
+        <div class="gcap">The Wheel <span>Видно, во что реально уходит время — а во что нет</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-flashcards.jpg" alt="Флешкарты и система интервальных повторений слов" loading="lazy">
+        <div class="gcap">Флешкарты + интервалы <span>2500+ слов от A1 до C1, с переводом и повторением</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-habits.jpg" alt="Трекер привычек: чтение, слушание, разговорная практика" loading="lazy">
+        <div class="gcap">Трекер привычек <span>Чтение, слушание, письмо — стрик считается сам</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-grammar.jpg" alt="Раздел Грамматика со списком тем от A0 до C1" loading="lazy">
+        <div class="gcap">Грамматика целиком <span>От алфавита до Konjunktiv II — по уровням, без пропусков</span></div>
+      </div>
+    </div>
+    <p class="scrollrow-hint">листай карточки →</p>
+
+    <div class="pricecard reveal d2">
+      <div class="was">50 €</div>
+      <div class="now">30<sup>€</sup></div>
+      <div class="compare">Это 4 донера в Берлине. Или один коктейль в модном баре.<br>Донер ты съешь и забудешь. Платформа сэкономит годы позора и тысячи евро на репетиторах.</div>
+      <div class="cta" style="justify-content:center;margin-top:20px">
+        <a class="btn btn-cream" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Забрать систему</a>
+      </div>
+    </div>
+
+    <p class="promo-ps reveal">P.S. Платформа работает офлайн. Скачал Notion — и учишься хоть в бункере, хоть в метро. Никаких отмазок.</p>
+  </div>
+</section>
+
+<footer>
+  <svg class="flogo" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="#c8d3de">
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+    </g>
+    <g fill="none" stroke="#c8d3de" stroke-width="4.4" stroke-linecap="round">
+      <path d="M100 116 Q54 78 16 74"/><path d="M99 122 Q56 92 26 92"/><path d="M97 128 Q58 106 38 110"/>
+      <path d="M100 116 Q146 78 184 74"/><path d="M101 122 Q144 92 174 92"/><path d="M103 128 Q142 106 162 110"/>
+    </g>
+    <g fill="#c8d3de"><path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/></g>
+  </svg>
+  <p>Dativ · гайд по немецкому · A1–A2</p>
+  <p style="margin-top:8px;font-size:12px;opacity:.7">Озвучка работает через голосовой движок браузера (Web Speech API). Лучше всего в Chrome / Edge / Safari.</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ================= progress bar ================= */
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';},{passive:true});
+
+/* ================= feathers ================= */
+(function(){const c=document.getElementById('feathers');const N=window.innerWidth<640?9:16;
+for(let i=0;i<N;i++){const f=document.createElement('div');f.className='feather';
+const s=.5+Math.random()*1.1;f.style.left=(Math.random()*100)+'vw';
+f.style.transform='scale('+s+')';f.style.animationDuration=(9+Math.random()*12)+'s';
+f.style.animationDelay=(-Math.random()*15)+'s';f.style.opacity=(.08+Math.random()*.18);c.appendChild(f);}})();
+
+/* ================= reveal ================= */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+if(e.target.id&&e.target.id.startsWith('f'))return;io.unobserve(e.target);}});},{threshold:.16});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.formula').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),3500); // safety
+
+/* ================= usage chart ================= */
+const chart=document.getElementById('usageChart');
+const cio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+chart.querySelectorAll('.cfill').forEach(f=>f.style.width=f.dataset.w+'%');cio.disconnect();}});},{threshold:.3});
+cio.observe(chart);
+
+/* ================= hover tilt on panels (mouse-follow 3D) ================= */
+(function(){
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!supportsHover || reduced) return;
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.add('tilt');
+    p.addEventListener('mousemove',e=>{
+      const r=p.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-0.5;
+      const y=(e.clientY-r.top)/r.height-0.5;
+      p.style.transform='perspective(900px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateZ(0)';
+    });
+    p.addEventListener('mouseleave',()=>{p.style.transform='none';});
+  });
+})();
+
+/* ================= TTS ================= */
+let VOICES=[];
+function loadVoices(){VOICES=speechSynthesis.getVoices();}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(lang){const base=lang.split('-')[0];
+return VOICES.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||VOICES.find(v=>v.lang.toLowerCase().startsWith(base))||null;}
+let curBtn=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function speak(text,lang,btn){
+  if(!('speechSynthesis' in window)){toast('Браузер не поддерживает озвучку 🙈');return;}
+  speechSynthesis.cancel();
+  if(curBtn){curBtn.classList.remove('playing');if(curBtn===btn){curBtn=null;return;}}
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang.startsWith('de')?.86:.98;u.pitch=1;
+  let v=null;
+  if(lang.startsWith('de')){
+    v=VOICES.find(x=>x.name===(document.getElementById('voiceSel')&&document.getElementById('voiceSel').value))||pickVoice(lang);
+  }else{
+    v=pickVoice(lang);
+  }
+  if(v)u.voice=v;
+  if(btn){btn.classList.add('playing');curBtn=btn;
+    u.onend=u.onerror=()=>{btn.classList.remove('playing');if(curBtn===btn)curBtn=null;};}
+  speechSynthesis.speak(u);
+  if(lang.startsWith('de')&&!pickVoice('de-DE')&&!pickVoice('de')){toast('Нет немецкого голоса в системе — читаю доступным 🗣️');}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;
+if(!b.dataset.say)return;speak(b.dataset.say,b.dataset.lang||'de-DE',b);});
+
+/* ================= voice picker ================= */
+function populateVoices(){var voices=speechSynthesis.getVoices();var de=voices.filter(v=>v.lang.toLowerCase().startsWith('de'));var sel=document.getElementById('voiceSel');if(!sel)return;sel.innerHTML='';if(!de.length){var o=document.createElement('option');o.textContent='Системный голос';o.value='';sel.appendChild(o);return;}de.forEach(function(v){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')';sel.appendChild(o);});var saved=localStorage.getItem('deVoice');if(saved&&de.some(v=>v.name===saved))sel.value=saved;}
+if('speechSynthesis' in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices;}
+var _vs=document.getElementById('voiceSel'); if(_vs) _vs.addEventListener('change',function(){localStorage.setItem('deVoice',_vs.value);});
+var _vt=document.getElementById('voiceTest'); if(_vt) _vt.addEventListener('click',function(){speak('Guten Tag, so klingt diese Stimme.','de-DE',_vt);});
+
+/* hero / outro RU voiceovers */
+const introText="Я хотел сказать: я помогаю мужчине. Сказал их хельфе дэн ман. Немец нахмурился. Я использовал Akkusativ. А глагол хельфен требует Dativ. Помогают не кого, а кому. Правильно: их хельфе дэм ман. Dativ это падеж дательный, отвечает на вопрос вэм — кому. Разберём артикли, предлоги, глаголы и местоимения.";
+const outroText="Итог. Dativ это падеж кому и для кого. Вопрос один: вэм — кому. Артикли: дер становится дэм, ди становится дэр, дас становится дэм, множественное ди становится дэн. Во множественном числе существительное добавляет н: мит дэн киндерн. Дативные предлоги всегда требуют Dativ: аус, аусер, бай, гегенюбер, мит, нах, зайт, фон, цу. Дативные глаголы: хельфен, данкен, гефаллен, гехёрен. Запомни дэм ман и мир — и половина немецкой вежливости уже твоя.";
+document.getElementById('heroPlay').onclick=function(){speak(introText,'ru-RU',null);toast('▶ Вступление · Dativ');};
+document.getElementById('outroPlay').onclick=function(){speak(outroText,'ru-RU',null);toast('▶ Итог');};
+
+/* ================= hero typewriter effect ================= */
+(function(){
+  const el=document.getElementById('heroType');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const full='<b>Именно этот падеж</b> отвечает на вопрос «кому», прячется за предлогами mit, bei, zu и живёт в глаголах helfen и gefallen.';
+  if(reduced){el.innerHTML=full;return;}
+  const plain='Именно этот падеж отвечает на вопрос «кому», прячется за предлогами mit, bei, zu и живёт в глаголах helfen и gefallen.';
+  const boldLen='Именно этот падеж'.length;
+  el.innerHTML='<span id="typeSpan"></span><span class="typecursor">&nbsp;</span>';
+  const span=document.getElementById('typeSpan');
+  let i=0;
+  function tick(){
+    if(i<=plain.length){
+      const shown=plain.slice(0,i);
+      if(i<=boldLen){span.innerHTML='<b>'+shown+'</b>';}
+      else{span.innerHTML='<b>'+plain.slice(0,boldLen)+'</b>'+plain.slice(boldLen,i);}
+      i++;
+      setTimeout(tick,32);
+    }
+  }
+  setTimeout(tick,900);
+})();
+
+/* ================= wo/wohin toggle ================= */
+document.getElementById('condToggle').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.querySelectorAll('#condToggle button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('.condpane').forEach(p=>p.classList.toggle('show',p.dataset.cond===b.dataset.c));});
+
+/* ================= decliner ================= */
+const DECL=[
+ {id:'mann',nom:'der Mann',dat:'dem Mann',ru:'мужчине',pl:false},
+ {id:'frau',nom:'die Frau',dat:'der Frau',ru:'женщине',pl:false},
+ {id:'kind',nom:'das Kind',dat:'dem Kind',ru:'ребёнку',pl:false},
+ {id:'kinder',nom:'die Kinder',dat:'den Kindern',ru:'детям (+n!)',pl:true}
+];
+const declSel=document.getElementById('declSel');
+DECL.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.nom;declSel.appendChild(o);});
+function renderDecl(){
+  const d=DECL.find(x=>x.id===declSel.value)||DECL[0];
+  const deEl=document.getElementById('declDe');
+  deEl.innerHTML=d.nom+' <span style="color:var(--gold)">→</span> '+(d.pl?d.dat.replace(/n$/,'<span style="color:var(--gold);font-weight:700">n</span>'):d.dat);
+  document.getElementById('declRu').textContent='Dativ: '+d.ru;
+  document.getElementById('declSay').dataset.say=d.dat;
+  document.getElementById('declBadge').textContent=d.pl?'Plural · правило -n':'Nominativ → Dativ';
+}
+declSel.onchange=renderDecl;renderDecl();
+
+/* ================= quiz ================= */
+const QS=[
+ {q:'der Mann в Dativ — это...',o:['den Mann','dem Mann','der Mann'],a:1},
+ {q:'die Frau в Dativ — это...',o:['der Frau','die Frau','dem Frau'],a:0},
+ {q:'Ich fahre ___ Bus. (mit требует...)',o:['mit den','mit dem','mit der'],a:1},
+ {q:'Правильная форма множественного числа в Dativ:',o:['mit den Kinder','mit den Kindern','mit die Kinder'],a:1},
+ {q:'helfen требует какой падеж? Ich helfe ___.',o:['dich (Akkusativ)','dir (Dativ)','du (Nominativ)'],a:1},
+ {q:'Das Buch liegt ___ Tisch. (где? Wo?)',o:['auf den','auf dem','auf der'],a:1},
+ {q:'Какой из этих предлогов НЕ дативный?',o:['seit','von','für'],a:2},
+ {q:'Ich gebe ___ Kind das Buch. (кому?)',o:['dem','den','das'],a:0}
+];
+let done=0,right=0;
+const quiz=document.getElementById('quiz'),scoreEl=document.getElementById('score');
+QS.forEach((item,i)=>{const d=document.createElement('div');d.className='q';
+let opts='';item.o.forEach((o,j)=>{opts+='<button class="opt" data-i="'+i+'" data-j="'+j+'">'+o+'</button>';});
+d.innerHTML='<div class="qq">'+(i+1)+'. '+item.q+'</div><div class="opts">'+opts+'</div>';quiz.appendChild(d);});
+quiz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+const i=+b.dataset.i,j=+b.dataset.j;const parent=b.parentElement;
+if(parent.dataset.done)return;parent.dataset.done='1';
+const correct=QS[i].a;done++;
+parent.querySelectorAll('.opt').forEach(o=>{o.disabled=true;
+if(+o.dataset.j===correct)o.classList.add('correct');});
+if(j===correct){right++;}else{b.classList.add('wrong');}
+if(done===QS.length){const pct=Math.round(right/QS.length*100);
+let verdict=pct===100?'Идеально. Dativ сдался.':pct>=70?'Крепко. Почти носитель.':pct>=40?'Норм. Ещё разок таблицы — и полетишь.':'Не беда. Пролистай вверх и вернись.';
+scoreEl.innerHTML='Результат: <b>'+right+' / '+QS.length+'</b> · '+verdict;
+scoreEl.scrollIntoView({behavior:'smooth',block:'center'});}
+else{scoreEl.innerHTML='Отвечено: <b>'+done+' / '+QS.length+'</b>';}});
+</script>
+</body>
+</html>
