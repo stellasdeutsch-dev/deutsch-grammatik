@@ -8,197 +8,182 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#05070a; --bg2:#0a0e14; --panel:#0d131b; --panel2:#111a24;
-  --ink:#e9eef3; --muted:#93a1b0; --silver:#c8d3de;
-  --frost1:#dbe5ef; --frost2:#7f96aa;
-  --cream1:#efe8d6; --cream2:#d5c8a6; --cream-ink:#20262e;
-  --line:rgba(200,216,232,.14); --line2:rgba(200,216,232,.28);
-  --gold:#c8a869; --good:#7fd6a6; --bad:#e79191;
-  --shadow:0 20px 60px rgba(0,0,0,.55);
-  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
-  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --bg:#FFFFFF; --ink:#111111; --muted:#6b6b6b; --silver:#3a3a3a;
+  --accent:#FF3B30;
+  --grey:#F4F4F4; --line:#E2E2E2; --line2:#cfcfcf;
+  --good:#0a7f4f; --bad:#FF3B30;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --serif:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  background:
-    radial-gradient(1200px 700px at 50% -10%, #12202e 0%, transparent 55%),
-    radial-gradient(900px 600px at 90% 20%, #0f1922 0%, transparent 60%),
-    linear-gradient(180deg,#05070a 0%, #070b10 40%, #05070a 100%);
+  background:var(--bg);
   color:var(--ink); font-family:var(--sans); font-weight:400;
   line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  font-size:16px; letter-spacing:.1px;
+  font-size:16px; letter-spacing:0;
 }
 img{max-width:100%;display:block}
 a{color:inherit}
 
 /* ---------- scroll progress ---------- */
-#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
-  background:linear-gradient(90deg,var(--frost2),var(--frost1),var(--cream1));box-shadow:0 0 12px rgba(219,229,239,.5)}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;z-index:120;background:var(--accent)}
 
-/* ---------- falling feathers ---------- */
-.feathers{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.feather{position:absolute;top:-60px;width:22px;height:22px;opacity:.22;
-  background:no-repeat center/contain;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 3C10 4 3.5 12.5 3 20.5c0 .5.6.8 1 .4C7 17 12 12 20 8c.6-.3.3-1-.3-.9C13 8.4 8 12 5.4 16.2 7 10 12.6 4.8 20.8 3.9 21.4 3.8 21.5 3 21 3z' fill='%23aeb9c6'/></svg>");
-  animation:fall linear infinite}
-@keyframes fall{
-  0%{transform:translateY(-60px) translateX(0) rotate(0deg);opacity:0}
-  10%{opacity:.22}
-  100%{transform:translateY(105vh) translateX(60px) rotate(320deg);opacity:.05}
-}
+/* ---------- faint background grid (replaces feathers) ---------- */
+.feathers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.5;
+  background-image:linear-gradient(90deg,rgba(17,17,17,.02) 1px,transparent 1px);
+  background-size:calc(100% / 12) 100%;
+  animation:griddrift 60s linear infinite}
+.feather{display:none}
+@keyframes griddrift{0%{background-position:0 0}100%{background-position:calc(100% / 12) 0}}
+@media (prefers-reduced-motion:reduce){.feathers{animation:none}}
 
 /* ---------- layout ---------- */
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px;position:relative;z-index:3}
-section{position:relative;z-index:3;padding:56px 0}
-.eyebrow{font-family:var(--sans);font-weight:700;letter-spacing:.32em;text-transform:uppercase;
-  font-size:11px;color:var(--frost2)}
-h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;margin:0}
-h2.title{font-size:clamp(26px,7vw,54px);text-transform:uppercase;letter-spacing:.02em;
-  overflow-wrap:break-word;word-break:break-word;hyphens:auto;
-  background:linear-gradient(180deg,#f4f8fc 0%,#aebdcb 70%,#8496a7 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 2px 30px rgba(150,180,210,.12);margin:.2em 0 .5em}
-.lead{color:var(--muted);font-size:clamp(15px,4.2vw,18px);max-width:60ch}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:3}
+section{position:relative;z-index:3;padding:64px 0}
+.eyebrow{font-family:var(--sans);font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  font-size:11px;color:var(--muted)}
+h1,h2,h3{font-family:var(--sans);font-weight:900;line-height:1.02;margin:0;letter-spacing:-.02em}
+h2.title{font-size:clamp(30px,7.5vw,60px);letter-spacing:-.03em;text-align:left;font-weight:900;
+  overflow-wrap:break-word;word-break:break-word;hyphens:auto;color:var(--ink);margin:.14em 0 .5em}
+.lead{color:var(--muted);font-size:clamp(15px,4.2vw,18px);max-width:62ch}
 .center{text-align:center}
 .center .lead{margin-left:auto;margin-right:auto}
-.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);border:0;margin:0}
+.rule{height:1px;background:var(--line);border:0;margin:0;transform-origin:left center}
+.js .rule{transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rule.in{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.js .rule{transform:none!important}}
 
 /* ---------- reveal anim ---------- */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
-.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}
-.js .reveal.d3{transition-delay:.24s}.js .reveal.d4{transition-delay:.32s}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important}.feather{display:none}}
+.js .reveal.d1{transition-delay:.07s}.js .reveal.d2{transition-delay:.14s}
+.js .reveal.d3{transition-delay:.21s}.js .reveal.d4{transition-delay:.28s}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important}}
 
 /* ---------- HERO ---------- */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  text-align:center;padding:80px 18px 60px;position:relative;overflow:hidden}
-.hero::before,.hero::after{content:"";position:absolute;top:12%;width:2px;height:60%;
-  background:linear-gradient(180deg,transparent,rgba(200,216,232,.35),transparent);opacity:.5}
-.hero::before{left:8%;transform:rotate(9deg)}
-.hero::after{right:8%;transform:rotate(-9deg)}
-@media(max-width:640px){.hero::before,.hero::after{display:none}}
-.logo{width:118px;height:118px;filter:drop-shadow(0 6px 24px rgba(200,220,240,.25));animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.hero h1{font-size:clamp(40px,12.5vw,120px);letter-spacing:.01em;margin-top:14px;overflow-wrap:break-word;max-width:100%;
-  background:linear-gradient(180deg,#fbfdff,#b9c7d6 55%,#7f93a6);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .sub{font-family:var(--serif);font-style:italic;color:var(--silver);font-size:clamp(16px,4.6vw,22px);margin-top:2px}
-.hero .pitch{margin:22px auto 0;max-width:36ch;color:var(--muted);font-size:clamp(15px,4.3vw,18px);min-height:3.4em}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  text-align:left;padding:88px 22px 60px;position:relative;overflow:hidden;max-width:1080px;margin:0 auto}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:22px;width:1px;background:var(--line);opacity:.7}
+@media(max-width:640px){.hero::before{display:none}}
+.logo{width:72px;height:72px}
+.hero h1{font-size:clamp(52px,15vw,150px);letter-spacing:-.05em;margin-top:20px;overflow-wrap:break-word;max-width:100%;
+  color:var(--ink);font-weight:900;line-height:.92}
+.hero .sub{color:var(--silver);font-size:clamp(16px,4.6vw,22px);margin-top:6px;font-weight:500}
+.hero .pitch{margin:22px 0 0;max-width:44ch;color:var(--muted);font-size:clamp(15px,4.3vw,18px);min-height:3.4em}
 .hero .pitch b{color:var(--ink);font-weight:700}
-.typecursor{display:inline-block;width:2px;background:var(--gold);margin-left:2px;animation:blinkcur .9s steps(1) infinite}
+.typecursor{display:inline-block;width:2px;background:var(--accent);margin-left:2px;animation:blinkcur .9s steps(1) infinite}
 @keyframes blinkcur{0%,49%{opacity:1}50%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.typecursor{display:none}}
-.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
-.chip{border:1px solid var(--line2);border-radius:12px;padding:9px 14px;background:rgba(17,26,36,.6);
-  backdrop-filter:blur(6px);font-size:12px;color:var(--silver);letter-spacing:.05em}
-.chip b{display:block;font-family:var(--serif);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em}
-.cta{display:inline-flex;gap:10px;align-items:center;margin-top:30px;flex-wrap:wrap;justify-content:center}
-.btn{font-family:var(--serif);font-weight:700;letter-spacing:.03em;border:0;cursor:pointer;
-  padding:15px 26px;border-radius:14px;font-size:16px;transition:transform .15s ease,box-shadow .25s ease;
-  text-decoration:none;display:inline-block}
-.btn:active{transform:translateY(1px) scale(.99)}
-.btn-cream{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink);
-  box-shadow:0 14px 34px rgba(214,200,166,.18)}
-.btn-cream:hover{box-shadow:0 18px 44px rgba(214,200,166,.3)}
-.btn-ghost{background:rgba(18,28,38,.55);color:var(--silver);border:1px solid var(--line2)}
-.scrollhint{margin-top:34px;color:var(--frost2);font-size:11px;letter-spacing:.3em;text-transform:uppercase;animation:blink 2.4s infinite}
+.meta{display:flex;flex-wrap:wrap;gap:0;justify-content:flex-start;margin-top:28px;border-top:1px solid var(--line)}
+.chip{padding:12px 18px 12px 0;margin-right:18px;font-size:12px;color:var(--muted);letter-spacing:.04em;
+  border-right:1px solid var(--line);padding-right:18px}
+.chip:last-child{border-right:0}
+.chip b{display:block;color:var(--ink);font-size:16px;font-weight:800;letter-spacing:-.01em;margin-top:2px}
+.cta{display:inline-flex;gap:12px;align-items:center;margin-top:30px;flex-wrap:wrap;justify-content:flex-start}
+.btn{font-family:var(--sans);font-weight:600;letter-spacing:0;border:1px solid var(--ink);cursor:pointer;
+  padding:14px 24px;border-radius:4px;font-size:15px;transition:background .18s ease,color .18s ease,border-color .18s ease;
+  text-decoration:none;display:inline-block;background:transparent;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn-cream{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-cream:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.scrollhint{margin-top:36px;color:var(--muted);font-size:11px;letter-spacing:.3em;text-transform:uppercase;animation:blink 2.4s infinite}
 @keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
 
 /* ---------- voice picker ---------- */
-.voicepick{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
-  margin-top:18px;padding:8px 14px;border-radius:14px;border:1px solid var(--line2);
-  background:rgba(17,26,36,.6);backdrop-filter:blur(6px);max-width:100%}
-.voicepick label{font-size:12px;color:var(--silver);letter-spacing:.04em;white-space:nowrap}
-.voicepick select{font-family:var(--sans);font-weight:600;background:rgba(15,24,33,.9);color:var(--silver);
-  border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:13px;
+.voicepick{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-start;
+  margin-top:22px;padding:10px 14px;border-radius:4px;border:1px solid var(--line);background:var(--grey);max-width:100%}
+.voicepick label{font-size:12px;color:var(--silver);letter-spacing:.08em;white-space:nowrap;text-transform:uppercase;font-weight:600}
+.voicepick select{font-family:var(--sans);font-weight:500;background:#fff;color:var(--ink);
+  border:1px solid var(--line2);border-radius:4px;padding:8px 10px;font-size:13px;
   min-width:150px;max-width:220px;flex:0 1 auto}
-.voicepick .say{margin:0;width:36px;height:36px;min-width:36px;font-size:14px}
+.voicepick .say{margin:0;width:34px;height:34px;min-width:34px;font-size:13px}
 
 /* ---------- cards / panels ---------- */
-.panel{background:linear-gradient(180deg,rgba(19,28,39,.9),rgba(11,17,24,.9));
-  border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);
-  will-change:transform;transform-style:preserve-3d}
-.grid{display:grid;gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px}
+.grid{display:grid;gap:18px}
 @media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
 
-/* hover tilt (mouse-follow 3D perspective) */
-.tilt{transition:transform .12s ease-out}
-@media(hover:hover) and (pointer:fine){
-  .tilt-wrap{perspective:900px}
-}
+.tilt{transition:none}
 @media (prefers-reduced-motion:reduce){.tilt{transform:none!important}}
 
 /* narrative blocks */
-.beat{font-size:clamp(17px,4.7vw,21px);line-height:1.5;color:var(--ink);margin:0 0 4px}
+.beat{font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:var(--ink);margin:0 0 4px}
 .beat.dim{color:var(--muted)}
-.beat.pow{font-family:var(--serif);font-weight:700;font-size:clamp(19px,5.4vw,26px);
-  background:linear-gradient(180deg,#f2f6fa,#aebccb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.beat.pow{font-weight:800;font-size:clamp(18px,5vw,25px);color:var(--ink);letter-spacing:-.02em}
 .stack .beat{margin-bottom:10px}
 .stack .beat:last-child{margin-bottom:0}
 
 /* ---------- de examples with TTS ---------- */
-.ex{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);
-  border-radius:12px;background:rgba(15,24,33,.7);margin:8px 0;flex-wrap:wrap}
-.ex .de{font-family:var(--serif);font-size:clamp(16px,4.6vw,19px);color:#fff}
-.ex .de .hl{color:var(--gold);font-style:italic}
+.ex{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:6px;background:#fff;margin:10px 0;flex-wrap:wrap;transition:border-color .18s ease}
+.ex:hover{border-color:var(--line2)}
+.ex .de{font-family:var(--sans);font-weight:500;font-size:clamp(16px,4.6vw,19px);color:var(--ink)}
+.ex .de .hl{color:var(--accent);font-style:normal;font-weight:700}
 .ex .ru{color:var(--muted);font-size:13px;width:100%;order:3}
 .ex .flag{font-size:15px}
 .say{margin-left:auto;order:2;display:inline-flex;align-items:center;justify-content:center;
-  width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid var(--line2);
-  background:rgba(219,229,239,.06);color:var(--frost1);cursor:pointer;transition:.2s;font-size:16px}
-.say:hover{background:rgba(219,229,239,.16)}
-.say.playing{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink);
-  box-shadow:0 0 0 4px rgba(219,229,239,.14);animation:pulse 1s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(219,229,239,.12)}50%{box-shadow:0 0 0 9px rgba(219,229,239,.03)}}
+  width:38px;height:38px;min-width:38px;border-radius:50%;border:1px solid var(--line2);
+  background:#fff;color:var(--ink);cursor:pointer;transition:.18s;font-size:14px}
+.say:hover{border-color:var(--accent);color:var(--accent)}
+.say.playing{background:var(--accent);color:#fff;border-color:var(--accent);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,.35)}50%{box-shadow:0 0 0 6px rgba(255,59,48,0)}}
 
 /* ---------- FORMULA ---------- */
-.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:18px 0}
-.tok{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.8vw,22px);padding:12px 16px;
-  border-radius:12px;border:1px solid var(--line2);background:rgba(17,26,36,.7);white-space:nowrap}
-.tok.stem{background:linear-gradient(180deg,rgba(219,229,239,.14),rgba(127,150,170,.1));color:#eaf1f8}
-.tok.suf{background:linear-gradient(180deg,var(--cream1),var(--cream2));color:var(--cream-ink)}
-.tok.end{border-style:dashed;color:var(--silver)}
-.op{font-family:var(--serif);font-size:22px;color:var(--frost2)}
-.arrow{font-size:22px;color:var(--gold)}
-.formula .tok{opacity:0;transform:translateY(10px) scale(.96);animation:pop .5s forwards}
+.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px;margin:18px 0}
+.tok{font-family:var(--sans);font-weight:600;font-size:clamp(15px,4.6vw,20px);padding:11px 15px;
+  border-radius:4px;border:1px solid var(--line2);background:#fff;white-space:nowrap;color:var(--ink)}
+.tok.stem{background:var(--grey);color:var(--ink);border-color:var(--line)}
+.tok.suf{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tok.end{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.op{font-size:20px;color:var(--muted)}
+.arrow{font-size:20px;color:var(--accent)}
+.formula .tok{opacity:0;transform:translateY(10px) scale(.98);animation:pop .5s forwards}
 .formula.in .t1{animation-delay:.05s}.formula.in .t2{animation-delay:.25s}
 .formula.in .t3{animation-delay:.45s}.formula.in .t4{animation-delay:.65s}
 .formula.in .t5{animation-delay:.85s}.formula.in .t6{animation-delay:1.05s}
 .formula:not(.in) .tok{animation:none;opacity:1;transform:none}
 @keyframes pop{to{opacity:1;transform:none}}
-.note{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
-.note b{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.formula .tok{animation:none;opacity:1;transform:none}}
+.note{font-size:13px;color:var(--muted);text-align:left;margin-top:8px}
+.note b{color:var(--accent);font-weight:700}
 
 /* ---------- TABLES ---------- */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tab{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.03em;padding:10px 15px;border-radius:11px;
-  border:1px solid var(--line2);background:rgba(15,24,33,.6);color:var(--muted);cursor:pointer;transition:.2s}
-.tab.active{background:linear-gradient(180deg,var(--frost1),var(--frost2));color:#0b1219;border-color:transparent}
-.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line)}
-table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
-caption{caption-side:top;text-align:left;font-family:var(--serif);font-weight:700;color:var(--silver);
-  padding:14px 16px 6px;font-size:16px}
+.tabs{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.tab{font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:0;padding:10px 0;
+  border:0;background:transparent;color:var(--muted);cursor:pointer;transition:.18s;position:relative}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--ink)}
+.tab.active::after{transform:scaleX(1)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px;background:#fff}
+caption{caption-side:top;text-align:left;font-weight:700;color:var(--ink);
+  padding:16px 16px 8px;font-size:15px;letter-spacing:-.01em}
 th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
-thead th{background:rgba(17,26,36,.9);color:var(--frost2);font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:800}
-tbody tr:nth-child(odd){background:rgba(255,255,255,.015)}
+tbody tr:last-child td{border-bottom:0}
+thead th{background:#fff;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+tbody tr:nth-child(odd){background:var(--grey)}
 td .pron{color:var(--muted)}
-td.de{font-family:var(--serif);color:#fff;font-size:15px}
-td .end{color:var(--gold);font-weight:700}
-td .say{width:32px;height:32px;min-width:32px;font-size:13px;margin:0}
+td.de{font-family:var(--sans);font-weight:500;color:var(--ink);font-size:15px}
+td .end{color:var(--accent);font-weight:700}
+td .say{width:32px;height:32px;min-width:32px;font-size:12px;margin:0}
 .tabpane{display:none}.tabpane.show{display:block;animation:fade .4s}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tabpane.show{animation:none}}
 
 /* ---------- diagrams ---------- */
 .dia{width:100%;height:auto;display:block}
-.diagram-card{padding:14px}
-.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
-.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.diagram-card{padding:18px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-start;margin-top:12px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}
 
 /* self-drawing connector lines (SVG scroll-in) */
 .draw-line{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
@@ -207,120 +192,120 @@ td .say{width:32px;height:32px;min-width:32px;font-size:13px;margin:0}
 
 /* usage bar chart */
 .chart{margin-top:8px}
-.crow{margin:14px 0}
-.clab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;color:var(--silver)}
-.ctrack{height:16px;border-radius:9px;background:rgba(255,255,255,.05);overflow:hidden;border:1px solid var(--line)}
-.cfill{height:100%;width:0;border-radius:9px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
-.cfill.perf{background:linear-gradient(90deg,#5f7488,#aebfd0)}
-.cfill.prat{background:linear-gradient(90deg,var(--cream2),var(--cream1))}
+.crow{margin:16px 0}
+.clab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:var(--silver);gap:12px}
+.clab .cnum{color:var(--muted)}
+.ctrack{height:14px;border-radius:2px;background:var(--grey);overflow:hidden;border:1px solid var(--line)}
+.cfill{height:100%;width:0;border-radius:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.cfill.perf{background:var(--ink)}
+.cfill.prat{background:var(--accent)}
 
-/* ---------- flip cards ---------- */
+/* ---------- flip cards (legacy, unused) ---------- */
 .flipzone{perspective:1200px}
 .flipcard{position:relative;width:100%;min-height:150px;cursor:pointer}
 .flipcard-inner{position:relative;width:100%;height:100%;min-height:150px;transition:transform .7s cubic-bezier(.4,.2,.2,1);
   transform-style:preserve-3d}
 .flipcard.flipped .flipcard-inner{transform:rotateY(180deg)}
-.flipface{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:1px solid var(--line2);
+.flipface{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;border:1px solid var(--line);
   padding:18px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.flipface.front{background:rgba(231,145,145,.08)}
-.flipface.back{background:linear-gradient(180deg,rgba(219,229,239,.12),rgba(127,150,170,.08));transform:rotateY(180deg)}
-.fliptag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--frost2);font-weight:800}
-.flipface.front .fliptag{color:var(--bad)}
-.flipface .de{font-family:var(--serif);font-size:clamp(16px,4.6vw,20px);color:#fff}
+.flipface.front{background:var(--grey)}
+.flipface.back{background:#fff;transform:rotateY(180deg)}
+.fliptag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.flipface.front .fliptag{color:var(--accent)}
+.flipface .de{font-weight:600;font-size:clamp(16px,4.6vw,20px);color:var(--ink)}
 .fliphint{font-size:11px;color:var(--muted);text-align:center;margin-top:8px;letter-spacing:.08em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){.flipcard-inner{transition:none}}
 
 /* ---------- QUIZ ---------- */
 .quiz{margin-top:8px}
-.q{border-bottom:1px solid var(--line);padding:18px 0}
+.q{border-bottom:1px solid var(--line);padding:20px 0}
 .q:last-child{border-bottom:0}
-.q .qq{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4.6vw,19px);margin-bottom:12px;color:#fff}
+.q .qq{font-weight:700;font-size:clamp(16px,4.6vw,19px);margin-bottom:14px;color:var(--ink);letter-spacing:-.01em}
 .opts{display:grid;gap:9px}
-.opt{text-align:left;border:1px solid var(--line2);background:rgba(15,24,33,.6);color:var(--ink);
-  padding:13px 15px;border-radius:11px;cursor:pointer;font-family:var(--sans);font-size:15px;transition:.15s}
-.opt:hover{border-color:var(--frost2);background:rgba(20,32,44,.8)}
-.opt.correct{background:rgba(127,214,166,.14);border-color:var(--good);color:#d9f5e6}
-.opt.wrong{background:rgba(231,145,145,.13);border-color:var(--bad);color:#f6dede}
+.opt{text-align:left;border:1px solid var(--line2);background:#fff;color:var(--ink);
+  padding:13px 15px;border-radius:4px;cursor:pointer;font-family:var(--sans);font-size:15px;transition:.15s}
+.opt:hover{border-color:var(--ink)}
+.opt.correct{background:#fff;border-color:var(--good);color:var(--good);font-weight:600}
+.opt.wrong{background:#fff;border-color:var(--bad);color:var(--bad);font-weight:600}
 .opt:disabled{cursor:default}
-.score{margin-top:18px;text-align:center;font-family:var(--serif);font-size:20px;color:var(--silver);min-height:28px}
-.score b{color:var(--gold)}
+.score{margin-top:20px;text-align:left;font-weight:700;font-size:19px;color:var(--ink);min-height:28px;letter-spacing:-.01em}
+.score b{color:var(--accent)}
 
 /* ---------- decliner / builder ---------- */
-.selrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-select{font-family:var(--sans);font-weight:600;background:rgba(15,24,33,.9);color:var(--ink);
-  border:1px solid var(--line2);border-radius:11px;padding:12px 14px;font-size:15px;flex:1;min-width:180px}
-.badge{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:20px;
-  border:1px solid var(--line2);color:var(--frost2)}
-.builder-out{margin-top:16px;padding:20px;border-radius:14px;border:1px solid var(--line2);
-  background:linear-gradient(180deg,rgba(200,168,105,.08),rgba(17,26,36,.85));text-align:center}
-.builder-out .de{font-family:var(--serif);font-size:clamp(18px,5.2vw,26px);color:#fff;min-height:1.6em}
+.selrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+select{font-family:var(--sans);font-weight:500;background:#fff;color:var(--ink);
+  border:1px solid var(--line2);border-radius:4px;padding:12px 14px;font-size:15px;flex:1;min-width:180px}
+.badge{font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:2px;
+  border:1px solid var(--accent);color:var(--accent);font-weight:700}
+.builder-out{margin-top:16px;padding:26px 20px;border-radius:6px;border:1px solid var(--line);
+  background:var(--grey);text-align:left}
+.builder-out .de{font-weight:800;font-size:clamp(20px,5.6vw,30px);color:var(--ink);min-height:1.4em;letter-spacing:-.02em}
 .builder-out .ru{color:var(--muted);font-size:14px;margin-top:8px}
-.builder-out .frm{color:var(--gold);font-family:var(--serif);font-size:15px;margin-top:6px}
+.builder-out .frm{color:var(--accent);font-weight:600;font-size:13px;margin-top:8px;text-transform:uppercase;letter-spacing:.08em}
 
 /* ---------- outro ---------- */
-.outro{text-align:center;padding:80px 18px}
-.outro .big{font-family:var(--serif);font-weight:900;font-size:clamp(26px,7.5vw,46px);text-transform:uppercase;
-  letter-spacing:.03em;background:linear-gradient(180deg,#f6fafe,#a9b9c8);-webkit-background-clip:text;background-clip:text;color:transparent}
-footer{border-top:1px solid var(--line);padding:34px 18px;text-align:center;color:var(--muted);font-size:13px;position:relative;z-index:3}
-footer .flogo{width:44px;height:44px;margin:0 auto 12px;opacity:.85}
-footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--line2)}
+.outro{text-align:left;padding:80px 0}
+.outro .big{font-weight:900;font-size:clamp(28px,7.5vw,52px);letter-spacing:-.03em;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:40px 22px;text-align:left;color:var(--muted);font-size:13px;position:relative;z-index:3}
+footer .flogo{width:38px;height:38px;margin:0 0 14px}
+footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line2)}
+footer a:hover{border-color:var(--accent);color:var(--accent)}
 
-.sectlabel{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-.sectlabel .num{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.1em}
+.sectlabel{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sectlabel .num{font-weight:800;font-size:14px;color:var(--accent);letter-spacing:0}
+.sectlabel .num::after{content:" —";color:var(--accent)}
 
 /* ---------- signal chips ---------- */
-.chipwords{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
-.sigword{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;
-  border:1px solid var(--line2);background:rgba(15,24,33,.7);font-family:var(--serif);font-weight:700;
-  color:var(--gold);font-size:14px}
-.sigword span.ru{color:var(--muted);font-weight:400;font-family:var(--sans);font-size:12px}
+.chipwords{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin-top:14px}
+.sigword{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:4px;
+  border:1px solid var(--line2);background:#fff;font-weight:700;color:var(--accent);font-size:14px}
+.sigword span.ru{color:var(--muted);font-weight:400;font-size:12px}
 
 /* ---------- mistakes panel ---------- */
-.mistake{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.mistake{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
 .mistake:last-child{border-bottom:0}
-.mistake .no{font-family:var(--serif);font-weight:900;color:var(--bad);font-size:22px;min-width:30px}
-.mistake .txt b{color:#fff}
-.mistake .wrong{color:var(--bad);text-decoration:line-through;opacity:.8}
+.mistake .no{font-weight:900;color:var(--accent);font-size:20px;min-width:30px;letter-spacing:-.02em}
+.mistake .txt b{color:var(--ink)}
+.mistake .txt .de{font-weight:600}
+.mistake .wrong{color:var(--bad);text-decoration:line-through;opacity:.85}
 .mistake .right{color:var(--good);font-weight:700}
 
 /* ---------- promo / ad section ---------- */
-.promo{background:
-    radial-gradient(700px 400px at 20% 0%, rgba(200,168,105,.08), transparent 60%),
-    linear-gradient(180deg,#070a0f,#0a0e15 40%,#070a0f);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:70px 0}
-.promo-badge{display:inline-block;padding:7px 16px;border-radius:20px;background:rgba(231,145,145,.12);
-  border:1px solid rgba(231,145,145,.35);color:#f3b8b8;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
-.promo h2.title{background:linear-gradient(180deg,#fff6e2,var(--gold) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.promo-story{max-width:680px;margin:0 auto}
-.feat{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.promo{background:var(--grey);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:76px 0}
+.promo-badge{display:inline-block;padding:7px 14px;border-radius:2px;background:transparent;
+  border:1px solid var(--accent);color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.promo h2.title{color:var(--ink)}
+.promo .center h2.title{text-align:center}
+.promo-story{max-width:700px;margin:0 auto}
+.feat{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:flex-start}
 .feat:last-child{border-bottom:0}
 .feat .ico{font-size:22px;min-width:36px;text-align:center}
-.feat b{color:#fff;font-family:var(--serif);font-size:16px}
+.feat b{color:var(--ink);font-weight:700;font-size:16px;letter-spacing:-.01em}
 .feat p{margin:4px 0 0;color:var(--muted);font-size:14px}
 .gallery{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 18px;scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch}
 .gallery::-webkit-scrollbar{height:6px}
 .gallery::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
-.gcard{scroll-snap-align:center;flex:0 0 78%;max-width:340px;border-radius:16px;overflow:hidden;
-  border:1px solid var(--line2);background:var(--panel2);box-shadow:var(--shadow)}
+.gcard{scroll-snap-align:center;flex:0 0 78%;max-width:340px;border-radius:6px;overflow:hidden;
+  border:1px solid var(--line);background:#fff}
 @media(min-width:640px){.gcard{flex-basis:44%}}
 @media(min-width:980px){.gcard{flex-basis:29%}}
 .gcard img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
-.gcap{padding:12px 14px;font-family:var(--serif);font-weight:700;color:var(--silver);font-size:14px}
-.gcap span{display:block;font-family:var(--sans);font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
-.scrollrow-hint{text-align:center;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--frost2);margin-top:-6px}
-.pricecard{max-width:420px;margin:30px auto 0;text-align:center;border-radius:20px;padding:30px 24px;
-  background:linear-gradient(180deg,rgba(200,168,105,.1),rgba(17,26,36,.9));border:1px solid rgba(200,168,105,.35)}
+.gcap{padding:14px;font-weight:700;color:var(--ink);font-size:14px;letter-spacing:-.01em}
+.gcap span{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:3px}
+.scrollrow-hint{text-align:center;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:-6px}
+.pricecard{max-width:440px;margin:34px auto 0;text-align:center;border-radius:6px;padding:34px 26px;
+  background:#fff;border:1px solid var(--ink)}
 .pricecard .was{color:var(--muted);text-decoration:line-through;font-size:16px}
-.pricecard .now{font-family:var(--serif);font-weight:900;font-size:52px;color:#fff;line-height:1}
-.pricecard .now sup{font-size:22px;color:var(--gold)}
-.pricecard .compare{color:var(--muted);font-size:13px;margin-top:8px}
-.promo-ps{max-width:640px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:13px;font-style:italic}
+.pricecard .now{font-weight:900;font-size:56px;color:var(--ink);line-height:1;letter-spacing:-.04em}
+.pricecard .now sup{font-size:24px;color:var(--accent);font-weight:700}
+.pricecard .compare{color:var(--muted);font-size:13px;margin-top:10px}
+.promo-ps{max-width:660px;margin:30px auto 0;text-align:center;color:var(--muted);font-size:13px;font-style:italic}
 
 /* toast for TTS unsupported */
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;
-  background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:12px 18px;border-radius:12px;
-  font-size:13px;z-index:200;transition:.3s;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+  background:var(--ink);border:1px solid var(--ink);color:#fff;padding:12px 18px;border-radius:4px;
+  font-size:13px;z-index:200;transition:.3s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* --- mobile grid overflow guard --- */
@@ -338,7 +323,7 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
 <header class="hero">
   <!-- LOGO -->
   <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Логотип">
-    <g fill="#ffffff">
+    <g fill="#111111">
       <!-- stars -->
       <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
       <g transform="translate(64,54) scale(.5)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
@@ -347,7 +332,7 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
       <path d="M40 46a9 9 0 1 0 3.6 16.2A11 11 0 1 1 40 46z"/>
     </g>
     <!-- bird: line-art wings + body -->
-    <g fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#111111" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M100 116 Q54 78 16 74"/>
       <path d="M99 122 Q56 92 26 92"/>
       <path d="M97 128 Q58 106 38 110"/>
@@ -357,7 +342,7 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
       <path d="M103 128 Q142 106 162 110"/>
       <path d="M105 134 Q138 120 150 126"/>
     </g>
-    <g fill="#ffffff">
+    <g fill="#111111">
       <path d="M100 104c-5 0-9 4-9 10 0 5 4 9 9 9s9-4 9-9c0-6-4-10-9-10z"/>
       <path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/>
       <path d="M100 150c-4 8-9 12-15 14 5 1 10-1 15-5 5 4 10 6 15 5-6-2-11-6-15-14z"/>
@@ -396,7 +381,7 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
     <div class="sectlabel reveal"><span class="num">01</span><span class="eyebrow">С чего всё началось</span></div>
     <h2 class="title reveal">Слово в его паспортном виде</h2>
     <div class="panel tilt stack reveal d1" style="max-width:720px">
-      <p class="beat">Открываешь словарь. Ищешь «собака». Находишь: <span style="color:#fff">der Hund</span>.</p>
+      <p class="beat">Открываешь словарь. Ищешь «собака». Находишь: <span style="color:var(--ink)">der Hund</span>.</p>
       <p class="beat dim">Не «den Hund», не «dem Hund», не «des Hundes». Именно der Hund. Голое, чистое, начальное.</p>
       <p class="beat">Это и есть Nominativ. Форма, в которой слово родилось и в которой оно записано в паспорте — то есть в словаре.</p>
       <p class="beat pow">Все остальные падежи — это уже мутации. Nominativ — тот, из кого они мутируют.</p>
@@ -447,7 +432,7 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
     <div class="grid c2">
       <div class="panel tilt stack reveal d1">
         <p class="beat">У Nominativ есть два вопроса-ловушки. Задаёшь их — и слово само выходит в именительном.</p>
-        <p class="beat dim"><b style="color:#fff">Wer?</b> — «кто?» для людей и живого.<br><b style="color:#fff">Was?</b> — «что?» для вещей и понятий.</p>
+        <p class="beat dim"><b style="color:var(--ink)">Wer?</b> — «кто?» для людей и живого.<br><b style="color:var(--ink)">Was?</b> — «что?» для вещей и понятий.</p>
         <p class="beat">«Wer schläft?» — Der Hund. «Was steht dort?» — Der Tisch. Ответ всегда в Nominativ.</p>
       </div>
       <div class="panel tilt reveal d2">
@@ -489,8 +474,8 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
         </div>
       </div>
       <div class="legend">
-        <span><span class="dot" style="background:linear-gradient(90deg,#5f7488,#aebfd0)"></span>деятель предложения</span>
-        <span><span class="dot" style="background:linear-gradient(90deg,var(--cream2),var(--cream1))"></span>именная часть после связки</span>
+        <span><span class="dot" style="background:var(--ink)"></span>деятель предложения</span>
+        <span><span class="dot" style="background:var(--accent)"></span>именная часть после связки</span>
       </div>
       <p class="note" style="margin-top:14px">Главная ловушка: после <b>sein</b> именная часть остаётся в <b>Nominativ</b>, а не уходит в Akkusativ.</p>
     </div>
@@ -507,7 +492,7 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
       </div>
       <div class="panel tilt stack reveal d2">
         <p class="beat pow" style="font-size:18px">Адрес №2 — предикатив.</p>
-        <p class="beat dim">После глаголов-связок <b style="color:#fff">sein, werden, bleiben</b> именная часть тоже в Nominativ. Она просто повторяет подлежащее другими словами.</p>
+        <p class="beat dim">После глаголов-связок <b style="color:var(--ink)">sein, werden, bleiben</b> именная часть тоже в Nominativ. Она просто повторяет подлежащее другими словами.</p>
         <div class="ex">
           <span class="flag">🇩🇪</span><span class="de">Er ist <span class="hl">ein Lehrer</span>.</span>
           <button class="say" data-say="Er ist ein Lehrer." data-lang="de-DE">▶</button>
@@ -527,7 +512,7 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
     <h2 class="title reveal">sein не берёт добычу. Он ставит равенство</h2>
     <div class="grid c2">
       <div class="panel tilt stack reveal d1">
-        <p class="beat">Обычный глагол хватает объект в Akkusativ. «Ich sehe <b style="color:#fff">einen Mann</b>» — я вижу мужчину.</p>
+        <p class="beat">Обычный глагол хватает объект в Akkusativ. «Ich sehe <b style="color:var(--ink)">einen Mann</b>» — я вижу мужчину.</p>
         <p class="beat dim">Но sein, werden и bleiben — глаголы-связки. Они ничего не хватают. Они просто ставят знак «равно».</p>
         <p class="beat">«Er ist ein Lehrer» = «он = учитель». Слева и справа — один и тот же человек. Значит справа тоже Nominativ.</p>
         <p class="beat pow">Три связки навсегда: sein (быть), werden (становиться), bleiben (оставаться).</p>
@@ -694,36 +679,34 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
     <div class="panel tilt diagram-card reveal d1" style="margin-top:16px">
       <svg class="dia" id="woDia" viewBox="0 0 680 300" role="img" aria-label="Схема: падеж отмечает подлежащее, а не порядок слов">
         <defs>
-          <linearGradient id="gFrost2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dbe5ef"/><stop offset="1" stop-color="#7f96aa"/></linearGradient>
-          <linearGradient id="gCream2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#efe8d6"/><stop offset="1" stop-color="#d5c8a6"/></linearGradient>
-          <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#c8a869"/></marker>
+          <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#FF3B30"/></marker>
         </defs>
         <!-- Akkusativ box (first position) -->
-        <rect x="20" y="30" width="300" height="90" rx="14" fill="url(#gCream2)"/>
-        <text x="170" y="60" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="18" fill="#20262e">Den Mann</text>
-        <text x="170" y="84" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#3a4048">стоит первым · но это Akkusativ</text>
-        <text x="170" y="104" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#5a5138">это объект, а не деятель</text>
+        <rect x="20" y="30" width="300" height="90" rx="6" fill="#F4F4F4" stroke="#E2E2E2"/>
+        <text x="170" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="#111111">Den Mann</text>
+        <text x="170" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#6b6b6b">стоит первым · но это Akkusativ</text>
+        <text x="170" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#6b6b6b">это объект, а не деятель</text>
 
         <!-- Nominativ box (second position) -->
-        <rect x="360" y="30" width="300" height="90" rx="14" fill="url(#gFrost2)"/>
-        <text x="510" y="60" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="18" fill="#0b1219">der Hund</text>
-        <text x="510" y="84" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#22303c">стоит вторым · но это Nominativ</text>
-        <text x="510" y="104" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#22303c">именно он видит — подлежащее</text>
+        <rect x="360" y="30" width="300" height="90" rx="6" fill="#111111"/>
+        <text x="510" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="#ffffff">der Hund</text>
+        <text x="510" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#c9c9c9">стоит вторым · но это Nominativ</text>
+        <text x="510" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#FF3B30">именно он видит — подлежащее</text>
 
-        <path class="draw-line" d="M320 75 L360 75" stroke="#c8a869" stroke-width="3" fill="none" marker-end="url(#ar2)"/>
-        <circle class="draw-line" cx="340" cy="75" r="5" fill="#c8a869" stroke-dasharray="40" stroke-dashoffset="40"/>
+        <path class="draw-line" d="M320 75 L360 75" stroke="#FF3B30" stroke-width="3" fill="none" marker-end="url(#ar2)"/>
+        <circle class="draw-line" cx="340" cy="75" r="5" fill="#FF3B30" stroke-dasharray="40" stroke-dashoffset="40"/>
 
-        <g font-family="Manrope,sans-serif" font-size="13" fill="#93a1b0">
-          <path class="draw-line" d="M170 130 L170 190" stroke="#7f96aa" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
-          <path class="draw-line" d="M510 130 L510 190" stroke="#7f96aa" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
-          <rect x="70" y="196" width="200" height="60" rx="10" fill="#0e1620" stroke="#2a3a49"/>
-          <text x="170" y="220" text-anchor="middle" fill="#dbe5ef" font-weight="700">den = Akkusativ</text>
-          <text x="170" y="240" text-anchor="middle" fill="#93a1b0" font-size="11">артикль выдаёт объект</text>
-          <rect x="410" y="196" width="200" height="60" rx="10" fill="#0e1620" stroke="#2a3a49"/>
-          <text x="510" y="220" text-anchor="middle" fill="#dbe5ef" font-weight="700">der = Nominativ</text>
-          <text x="510" y="240" text-anchor="middle" fill="#93a1b0" font-size="11">артикль выдаёт деятеля</text>
+        <g font-family="Inter,sans-serif" font-size="13" fill="#6b6b6b">
+          <path class="draw-line" d="M170 130 L170 190" stroke="#cfcfcf" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+          <path class="draw-line" d="M510 130 L510 190" stroke="#cfcfcf" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+          <rect x="70" y="196" width="200" height="60" rx="6" fill="#ffffff" stroke="#E2E2E2"/>
+          <text x="170" y="220" text-anchor="middle" fill="#111111" font-weight="700">den = Akkusativ</text>
+          <text x="170" y="240" text-anchor="middle" fill="#6b6b6b" font-size="11">артикль выдаёт объект</text>
+          <rect x="410" y="196" width="200" height="60" rx="6" fill="#ffffff" stroke="#E2E2E2"/>
+          <text x="510" y="220" text-anchor="middle" fill="#111111" font-weight="700">der = Nominativ</text>
+          <text x="510" y="240" text-anchor="middle" fill="#6b6b6b" font-size="11">артикль выдаёт деятеля</text>
         </g>
-        <text x="340" y="285" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="13" fill="#c8a869">«Den Mann sieht der Hund» — собака видит мужчину</text>
+        <text x="340" y="285" text-anchor="middle" font-family="Inter,sans-serif" font-style="italic" font-size="13" fill="#FF3B30">«Den Mann sieht der Hund» — собака видит мужчину</text>
       </svg>
       <div class="ex" style="margin-top:8px">
         <span class="flag">🇩🇪</span><span class="de"><span class="hl">Den Mann</span> sieht <span class="hl">der Hund</span>.</span>
@@ -788,7 +771,7 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
       <div class="mistake">
         <span class="no">04</span>
         <div class="txt"><b>Думают, что подлежащее — это первое слово.</b><br>
-        В немецком деятеля метит <b style="color:#fff">падеж</b>, а не порядок слов.<br>
+        В немецком деятеля метит <b style="color:var(--ink)">падеж</b>, а не порядок слов.<br>
         <span class="right">Den Mann sieht der Hund</span> — подлежащее здесь der Hund, хотя стоит вторым.</div>
       </div>
     </div>
@@ -806,15 +789,15 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
     <div class="grid c3" style="margin-top:18px">
       <div class="panel tilt stack reveal d1">
         <p class="beat pow" style="font-size:19px">Akkusativ</p>
-        <p class="beat dim">Прямой объект: кого/что? «Ich sehe <b style="color:#fff">den Mann</b>». der → den у мужского рода.</p>
+        <p class="beat dim">Прямой объект: кого/что? «Ich sehe <b style="color:var(--ink)">den Mann</b>». der → den у мужского рода.</p>
       </div>
       <div class="panel tilt stack reveal d2">
         <p class="beat pow" style="font-size:19px">Dativ</p>
-        <p class="beat dim">Косвенный объект: кому/чему? «Ich helfe <b style="color:#fff">dem Mann</b>». der → dem, die → der.</p>
+        <p class="beat dim">Косвенный объект: кому/чему? «Ich helfe <b style="color:var(--ink)">dem Mann</b>». der → dem, die → der.</p>
       </div>
       <div class="panel tilt stack reveal d3">
         <p class="beat pow" style="font-size:19px">Genitiv</p>
-        <p class="beat dim">Принадлежность: чей? «das Auto <b style="color:#fff">des Mannes</b>». der → des, плюс -s у слова.</p>
+        <p class="beat dim">Принадлежность: чей? «das Auto <b style="color:var(--ink)">des Mannes</b>». der → des, плюс -s у слова.</p>
       </div>
     </div>
     <p class="note" style="margin-top:16px">Запомни Nominativ как <b>исходную точку</b> — и остальные три падежа будешь строить, отталкиваясь от неё.</p>
@@ -936,14 +919,14 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
 
 <footer>
   <svg class="flogo" viewBox="0 0 200 200" aria-hidden="true">
-    <g fill="#c8d3de">
+    <g fill="#111111">
       <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
     </g>
-    <g fill="none" stroke="#c8d3de" stroke-width="4.4" stroke-linecap="round">
+    <g fill="none" stroke="#111111" stroke-width="4.4" stroke-linecap="round">
       <path d="M100 116 Q54 78 16 74"/><path d="M99 122 Q56 92 26 92"/><path d="M97 128 Q58 106 38 110"/>
       <path d="M100 116 Q146 78 184 74"/><path d="M101 122 Q144 92 174 92"/><path d="M103 128 Q142 106 162 110"/>
     </g>
-    <g fill="#c8d3de"><path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/></g>
+    <g fill="#111111"><path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/></g>
   </svg>
   <p>Nominativ · гайд по немецкому · A1</p>
   <p style="margin-top:8px;font-size:12px;opacity:.7">Озвучка работает через голосовой движок браузера (Web Speech API). Лучше всего в Chrome / Edge / Safari.</p>
@@ -956,19 +939,16 @@ footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--
 const bar=document.getElementById('bar');
 addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';},{passive:true});
 
-/* ================= feathers ================= */
-(function(){const c=document.getElementById('feathers');const N=window.innerWidth<640?9:16;
-for(let i=0;i<N;i++){const f=document.createElement('div');f.className='feather';
-const s=.5+Math.random()*1.1;f.style.left=(Math.random()*100)+'vw';
-f.style.transform='scale('+s+')';f.style.animationDuration=(9+Math.random()*12)+'s';
-f.style.animationDelay=(-Math.random()*15)+'s';f.style.opacity=(.08+Math.random()*.18);c.appendChild(f);}})();
+/* ================= background grid motif ================= */
+/* falling feathers removed for the Swiss redesign; a faint static grid drift is CSS-only */
 
 /* ================= reveal ================= */
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
 if(e.target.id&&e.target.id.startsWith('f'))return;io.unobserve(e.target);}});},{threshold:.16});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.querySelectorAll('.formula').forEach(el=>io.observe(el));
-setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),3500); // safety
+document.querySelectorAll('.rule').forEach(el=>io.observe(el));
+setTimeout(()=>{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));document.querySelectorAll('.rule').forEach(el=>el.classList.add('in'));},3500); // safety
 
 /* ================= usage chart ================= */
 const chart=document.getElementById('usageChart');
@@ -1121,6 +1101,24 @@ let verdict=pct===100?'Идеально. Nominativ сдался.':pct>=70?'Кр�
 scoreEl.innerHTML='Результат: <b>'+right+' / '+QS.length+'</b> · '+verdict;
 scoreEl.scrollIntoView({behavior:'smooth',block:'center'});}
 else{scoreEl.innerHTML='Отвечено: <b>'+done+' / '+QS.length+'</b>';}});
+
+/* ================= restrained number count-up (price) ================= */
+(function(){
+  const now=document.querySelector('.pricecard .now');
+  if(!now)return;
+  const sup=now.querySelector('sup');
+  const target=30;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setVal(n){const num=document.createTextNode(String(n));now.textContent='';now.appendChild(num);if(sup)now.appendChild(sup);}
+  if(reduced){return;}
+  const nio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+    nio.disconnect();
+    const dur=900;const t0=performance.now();
+    function step(t){const p=Math.min(1,(t-t0)/dur);const val=Math.round(p*target);setVal(val);if(p<1)requestAnimationFrame(step);}
+    setVal(0);requestAnimationFrame(step);
+  }});},{threshold:.5});
+  nio.observe(now);
+})();
 </script>
 </body>
 </html>
