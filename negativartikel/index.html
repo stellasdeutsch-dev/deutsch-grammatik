@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NEGATIVARTIKEL — отрицательный артикль немецкого</title>
+<meta name="description" content="kein / keine по-человечески. Отрицательный артикль немецкого: когда kein, а когда nicht, полное склонение, множественное число, тренажёр, озвучка. Без занудства.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3EAD8; --ink:#3A2E22; --muted:#8A7B64; --silver:#5E5140;
+  --accent:#E8A02C; --accent2:#F0B23A; --olive:#5A6B3B; --earth:#2A2018;
+  --card:#FBF4E4; --card2:#F7ECD6;
+  --line:#E3D5BA; --line2:#D2BE97;
+  --good:#5A6B3B; --bad:#C0432B;
+  --head:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --body:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink); font-family:var(--body); font-weight:400;
+  line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  font-size:16px; letter-spacing:0;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- scroll progress ---------- */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));}
+
+/* ---------- warm golden-hour backdrop ---------- */
+.feathers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 85% -10%,rgba(240,178,58,.28),transparent 55%),
+    radial-gradient(90% 60% at -10% 10%,rgba(90,107,59,.10),transparent 50%);
+  opacity:.9}
+
+/* floating nature sparkles */
+.spark{position:fixed;pointer-events:none;z-index:1;opacity:.5;color:var(--accent);
+  animation:floaty 9s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.spark{animation:none}}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:3}
+section{position:relative;z-index:3;padding:64px 0}
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  font-size:11px;color:var(--olive)}
+h1,h2,h3{font-family:var(--head);font-weight:900;line-height:1.02;margin:0;letter-spacing:-.02em}
+h2.title{font-size:clamp(30px,7.2vw,58px);letter-spacing:-.03em;text-align:left;font-weight:900;
+  overflow-wrap:break-word;word-break:break-word;hyphens:auto;color:var(--ink);margin:.14em 0 .5em}
+.lead{color:var(--silver);font-size:clamp(15px,4.2vw,18px);max-width:62ch}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.rule{height:2px;background:linear-gradient(90deg,var(--line2),transparent);border:0;margin:0;transform-origin:left center}
+.js .rule{transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rule.in{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.js .rule{transform:none!important}}
+
+/* ---------- reveal anim ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.07s}.js .reveal.d2{transition-delay:.14s}
+.js .reveal.d3{transition-delay:.21s}.js .reveal.d4{transition-delay:.28s}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important}}
+
+/* mono-label reveal */
+.js .molabel{opacity:0;letter-spacing:.4em;transition:opacity .7s ease,letter-spacing .9s cubic-bezier(.2,.7,.2,1)}
+.js .molabel.in{opacity:1;letter-spacing:.18em}
+@media (prefers-reduced-motion:reduce){.js .molabel{opacity:1!important;letter-spacing:.18em!important}}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  text-align:left;padding:80px 22px 56px;position:relative;overflow:hidden;max-width:1080px;margin:0 auto}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:22px;width:2px;
+  background:linear-gradient(180deg,var(--accent),transparent);opacity:.6}
+@media(max-width:640px){.hero::before{display:none}}
+.logo{width:74px;height:74px}
+.hero h1{font-size:clamp(34px,10.5vw,120px);letter-spacing:-.04em;margin-top:18px;overflow-wrap:break-word;
+  word-break:break-word;max-width:100%;color:var(--ink);font-weight:900;line-height:.9}
+.hero h1 .amb{color:var(--accent)}
+.hero .sub{color:var(--olive);font-size:clamp(16px,4.6vw,22px);margin-top:8px;font-weight:700;font-family:var(--head)}
+.hero .pitch{margin:22px 0 0;max-width:46ch;color:var(--silver);font-size:clamp(15px,4.3vw,18px);min-height:3.4em}
+.hero .pitch b{color:var(--ink);font-weight:800}
+.typecursor{display:inline-block;width:3px;background:var(--accent);margin-left:2px;animation:blinkcur .9s steps(1) infinite}
+@keyframes blinkcur{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.typecursor{display:none}}
+.meta{display:flex;flex-wrap:wrap;gap:0;justify-content:flex-start;margin-top:28px;border-top:2px solid var(--line)}
+.chip{padding:12px 18px 12px 0;margin-right:18px;font-size:12px;color:var(--muted);letter-spacing:.04em;
+  border-right:1px solid var(--line);padding-right:18px;font-family:var(--mono)}
+.chip:last-child{border-right:0}
+.chip b{display:block;color:var(--ink);font-size:16px;font-weight:800;letter-spacing:-.01em;margin-top:2px;font-family:var(--head)}
+.cta{display:inline-flex;gap:12px;align-items:center;margin-top:30px;flex-wrap:wrap;justify-content:flex-start}
+.btn{font-family:var(--head);font-weight:800;letter-spacing:0;border:2px solid var(--ink);cursor:pointer;
+  padding:13px 24px;border-radius:40px;font-size:15px;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .1s ease;
+  text-decoration:none;display:inline-block;background:transparent;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn-cream{background:var(--accent);color:var(--earth);border-color:var(--accent)}
+.btn-cream:hover{background:var(--accent2);border-color:var(--accent2)}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--olive)}
+.scrollhint{margin-top:36px;color:var(--muted);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  font-family:var(--mono);animation:blink 2.4s infinite}
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ---------- voice picker ---------- */
+.voicepick{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-start;
+  margin-top:22px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);max-width:100%}
+.voicepick label{font-size:11px;color:var(--olive);letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;
+  font-weight:500;font-family:var(--mono)}
+.voicepick select{font-family:var(--body);font-weight:600;background:var(--bg);color:var(--ink);
+  border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:13px;
+  min-width:150px;max-width:220px;flex:0 1 auto}
+.voicepick .say{margin:0;width:34px;height:34px;min-width:34px;font-size:13px}
+
+/* ---------- cards / panels ---------- */
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px;
+  box-shadow:0 10px 30px -18px rgba(90,60,20,.35)}
+.panel.olive{background:linear-gradient(160deg,#EBECD9,#E5E7CE);border-color:#CBD1A8}
+.panel.amber{background:linear-gradient(160deg,#FBEBC8,#F7DFA8);border-color:#EED08B}
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+
+.tilt{transition:none}
+@media (prefers-reduced-motion:reduce){.tilt{transform:none!important}}
+
+/* narrative blocks */
+.beat{font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:var(--ink);margin:0 0 4px}
+.beat.dim{color:var(--silver)}
+.beat.pow{font-weight:800;font-family:var(--head);font-size:clamp(18px,5vw,25px);color:var(--ink);letter-spacing:-.02em}
+.beat.pow em{font-style:normal;color:var(--accent)}
+.stack .beat{margin-bottom:10px}
+.stack .beat:last-child{margin-bottom:0}
+
+/* ---------- de examples with TTS ---------- */
+.ex{display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px solid var(--line);
+  border-radius:14px;background:var(--bg);margin:10px 0;flex-wrap:wrap;transition:border-color .18s ease}
+.ex:hover{border-color:var(--line2)}
+.ex .de{font-family:var(--body);font-weight:600;font-size:clamp(16px,4.6vw,19px);color:var(--ink)}
+.ex .de .hl{color:var(--accent);font-style:normal;font-weight:800}
+.ex .de .nn{color:var(--olive);font-weight:800}
+.ex .ru{color:var(--muted);font-size:13px;width:100%;order:3}
+.ex .flag{font-size:15px}
+.say{margin-left:auto;order:2;display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;min-width:38px;border-radius:50%;border:2px solid var(--accent);
+  background:var(--bg);color:var(--olive);cursor:pointer;transition:.18s;font-size:13px}
+.say:hover{background:var(--accent);color:var(--earth)}
+.say.playing{background:var(--accent);color:var(--earth);border-color:var(--accent);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,160,44,.4)}50%{box-shadow:0 0 0 7px rgba(232,160,44,0)}}
+
+/* ---------- FORMULA ---------- */
+.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px;margin:18px 0}
+.tok{font-family:var(--head);font-weight:800;font-size:clamp(15px,4.6vw,20px);padding:11px 15px;
+  border-radius:12px;border:2px solid var(--line2);background:var(--bg);white-space:nowrap;color:var(--ink)}
+.tok.stem{background:var(--card2);color:var(--ink);border-color:var(--line)}
+.tok.suf{background:var(--olive);color:#F3EAD8;border-color:var(--olive)}
+.tok.end{border-style:dashed;border-color:var(--accent);color:var(--accent);background:var(--bg)}
+.op{font-size:20px;color:var(--muted);font-family:var(--head);font-weight:800}
+.arrow{font-size:20px;color:var(--accent)}
+.formula .tok{opacity:0;transform:translateY(10px) scale(.98);animation:pop .5s forwards}
+.formula.in .t1{animation-delay:.05s}.formula.in .t2{animation-delay:.25s}
+.formula.in .t3{animation-delay:.45s}.formula.in .t4{animation-delay:.65s}
+.formula.in .t5{animation-delay:.85s}.formula.in .t6{animation-delay:1.05s}
+.formula:not(.in) .tok{animation:none;opacity:1;transform:none}
+@keyframes pop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.formula .tok{animation:none;opacity:1;transform:none}}
+.note{font-size:13px;color:var(--silver);text-align:left;margin-top:8px}
+.note b{color:var(--accent);font-weight:800}
+
+/* ---------- TABLES ---------- */
+.tabs{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px;border-bottom:2px solid var(--line)}
+.tab{font-family:var(--head);font-weight:800;font-size:14px;letter-spacing:0;padding:10px 0;
+  border:0;background:transparent;color:var(--muted);cursor:pointer;transition:.18s;position:relative}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--ink)}
+.tab.active::after{transform:scaleX(1)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:2px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:14px;background:var(--card)}
+caption{caption-side:top;text-align:left;font-weight:800;color:var(--ink);font-family:var(--head);
+  padding:16px 16px 8px;font-size:15px;letter-spacing:-.01em}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+thead th{background:var(--card);color:var(--muted);font-size:10px;text-transform:uppercase;
+  letter-spacing:.14em;font-weight:700;font-family:var(--mono)}
+tbody tr:nth-child(odd){background:var(--card2)}
+td .pron{color:var(--muted)}
+td.de{font-family:var(--body);font-weight:600;color:var(--ink);font-size:15px}
+td .end{color:var(--accent);font-weight:800}
+td .say{width:32px;height:32px;min-width:32px;font-size:12px;margin:0}
+.tabpane{display:none}.tabpane.show{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tabpane.show{animation:none}}
+
+/* ---------- diagrams ---------- */
+.dia{width:100%;height:auto;display:block}
+.diagram-card{padding:18px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-start;margin-top:12px;font-size:12px;color:var(--muted);font-family:var(--mono)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.draw-line{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.dia.in .draw-line{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.draw-line{stroke-dashoffset:0;transition:none}}
+
+/* usage bar chart */
+.chart{margin-top:8px}
+.crow{margin:16px 0}
+.clab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:var(--silver);gap:12px}
+.clab .cnum{color:var(--muted);font-family:var(--mono);font-size:11px}
+.ctrack{height:16px;border-radius:8px;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.cfill{height:100%;width:0;border-radius:8px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.cfill.perf{background:var(--olive)}
+.cfill.prat{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+/* ---------- decision cards (kein vs nicht) ---------- */
+.decide{display:grid;gap:16px;margin-top:16px}
+@media(min-width:760px){.decide{grid-template-columns:1fr 1fr}}
+.dcard{border:2px solid var(--line);border-radius:16px;padding:22px;background:var(--bg)}
+.dcard.kein{border-color:var(--accent);background:linear-gradient(160deg,#FBEBC8,#F7DFA8)}
+.dcard.nicht{border-color:var(--olive);background:linear-gradient(160deg,#EBECD9,#E5E7CE)}
+.dcard h3{font-size:22px;margin-bottom:6px}
+.dcard.kein h3{color:#B57611}
+.dcard.nicht h3{color:var(--olive)}
+.dcard .tag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.dcard ul{margin:12px 0 0;padding-left:18px}
+.dcard li{margin:7px 0;font-size:14px;color:var(--ink)}
+
+/* ---------- QUIZ ---------- */
+.quiz{margin-top:8px}
+.q{border-bottom:1px solid var(--line);padding:20px 0}
+.q:last-child{border-bottom:0}
+.q .qq{font-weight:800;font-family:var(--head);font-size:clamp(16px,4.6vw,19px);margin-bottom:14px;color:var(--ink);letter-spacing:-.01em}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;border:2px solid var(--line2);background:var(--bg);color:var(--ink);
+  padding:13px 15px;border-radius:12px;cursor:pointer;font-family:var(--body);font-weight:600;font-size:15px;transition:.15s}
+.opt:hover{border-color:var(--accent)}
+.opt.correct{background:#EBECD9;border-color:var(--good);color:var(--good);font-weight:800}
+.opt.wrong{background:#F7E0DA;border-color:var(--bad);color:var(--bad);font-weight:800}
+.opt:disabled{cursor:default}
+.score{margin-top:20px;text-align:left;font-weight:800;font-family:var(--head);font-size:19px;color:var(--ink);min-height:28px;letter-spacing:-.01em}
+.score b{color:var(--accent)}
+
+/* ---------- decliner / builder ---------- */
+.selrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+select{font-family:var(--body);font-weight:600;background:var(--bg);color:var(--ink);
+  border:2px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:15px;flex:1;min-width:150px}
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:8px;
+  border:2px solid var(--accent);color:#B57611;font-weight:700}
+.builder-out{margin-top:16px;padding:26px 20px;border-radius:16px;border:2px solid var(--line);
+  background:linear-gradient(160deg,#FBEBC8,#F5E4C0);text-align:left}
+.builder-out .de{font-weight:900;font-family:var(--head);font-size:clamp(20px,5.6vw,30px);color:var(--ink);min-height:1.4em;letter-spacing:-.02em}
+.builder-out .de .nn{color:var(--accent)}
+.builder-out .ru{color:var(--silver);font-size:14px;margin-top:8px}
+.builder-out .frm{color:#B57611;font-family:var(--mono);font-weight:600;font-size:12px;margin-top:8px;text-transform:uppercase;letter-spacing:.1em}
+
+/* ---------- outro ---------- */
+.outro{text-align:left;padding:80px 0}
+.outro .big{font-weight:900;font-family:var(--head);font-size:clamp(28px,7.2vw,52px);letter-spacing:-.03em;color:var(--ink)}
+footer{border-top:2px solid var(--line);padding:40px 22px;text-align:left;color:var(--muted);font-size:13px;position:relative;z-index:3;font-family:var(--mono)}
+footer .flogo{width:40px;height:40px;margin:0 0 14px}
+footer a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent)}
+footer a:hover{color:var(--olive)}
+
+.sectlabel{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sectlabel .num{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.05em}
+.sectlabel .num::after{content:" //";color:var(--line2)}
+
+/* ---------- signal chips ---------- */
+.chipwords{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin-top:14px}
+.sigword{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;
+  border:2px solid var(--line2);background:var(--bg);font-weight:800;font-family:var(--head);color:var(--accent);font-size:14px}
+.sigword span.ru{color:var(--muted);font-weight:500;font-size:12px;font-family:var(--body)}
+
+/* ---------- mistakes panel ---------- */
+.mistake{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.mistake:last-child{border-bottom:0}
+.mistake .no{font-weight:900;font-family:var(--head);color:var(--accent);font-size:20px;min-width:34px;letter-spacing:-.02em}
+.mistake .txt b{color:var(--ink)}
+.mistake .txt .de{font-weight:700}
+.mistake .wrong{color:var(--bad);text-decoration:line-through;opacity:.85}
+.mistake .right{color:var(--good);font-weight:800}
+
+/* ---------- darker earth section ---------- */
+.earth{background:var(--earth);color:#EFE3CC}
+.earth .sectlabel .num{color:var(--accent2)}
+.earth h2.title{color:#F6EAD2}
+.earth .lead{color:#C9B99B}
+.earth .eyebrow{color:var(--accent2)}
+.earth .dcard{background:rgba(255,255,255,.04);border-color:rgba(240,178,58,.3)}
+.earth .dcard.kein{background:rgba(232,160,44,.12);border-color:var(--accent)}
+.earth .dcard.kein h3{color:var(--accent2)}
+.earth .dcard.nicht{background:rgba(120,140,80,.14);border-color:#8FA05E}
+.earth .dcard.nicht h3{color:#B7C888}
+.earth .dcard li{color:#E4D6BB}
+.earth .dcard .tag{color:#9C8A6C}
+.earth .ex{background:rgba(255,255,255,.05);border-color:rgba(240,178,58,.25)}
+.earth .ex .de{color:#F3E7CE}
+.earth .ex .ru{color:#B6A484}
+.earth .note{color:#B6A484}
+.earth .note b{color:var(--accent2)}
+
+/* ---------- promo / ad section ---------- */
+.promo{background:var(--card2);border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:76px 0}
+.promo-badge{display:inline-block;padding:8px 14px;border-radius:8px;background:transparent;
+  border:2px solid var(--accent);color:#B57611;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.promo h2.title{color:var(--ink)}
+.promo .center h2.title{text-align:center}
+.promo-story{max-width:700px;margin:0 auto}
+.feat{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.feat:last-child{border-bottom:0}
+.feat .ico{font-size:22px;min-width:36px;text-align:center}
+.feat b{color:var(--ink);font-weight:800;font-family:var(--head);font-size:16px;letter-spacing:-.01em}
+.feat p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.gallery{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 18px;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{height:6px}
+.gallery::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+.gcard{scroll-snap-align:center;flex:0 0 78%;max-width:340px;border-radius:14px;overflow:hidden;
+  border:2px solid var(--line);background:var(--card)}
+@media(min-width:640px){.gcard{flex-basis:44%}}
+@media(min-width:980px){.gcard{flex-basis:29%}}
+.gcard img{width:100%;height:auto;display:block;border-bottom:2px solid var(--line)}
+.gcap{padding:14px;font-weight:800;font-family:var(--head);color:var(--ink);font-size:14px;letter-spacing:-.01em}
+.gcap span{display:block;font-weight:400;font-family:var(--body);color:var(--muted);font-size:12px;margin-top:3px}
+.scrollrow-hint{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:-6px}
+.pricecard{max-width:440px;margin:34px auto 0;text-align:center;border-radius:18px;padding:34px 26px;
+  background:var(--card);border:2px solid var(--accent)}
+.pricecard .was{color:var(--muted);text-decoration:line-through;font-size:16px}
+.pricecard .now{font-weight:900;font-family:var(--head);font-size:56px;color:var(--ink);line-height:1;letter-spacing:-.04em}
+.pricecard .now sup{font-size:24px;color:var(--accent);font-weight:700}
+.pricecard .compare{color:var(--muted);font-size:13px;margin-top:10px}
+.promo-ps{max-width:660px;margin:30px auto 0;text-align:center;color:var(--muted);font-size:13px;font-style:italic}
+
+/* toast for TTS unsupported */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;
+  background:var(--earth);border:2px solid var(--accent);color:#F3EAD8;padding:12px 18px;border-radius:12px;
+  font-size:13px;z-index:200;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* --- mobile grid overflow guard --- */
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid>*{min-width:0}
+.formula{flex-wrap:wrap}
+.decide{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.decide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="feathers" id="feathers" aria-hidden="true"></div>
+
+<!-- decorative floating nature icons -->
+<svg class="spark" style="top:16%;right:7%;width:26px;height:26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/><path d="M12 21V9"/></svg>
+<svg class="spark" style="top:52%;left:5%;width:22px;height:22px;animation-delay:2s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+<svg class="spark" style="top:78%;right:9%;width:24px;height:24px;animation-delay:4s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20l6-8 4 5 3-4 5 7z"/></svg>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <!-- LOGO (warm brown) -->
+  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Логотип">
+    <g fill="#3A2E22">
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(64,54) scale(.5)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(134,50) scale(.62)" fill="#E8A02C"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(160,62) scale(.34)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <path d="M40 46a9 9 0 1 0 3.6 16.2A11 11 0 1 1 40 46z"/>
+    </g>
+    <g fill="none" stroke="#3A2E22" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 116 Q54 78 16 74"/>
+      <path d="M99 122 Q56 92 26 92"/>
+      <path d="M97 128 Q58 106 38 110"/>
+      <path d="M95 134 Q62 120 50 126"/>
+      <path d="M100 116 Q146 78 184 74"/>
+      <path d="M101 122 Q144 92 174 92"/>
+      <path d="M103 128 Q142 106 162 110"/>
+      <path d="M105 134 Q138 120 150 126"/>
+    </g>
+    <g fill="#3A2E22">
+      <path d="M100 104c-5 0-9 4-9 10 0 5 4 9 9 9s9-4 9-9c0-6-4-10-9-10z"/>
+      <path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/>
+      <path d="M100 150c-4 8-9 12-15 14 5 1 10-1 15-5 5 4 10 6 15 5-6-2-11-6-15-14z"/>
+    </g>
+  </svg>
+
+  <p class="eyebrow molabel">A1 · ИЮЛЬ 2026 · ГРАММАТИКА БЕЗ ЗАНУДСТВА</p>
+  <h1 class="reveal d1">KEIN <span class="amb">·</span> KEINE</h1>
+  <div class="sub reveal d1">отрицательный артикль — твоё право сказать НЕТ</div>
+  <p class="pitch reveal d2" id="heroType"><b>kein — это «нет».</b> Нет собаки. Нет времени. Нет проблем. Одно слово, которым немец вычёркивает существительное из реальности.</p>
+
+  <div class="meta reveal d3">
+    <div class="chip">формат<b>онлайн-гайд</b></div>
+    <div class="chip">уровень<b>A1</b></div>
+    <div class="chip">на разбор<b>9 минут</b></div>
+  </div>
+
+  <div class="cta reveal d3">
+    <button class="btn btn-cream" onclick="document.getElementById('intro').scrollIntoView()">Сказать НЕТ грамотно</button>
+    <button class="btn btn-ghost" id="heroPlay">🔊 Слушать вступление</button>
+  </div>
+
+  <!-- VOICE PICKER -->
+  <div class="voicepick reveal d4">
+    <label for="voiceSel">🔊 Голос:</label>
+    <select id="voiceSel"><option value="">Системный голос</option></select>
+    <button id="voiceTest" class="say" aria-label="Проверить голос">▶</button>
+  </div>
+
+  <div class="scrollhint">листай вниз ↓</div>
+</header>
+
+<!-- ===================== 01 INTRO ===================== -->
+<section id="intro">
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">01</span><span class="eyebrow">С чего всё началось</span></div>
+    <h2 class="title reveal">Самое честное слово в языке</h2>
+    <div class="panel tilt stack reveal d1" style="max-width:720px">
+      <p class="beat">Друг зовёт в поход. Я говорю, нет.</p>
+      <p class="beat dim">Он говорит, жалко? Говорю, нет, просто не хочу. Он говорит, ну хоть на день? Говорю, нет.</p>
+      <p class="beat">Три раза «нет». Никаких причин. Просто нет — и всё.</p>
+      <p class="beat">В немецком у этого «нет» есть отдельное слово. Не «нет» в смысле «неа» (это <b style="color:var(--ink)">nein</b>). А «нет» в смысле «ни одного, никакого, вообще нету».</p>
+      <p class="beat pow">Оно называется <em>kein</em>. И это твоё право отказать — прямо в грамматике.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 02 WHAT IS IT ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">02</span><span class="eyebrow">Что это вообще</span></div>
+    <h2 class="title reveal">kein = nicht + ein, сплавленные в одно</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Смотри, как просто. Хочешь сказать «нет собаки». Берёшь «не» (nicht) и «одна» (ein). Спаиваешь. Получается <b style="color:var(--ink)">kein</b>.</p>
+        <p class="beat dim">nicht + ein → kein. Немцы ленивые, как и все. Зачем два слова, если можно одно.</p>
+        <p class="beat">Значит kein — это «нет / никакой / ни одного». Оно отрицает существительное. Не глагол, не действие — именно предмет.</p>
+        <p class="beat pow">Есть собака? — Нет собаки. <em>Kein Hund.</em> Точка.</p>
+      </div>
+      <div class="panel amber tilt reveal d2">
+        <div class="formula" id="f1">
+          <span class="tok stem t1">nicht</span>
+          <span class="op t2">+</span>
+          <span class="tok stem t3">ein</span>
+          <span class="arrow t4">→</span>
+          <span class="tok end t5">kein</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de">Ich habe <span class="nn">kein</span> Geld.</span>
+          <button class="say" data-say="Ich habe kein Geld." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">У меня нет денег. — денег нет, точка.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de">Das ist <span class="nn">kein</span> Problem.</span>
+          <button class="say" data-say="Das ist kein Problem." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">Это не проблема. — самая частая фраза немца.</span>
+        </div>
+        <p class="note">Одно слово вычёркивает существительное. <b>kein</b> = минус предмет.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 03 WHEN KEIN ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">03</span><span class="eyebrow">Когда именно kein</span></div>
+    <h2 class="title reveal">Правило одной секунды</h2>
+    <p class="lead reveal d1">Официант спрашивает: «Ещё вина?» Я смотрю в пустой кошелёк. Говорю, нет. Вот тут решается — kein или nicht. Правило простое до неприличия.</p>
+    <div class="grid c2" style="margin-top:16px">
+      <div class="panel olive tilt stack reveal d1">
+        <p class="beat pow" style="font-size:19px">Стоял <em>ein</em> или ничего? → ставь <em>kein</em>.</p>
+        <p class="beat dim">Если существительное шло с неопределённым артиклем (ein/eine) или вообще голым — отрицаешь через kein. Всегда.</p>
+        <p class="beat">Ich habe <b style="color:var(--ink)">ein</b> Auto → Ich habe <b style="color:var(--olive)">kein</b> Auto.<br>Ich habe Zeit → Ich habe <b style="color:var(--olive)">keine</b> Zeit.</p>
+      </div>
+      <div class="panel tilt reveal d2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe <span class="nn">kein</span> Auto.</span>
+          <button class="say" data-say="Ich habe kein Auto." data-lang="de-DE">▶</button>
+          <span class="ru">У меня нет машины. — было «ein Auto», стало «kein Auto».</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe <span class="nn">keine</span> Zeit.</span>
+          <button class="say" data-say="Ich habe keine Zeit." data-lang="de-DE">▶</button>
+          <span class="ru">У меня нет времени. — Zeit шло голым, отрицаем через keine.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe <span class="nn">keine</span> Freunde.</span>
+          <button class="say" data-say="Ich habe keine Freunde." data-lang="de-DE">▶</button>
+          <span class="ru">У меня нет друзей. — грустно, но грамматически безупречно.</span>
+        </div>
+        <p class="note">Видишь <b>ein</b> или пустоту перед существительным — это территория <b>kein</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 04 KEIN HAS A PLURAL ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">04</span><span class="eyebrow">Главное отличие от ein</span></div>
+    <h2 class="title reveal">У kein есть множественное. У ein — нет</h2>
+    <div class="grid c2">
+      <div class="panel tilt stack reveal d1">
+        <p class="beat">Вот где ein сдаётся, а kein идёт дальше.</p>
+        <p class="beat dim">Ты не можешь сказать «einе Freunde» — у неопределённого артикля во множественном просто нет формы. Одна машина есть, а «одни машины» — бред.</p>
+        <p class="beat">А kein может отрицать хоть один предмет, хоть тысячу. Нет друга, нет друзей — без разницы.</p>
+        <p class="beat pow">Друзей ноль? — <em>keine Freunde.</em> Детей ноль? — <em>keine Kinder.</em></p>
+        <p class="beat dim">Разбирали ein подробно? Загляни в <a href="../unbestimmter-artikel/" style="color:var(--olive);border-bottom:2px solid var(--accent);text-decoration:none">неопределённый артикль</a> — там видно, где он обрывается.</p>
+      </div>
+      <div class="panel amber tilt reveal d2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de"><span style="text-decoration:line-through;color:var(--bad)">eine Freunde</span> ✗</span>
+          <span class="ru" style="order:2;width:auto;margin-left:auto">у ein нет множественного</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de"><span class="nn">keine</span> Freunde ✓</span>
+          <button class="say" data-say="keine Freunde" data-lang="de-DE">▶</button>
+          <span class="ru">никаких друзей — а у kein есть.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Wir haben <span class="nn">keine</span> Kinder.</span>
+          <button class="say" data-say="Wir haben keine Kinder." data-lang="de-DE">▶</button>
+          <span class="ru">У нас нет детей.</span>
+        </div>
+        <p class="note">Множественное kein — это <b>keine</b>. Ровно там, где у ein пустое место.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 05 FULL DECLENSION (tabbed by case) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">05</span><span class="eyebrow">Полное склонение · с озвучкой</span></div>
+    <h2 class="title reveal">kein по всем четырём падежам</h2>
+    <p class="lead reveal d1">Склоняется точно как ein — те же окончания. Только kein ещё умеет во множественное. Переключай падеж, жми ▶ у примера.</p>
+
+    <div class="panel tilt reveal d2" style="margin-top:18px">
+      <div class="tabs" id="caseTabs">
+        <button class="tab active" data-p="nom">Nominativ</button>
+        <button class="tab" data-p="akk">Akkusativ</button>
+        <button class="tab" data-p="dat">Dativ</button>
+        <button class="tab" data-p="gen">Genitiv</button>
+      </div>
+
+      <div class="tabpane show" data-pane="nom">
+        <div class="tblwrap"><table>
+          <caption>Nominativ — кто? что? (базовая форма)</caption>
+          <thead><tr><th>Род</th><th>Форма</th><th>Пример</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="pron">m · мужской</td><td class="de"><span class="end">kein</span></td><td class="de">Das ist kein Hund.</td><td class="pron">Это не собака</td><td><button class="say" data-say="Das ist kein Hund." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">f · женский</td><td class="de"><span class="end">keine</span></td><td class="de">Das ist keine Katze.</td><td class="pron">Это не кошка</td><td><button class="say" data-say="Das ist keine Katze." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">n · средний</td><td class="de"><span class="end">kein</span></td><td class="de">Das ist kein Auto.</td><td class="pron">Это не машина</td><td><button class="say" data-say="Das ist kein Auto." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">Pl · множ.</td><td class="de"><span class="end">keine</span></td><td class="de">Das sind keine Freunde.</td><td class="pron">Это не друзья</td><td><button class="say" data-say="Das sind keine Freunde." data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Мужской и средний — голый <b>kein</b>. Женский и множественное — <b>keine</b>.</p>
+      </div>
+
+      <div class="tabpane" data-pane="akk">
+        <div class="tblwrap"><table>
+          <caption>Akkusativ — кого? что? (прямой объект)</caption>
+          <thead><tr><th>Род</th><th>Форма</th><th>Пример</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="pron">m · мужской</td><td class="de"><span class="end">keinen</span></td><td class="de">Ich habe keinen Bruder.</td><td class="pron">У меня нет брата</td><td><button class="say" data-say="Ich habe keinen Bruder." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">f · женский</td><td class="de"><span class="end">keine</span></td><td class="de">Ich habe keine Katze.</td><td class="pron">У меня нет кошки</td><td><button class="say" data-say="Ich habe keine Katze." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">n · средний</td><td class="de"><span class="end">kein</span></td><td class="de">Ich habe kein Auto.</td><td class="pron">У меня нет машины</td><td><button class="say" data-say="Ich habe kein Auto." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">Pl · множ.</td><td class="de"><span class="end">keine</span></td><td class="de">Ich habe keine Freunde.</td><td class="pron">У меня нет друзей</td><td><button class="say" data-say="Ich habe keine Freunde." data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Меняется только мужской: kein → <b>keinen</b>. Остальные — как в Nominativ.</p>
+      </div>
+
+      <div class="tabpane" data-pane="dat">
+        <div class="tblwrap"><table>
+          <caption>Dativ — кому? чему? (после mit, zu, von…)</caption>
+          <thead><tr><th>Род</th><th>Форма</th><th>Пример</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="pron">m · мужской</td><td class="de"><span class="end">keinem</span></td><td class="de">mit keinem Hund</td><td class="pron">ни с какой собакой</td><td><button class="say" data-say="mit keinem Hund" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">f · женский</td><td class="de"><span class="end">keiner</span></td><td class="de">mit keiner Katze</td><td class="pron">ни с какой кошкой</td><td><button class="say" data-say="mit keiner Katze" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">n · средний</td><td class="de"><span class="end">keinem</span></td><td class="de">mit keinem Auto</td><td class="pron">ни на какой машине</td><td><button class="say" data-say="mit keinem Auto" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">Pl · множ.</td><td class="de"><span class="end">keinen</span></td><td class="de">mit keinen Freunden</td><td class="pron">ни с какими друзьями</td><td><button class="say" data-say="mit keinen Freunden" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Во множественном Dativ существительное берёт <b>-n</b>: Freunde → Freund<b>en</b>.</p>
+      </div>
+
+      <div class="tabpane" data-pane="gen">
+        <div class="tblwrap"><table>
+          <caption>Genitiv — чей? (принадлежность, редкий и книжный)</caption>
+          <thead><tr><th>Род</th><th>Форма</th><th>Пример</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="pron">m · мужской</td><td class="de"><span class="end">keines</span></td><td class="de">keines Hundes</td><td class="pron">никакой собаки</td><td><button class="say" data-say="keines Hundes" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">f · женский</td><td class="de"><span class="end">keiner</span></td><td class="de">keiner Katze</td><td class="pron">никакой кошки</td><td><button class="say" data-say="keiner Katze" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">n · средний</td><td class="de"><span class="end">keines</span></td><td class="de">keines Autos</td><td class="pron">никакой машины</td><td><button class="say" data-say="keines Autos" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">Pl · множ.</td><td class="de"><span class="end">keiner</span></td><td class="de">keiner Freunde</td><td class="pron">никаких друзей</td><td><button class="say" data-say="keiner Freunde" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Мужской и средний Genitiv добавляют существительному <b>-s / -es</b>: Hund → Hund<b>es</b>.</p>
+      </div>
+    </div>
+    <p class="note reveal d3" style="margin-top:14px">Запомни рифму окончаний: <b>-en / -e / — / -em / -er / -es</b> — те же, что у ein, плюс полный столбец множественного.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 06 KEIN vs NICHT (darker earth) ===================== -->
+<section class="earth">
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">06</span><span class="eyebrow">Развилка века · kein или nicht</span></div>
+    <h2 class="title reveal">Сойти с тропы правильно</h2>
+    <p class="lead reveal d1">Оба слова значат «не». Но они делят территорию, как два похода по одной горе. Перепутаешь тропу — придёшь не туда. Вот граница.</p>
+
+    <div class="decide reveal d1">
+      <div class="dcard kein">
+        <span class="tag">маршрут A</span>
+        <h3>kein — отрицает СУЩЕСТВИТЕЛЬНОЕ</h3>
+        <p style="font-size:14px;margin:8px 0 0">Когда перед словом стоял <b>ein</b> или вообще ничего.</p>
+        <ul>
+          <li>Ich habe <b>kein</b> Auto. — нет машины</li>
+          <li>Ich habe <b>keine</b> Zeit. — нет времени</li>
+          <li>Das ist <b>kein</b> Problem. — не проблема</li>
+        </ul>
+      </div>
+      <div class="dcard nicht">
+        <span class="tag">маршрут B</span>
+        <h3>nicht — отрицает ВСЁ ОСТАЛЬНОЕ</h3>
+        <p style="font-size:14px;margin:8px 0 0">Глаголы, прилагательные, наречия — и существительные с <b>der/die/das</b> или притяжательным.</p>
+        <ul>
+          <li>Ich mag ihn <b>nicht</b>. — не люблю его (глагол)</li>
+          <li>Das ist <b>nicht</b> mein Auto. — не моя (притяжательное)</li>
+          <li>Das ist <b>nicht</b> der Mann. — не тот мужчина (der)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel tilt stack reveal d2" style="margin-top:20px;background:rgba(232,160,44,.1);border-color:var(--accent)">
+      <p class="beat" style="color:#F3E7CE">Правило в одну строку, чтоб не думать:</p>
+      <p class="beat pow" style="color:#F6EAD2">Перед словом <em>ein</em> или пусто → <em>kein</em>. Перед словом <em>der/die/das</em>, <em>mein/dein</em>, или это вообще глагол → <em>nicht</em>.</p>
+      <p class="beat dim" style="color:#C9B99B">«Das ist der Mann» отрицаешь как «Das ist <b style="color:#B7C888">nicht</b> der Mann». А «Das ist ein Mann» — как «Das ist <b style="color:var(--accent2)">kein</b> Mann». Артикль решает всё.</p>
+    </div>
+
+    <div class="ex reveal d2" style="margin-top:16px">
+      <span class="flag">🇩🇪</span><span class="de">Das ist <span class="nn">kein</span> Mann.</span>
+      <button class="say" data-say="Das ist kein Mann." data-lang="de-DE">▶</button>
+      <span class="ru">Это не мужчина. — было «ein Mann», отрицаем через kein.</span>
+    </div>
+    <div class="ex reveal d2">
+      <span class="flag">🇩🇪</span><span class="de">Das ist <span class="nn">nicht</span> der Mann.</span>
+      <button class="say" data-say="Das ist nicht der Mann." data-lang="de-DE">▶</button>
+      <span class="ru">Это не тот мужчина. — стоит der, значит nicht.</span>
+    </div>
+    <p class="note reveal d3" style="margin-top:14px">Тонкость с определённым артиклем разбираем отдельно — см. <a href="../bestimmter-artikel/" style="color:var(--accent2);border-bottom:2px solid var(--accent);text-decoration:none">определённый артикль</a>.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 07 EXAMPLES ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">07</span><span class="eyebrow">Примеры · с озвучкой</span></div>
+    <h2 class="title reveal">kein в живых предложениях</h2>
+    <p class="lead reveal d1">Отрицание подсвечено оливой. Слушай, как звучит настоящее немецкое «нет».</p>
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich habe <span class="nn">keine</span> Zeit.</span>
+        <button class="say" data-say="Ich habe keine Zeit." data-lang="de-DE">▶</button>
+        <span class="ru">У меня нет времени. — фраза, которой немцы живут.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich trinke <span class="nn">keinen</span> Alkohol.</span>
+        <button class="say" data-say="Ich trinke keinen Alkohol." data-lang="de-DE">▶</button>
+        <span class="ru">Я не пью алкоголь. — der Alkohol → keinen в Akkusativ.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Wir haben <span class="nn">keine</span> Kinder.</span>
+        <button class="say" data-say="Wir haben keine Kinder." data-lang="de-DE">▶</button>
+        <span class="ru">У нас нет детей. — множественное, работает только kein.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Das ist <span class="nn">kein</span> Problem.</span>
+        <button class="say" data-say="Das ist kein Problem." data-lang="de-DE">▶</button>
+        <span class="ru">Не проблема. — услышишь это сто раз в день.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich habe <span class="nn">keinen</span> Hunger.</span>
+        <button class="say" data-say="Ich habe keinen Hunger." data-lang="de-DE">▶</button>
+        <span class="ru">Я не голоден. — der Hunger голым, отрицаем keinen.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 08 INTERACTIVE DECLINER ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">08</span><span class="eyebrow">Тренажёр · склонятор kein</span></div>
+    <h2 class="title reveal">Собери форму kein сам</h2>
+    <p class="lead reveal d1">Выбери род и падеж — увидишь нужную форму kein, живой пример и озвучку. Сойди с тропы и попробуй все шестнадцать комбинаций.</p>
+    <div class="panel tilt reveal d2" style="margin-top:16px">
+      <div class="selrow">
+        <select id="genSel">
+          <option value="m">мужской (der Hund)</option>
+          <option value="f">женский (die Katze)</option>
+          <option value="n">средний (das Auto)</option>
+          <option value="pl">множественное (die Freunde)</option>
+        </select>
+        <select id="caseSel">
+          <option value="nom">Nominativ</option>
+          <option value="akk">Akkusativ</option>
+          <option value="dat">Dativ</option>
+          <option value="gen">Genitiv</option>
+        </select>
+        <span class="badge" id="declBadge">kein</span>
+      </div>
+      <div class="builder-out">
+        <div class="de" id="declDe">—</div>
+        <div class="frm" id="declFrm"></div>
+        <div class="ru" id="declRu">выбери род и падеж сверху</div>
+        <div class="cta" style="margin-top:14px;justify-content:flex-start">
+          <button class="say" id="declSay" data-say="" data-lang="de-DE" style="margin:0">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 09 MISTAKES ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">09</span><span class="eyebrow">Ловушки</span></div>
+    <h2 class="title reveal">Тут спотыкаются почти все</h2>
+    <div class="panel tilt reveal d1" style="margin-top:16px">
+      <div class="mistake">
+        <span class="no">01</span>
+        <div class="txt"><b>Ставят nicht туда, где нужен kein.</b><br>
+        <span class="wrong">Ich habe nicht Zeit</span> — перед голым существительным nicht не живёт.<br>
+        <span class="right">Ich habe keine Zeit</span> — было пусто/ein → только kein.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">02</span>
+        <div class="txt"><b>Забывают, что у kein есть множественное.</b><br>
+        <span class="wrong">Ich habe kein Freunde</span> — во множественном это не работает.<br>
+        <span class="right">Ich habe keine Freunde</span> — множественное всегда <span class="de">keine</span>.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">03</span>
+        <div class="txt"><b>Теряют -en в мужском Akkusativ.</b><br>
+        <span class="wrong">Ich habe kein Bruder</span> — der Bruder в Akkusativ требует keinen.<br>
+        <span class="right">Ich habe keinen Bruder</span> — мужской род, Akkusativ → <span class="de">keinen</span>.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">04</span>
+        <div class="txt"><b>Лепят kein к определённому артиклю или притяжательному.</b><br>
+        <span class="wrong">Das ist kein mein Auto</span> — с mein/der идёт nicht.<br>
+        <span class="right">Das ist nicht mein Auto</span> — притяжательное → только <span class="de">nicht</span>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 10 QUIZ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">10</span><span class="eyebrow">Проверка · мини-квиз</span></div>
+    <h2 class="title reveal">Проверь себя. Без пощады</h2>
+    <div class="panel tilt quiz reveal d1" id="quiz" style="margin-top:16px"></div>
+    <div class="score" id="score"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 11 CROSS-LINKS ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sectlabel reveal"><span class="num">11</span><span class="eyebrow">Что рядом · соседние тропы</span></div>
+    <h2 class="title reveal">Артикли ходят стаей</h2>
+    <p class="lead reveal d1">kein не живёт в одиночку. Он склоняется как ein, работает вместо der, и в паре с nicht делит всё отрицание. Вот его соседи.</p>
+    <div class="grid c3" style="margin-top:18px">
+      <a href="../unbestimmter-artikel/" class="panel tilt stack reveal d1" style="text-decoration:none">
+        <p class="beat pow" style="font-size:19px;color:var(--accent)">ein / eine →</p>
+        <p class="beat dim">Отсюда родился kein. Те же окончания — только без множественного.</p>
+      </a>
+      <a href="../bestimmter-artikel/" class="panel tilt stack reveal d2" style="text-decoration:none">
+        <p class="beat pow" style="font-size:19px;color:var(--accent)">der / die / das →</p>
+        <p class="beat dim">Где стоит определённый артикль — там kein уступает место nicht.</p>
+      </a>
+      <a href="../nominativ/" class="panel tilt stack reveal d3" style="text-decoration:none">
+        <p class="beat pow" style="font-size:19px;color:var(--accent)">Nominativ →</p>
+        <p class="beat dim">Базовый падеж и точка отсчёта, от которой kein склоняется дальше.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 OUTRO ===================== -->
+<section class="outro">
+  <div class="wrap">
+    <p class="eyebrow reveal">Итог</p>
+    <p class="big reveal d1">kein — твоё право сказать НЕТ</p>
+    <div class="panel tilt stack reveal d2" style="max-width:640px;margin:22px 0 0;text-align:left">
+      <p class="beat">kein = nicht + ein. Отрицает существительное: нет, никакой, ни одного.</p>
+      <p class="beat">Стоял ein или пусто → ставь kein. Ich habe ein Auto → kein Auto.</p>
+      <p class="beat pow">У kein есть множественное — <em>keine</em>. У ein его нет. Это главное отличие.</p>
+      <p class="beat">Склоняется как ein: keinen, keine, kein, keinem, keiner, keines — плюс полный столбец множественного.</p>
+      <p class="beat dim">И граница: перед der/die/das, mein/dein или глаголом — не kein, а nicht.</p>
+    </div>
+    <div class="cta" style="justify-content:flex-start">
+      <button class="btn btn-cream" id="outroPlay">🔊 Слушать итог</button>
+      <button class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ В начало</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROMO / AD ===================== -->
+<section class="promo">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="promo-badge">Личная история</span>
+      <h2 class="title" style="margin-top:14px">Учебник врал. Улица — нет</h2>
+    </div>
+
+    <div class="panel stack promo-story reveal d1" style="margin-top:22px">
+      <p class="beat">У меня была проблема. Я открывал учебник по немецкому и хотел плакать.</p>
+      <p class="beat dim">Там было про «Меня зовут Ганс» и «Стол стоит». А потом я выходил на улицу в Вене, и меня разматывала реальность.</p>
+      <p class="beat">Потому что в жизни тебе нужно не столы описывать, а ругаться в JobCenter, вызывать скорую и объяснять сантехнику, почему из трубы течёт говно.</p>
+      <p class="beat pow">У большинства в голове каша. Куча приложений, сохранённых картинок, открытых вкладок. Толку ноль. Ты всё равно мычишь.</p>
+    </div>
+
+    <div class="panel stack promo-story reveal d2" style="margin-top:16px">
+      <p class="beat">Мы с командой психанули и собрали Платформу в Notion.</p>
+      <p class="beat dim">Это не просто «курсик». Это система, чтобы выжить и заговорить.</p>
+    </div>
+
+    <div class="panel reveal d2" style="margin-top:16px;max-width:680px;margin-left:auto;margin-right:auto">
+      <div class="feat">
+        <div class="ico">📚</div>
+        <div><b>310+ гайдов (A0–C1)</b><p>Как этот, про Negativartikel. Без академической духоты. Правило → как юзать, чтобы не звучать роботом.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🤖</div>
+        <div><b>Реальная жизнь, а не учебник</b><p>Симуляторы: переписываешься и говоришь с ИИ, который играет сотрудника банка или диспетчера скорой. Тупишь — он не поймёт. Всё как в жизни.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">📊</div>
+        <div><b>Умный трекер</b><p>Платформа сама пинает тебя, что учить дальше. The Wheel показывает, где ты реально проседаешь.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🗣️</div>
+        <div><b>2500+ слов с озвучкой</b><p>Те, что реально используют немцы. Не те, что пылились в словарях Гёте.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🎬</div>
+        <div><b>Фильмы и книги — уже отсортированы</b><p>Чтобы ты не смотрел «Свинку Пеппу», если у тебя уже B2.</p></div>
+      </div>
+    </div>
+
+    <!-- gallery of real platform screenshots -->
+    <p class="eyebrow center reveal" style="margin-top:40px">Как это выглядит изнутри</p>
+    <div class="gallery reveal d1" id="promoGallery">
+      <div class="gcard">
+        <img src="../assets/platform-dashboard.jpg" alt="Главная страница платформы Stellas Deutsch с подборкой ресурсов" loading="lazy">
+        <div class="gcap">Главная страница <span>Ютуб, мультфильмы, книги, подкасты — всё по уровню</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-wheel.jpg" alt="Диаграмма The Wheel — распределение времени по аспектам" loading="lazy">
+        <div class="gcap">The Wheel <span>Видно, во что реально уходит время — а во что нет</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-flashcards.jpg" alt="Флешкарты и система интервальных повторений слов" loading="lazy">
+        <div class="gcap">Флешкарты + интервалы <span>2500+ слов от A1 до C1, с переводом и повторением</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-habits.jpg" alt="Трекер привычек: чтение, слушание, разговорная практика" loading="lazy">
+        <div class="gcap">Трекер привычек <span>Чтение, слушание, письмо — стрик считается сам</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-grammar.jpg" alt="Раздел Грамматика со списком тем от A0 до C1" loading="lazy">
+        <div class="gcap">Грамматика целиком <span>От алфавита до Konjunktiv II — по уровням, без пропусков</span></div>
+      </div>
+    </div>
+    <p class="scrollrow-hint">листай карточки →</p>
+
+    <div class="pricecard reveal d2">
+      <div class="was">50 €</div>
+      <div class="now">30<sup>€</sup></div>
+      <div class="compare">Это 4 донера в Берлине. Или один коктейль в модном баре.<br>Донер ты съешь и забудешь. Платформа сэкономит годы позора и тысячи евро на репетиторах.</div>
+      <div class="cta" style="justify-content:center;margin-top:20px">
+        <a class="btn btn-cream" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Забрать систему</a>
+      </div>
+    </div>
+
+    <p class="promo-ps reveal">P.S. Платформа работает офлайн. Скачал Notion — и учишься хоть в бункере, хоть в метро. Никаких отмазок.</p>
+  </div>
+</section>
+
+<footer>
+  <svg class="flogo" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="#3A2E22">
+      <g transform="translate(100,42)" fill="#E8A02C"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+    </g>
+    <g fill="none" stroke="#3A2E22" stroke-width="4.4" stroke-linecap="round">
+      <path d="M100 116 Q54 78 16 74"/><path d="M99 122 Q56 92 26 92"/><path d="M97 128 Q58 106 38 110"/>
+      <path d="M100 116 Q146 78 184 74"/><path d="M101 122 Q144 92 174 92"/><path d="M103 128 Q142 106 162 110"/>
+    </g>
+    <g fill="#3A2E22"><path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/></g>
+  </svg>
+  <p>Negativartikel · kein / keine · гайд по немецкому · A1</p>
+  <p style="margin-top:8px;font-size:12px;opacity:.7">Озвучка работает через голосовой движок браузера (Web Speech API). Лучше всего в Chrome / Edge / Safari.</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ================= progress bar ================= */
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';},{passive:true});
+
+/* ================= reveal ================= */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+if(e.target.id&&e.target.id.startsWith('f'))return;io.unobserve(e.target);}});},{threshold:.16});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.molabel').forEach(el=>io.observe(el));
+document.querySelectorAll('.formula').forEach(el=>io.observe(el));
+document.querySelectorAll('.rule').forEach(el=>io.observe(el));
+setTimeout(()=>{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));document.querySelectorAll('.molabel').forEach(el=>el.classList.add('in'));document.querySelectorAll('.rule').forEach(el=>el.classList.add('in'));},3500); // safety
+
+/* ================= hover tilt on panels (mouse-follow 3D) ================= */
+(function(){
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!supportsHover || reduced) return;
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.add('tilt');
+    p.addEventListener('mousemove',e=>{
+      const r=p.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-0.5;
+      const y=(e.clientY-r.top)/r.height-0.5;
+      p.style.transform='perspective(900px) rotateY('+(x*4)+'deg) rotateX('+(-y*4)+'deg) translateZ(0)';
+    });
+    p.addEventListener('mouseleave',()=>{p.style.transform='none';});
+  });
+})();
+
+/* ================= TTS ================= */
+let VOICES=[];
+function loadVoices(){VOICES=speechSynthesis.getVoices();}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(lang){const base=lang.split('-')[0];
+return VOICES.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||VOICES.find(v=>v.lang.toLowerCase().startsWith(base))||null;}
+let curBtn=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function speak(text,lang,btn){
+  if(!('speechSynthesis' in window)){toast('Браузер не поддерживает озвучку 🙈');return;}
+  speechSynthesis.cancel();
+  if(curBtn){curBtn.classList.remove('playing');if(curBtn===btn){curBtn=null;return;}}
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang.startsWith('de')?.86:.98;u.pitch=1;
+  let v=null;
+  if(lang.startsWith('de')){
+    var selEl=document.getElementById('voiceSel');
+    var chosen=selEl&&selEl.value;
+    v=VOICES.find(x=>x.name===chosen)||pickVoice(lang);
+  }else{
+    v=pickVoice(lang);
+  }
+  if(v)u.voice=v;
+  if(btn){btn.classList.add('playing');curBtn=btn;
+    u.onend=u.onerror=()=>{btn.classList.remove('playing');if(curBtn===btn)curBtn=null;};}
+  speechSynthesis.speak(u);
+  if(lang.startsWith('de')&&!pickVoice('de-DE')&&!pickVoice('de')){toast('Нет немецкого голоса в системе — читаю доступным 🗣️');}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;
+if(b.id==='voiceTest')return;
+if(!b.dataset.say)return;speak(b.dataset.say,b.dataset.lang||'de-DE',b);});
+
+/* ================= voice picker ================= */
+function populateVoices(){var voices=speechSynthesis.getVoices();var de=voices.filter(v=>v.lang.toLowerCase().startsWith('de'));var sel=document.getElementById('voiceSel');if(!sel)return;sel.innerHTML='';if(!de.length){var o=document.createElement('option');o.textContent='Системный голос';o.value='';sel.appendChild(o);return;}de.forEach(function(v){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')';sel.appendChild(o);});var saved=localStorage.getItem('deVoice');if(saved&&de.some(v=>v.name===saved))sel.value=saved;}
+if('speechSynthesis' in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices;}
+var _vs=document.getElementById('voiceSel'); if(_vs) _vs.addEventListener('change',function(){localStorage.setItem('deVoice',_vs.value);});
+var _vt=document.getElementById('voiceTest'); if(_vt) _vt.addEventListener('click',function(){speak('Guten Tag, so klingt diese Stimme.','de-DE',_vt);});
+
+/* hero / outro RU voiceovers */
+const introText="Отрицательный артикль, Negativartikel. Это kein и keine. Одно слово, которым немец отрицает существительное. Kein это нет, никакой, ни одного. По сути kein это nicht плюс ein, слитые вместе. Их хабэ кайн Ауто — у меня нет машины. Их хабэ кайнэ Цайт — у меня нет времени. Стоял ein или пусто? Ставь kein. И главное: у kein есть множественное число, кайнэ, а у ein его нет.";
+const outroText="Итог. Kein равно nicht плюс ein. Отрицает существительное: нет, никакой, ни одного. Стоял ein или пусто, значит ставь kein. Их хабэ айн Ауто становится их хабэ кайн Ауто. У kein есть множественное, кайнэ, а у ein его нет, это главное отличие. Склоняется как ein: кайнэн, кайнэ, кайн, кайнэм, кайнэр, кайнэс. И граница: перед дэр, ди, дас, или майн, или перед глаголом ставь не kein, а nicht.";
+document.getElementById('heroPlay').onclick=function(){speak(introText,'ru-RU',null);toast('▶ Вступление · Negativartikel');};
+document.getElementById('outroPlay').onclick=function(){speak(outroText,'ru-RU',null);toast('▶ Итог');};
+
+/* ================= hero typewriter effect ================= */
+(function(){
+  const el=document.getElementById('heroType');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const full='<b>kein — это «нет».</b> Нет собаки. Нет времени. Нет проблем. Одно слово, которым немец вычёркивает существительное из реальности.';
+  if(reduced){el.innerHTML=full;return;}
+  const plain='kein — это «нет». Нет собаки. Нет времени. Нет проблем. Одно слово, которым немец вычёркивает существительное из реальности.';
+  const boldLen='kein — это «нет».'.length;
+  el.innerHTML='<span id="typeSpan"></span><span class="typecursor">&nbsp;</span>';
+  const span=document.getElementById('typeSpan');
+  let i=0;
+  function tick(){
+    if(i<=plain.length){
+      const shown=plain.slice(0,i);
+      if(i<=boldLen){span.innerHTML='<b>'+shown+'</b>';}
+      else{span.innerHTML='<b>'+plain.slice(0,boldLen)+'</b>'+plain.slice(boldLen,i);}
+      i++;
+      setTimeout(tick,30);
+    }
+  }
+  setTimeout(tick,900);
+})();
+
+/* ================= tabs (case switcher) ================= */
+document.getElementById('caseTabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
+document.querySelectorAll('#caseTabs .tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('show',p.dataset.pane===t.dataset.p));});
+
+/* ================= interactive decliner ================= */
+const FORMS={
+  nom:{m:'kein',f:'keine',n:'kein',pl:'keine'},
+  akk:{m:'keinen',f:'keine',n:'kein',pl:'keine'},
+  dat:{m:'keinem',f:'keiner',n:'keinem',pl:'keinen'},
+  gen:{m:'keines',f:'keiner',n:'keines',pl:'keiner'}
+};
+const EX={
+  nom:{
+    m:{de:'Das ist <span class="nn">kein</span> Hund.',say:'Das ist kein Hund.',ru:'Это не собака.'},
+    f:{de:'Das ist <span class="nn">keine</span> Katze.',say:'Das ist keine Katze.',ru:'Это не кошка.'},
+    n:{de:'Das ist <span class="nn">kein</span> Auto.',say:'Das ist kein Auto.',ru:'Это не машина.'},
+    pl:{de:'Das sind <span class="nn">keine</span> Freunde.',say:'Das sind keine Freunde.',ru:'Это не друзья.'}
+  },
+  akk:{
+    m:{de:'Ich habe <span class="nn">keinen</span> Hund.',say:'Ich habe keinen Hund.',ru:'У меня нет собаки.'},
+    f:{de:'Ich habe <span class="nn">keine</span> Katze.',say:'Ich habe keine Katze.',ru:'У меня нет кошки.'},
+    n:{de:'Ich habe <span class="nn">kein</span> Auto.',say:'Ich habe kein Auto.',ru:'У меня нет машины.'},
+    pl:{de:'Ich habe <span class="nn">keine</span> Freunde.',say:'Ich habe keine Freunde.',ru:'У меня нет друзей.'}
+  },
+  dat:{
+    m:{de:'mit <span class="nn">keinem</span> Hund',say:'mit keinem Hund',ru:'ни с какой собакой'},
+    f:{de:'mit <span class="nn">keiner</span> Katze',say:'mit keiner Katze',ru:'ни с какой кошкой'},
+    n:{de:'mit <span class="nn">keinem</span> Auto',say:'mit keinem Auto',ru:'ни на какой машине'},
+    pl:{de:'mit <span class="nn">keinen</span> Freunden',say:'mit keinen Freunden',ru:'ни с какими друзьями (+n у слова)'}
+  },
+  gen:{
+    m:{de:'die Farbe <span class="nn">keines</span> Hundes',say:'keines Hundes',ru:'никакой собаки (+es у слова)'},
+    f:{de:'die Farbe <span class="nn">keiner</span> Katze',say:'keiner Katze',ru:'никакой кошки'},
+    n:{de:'die Farbe <span class="nn">keines</span> Autos',say:'keines Autos',ru:'никакой машины (+s у слова)'},
+    pl:{de:'die Farbe <span class="nn">keiner</span> Freunde',say:'keiner Freunde',ru:'никаких друзей'}
+  }
+};
+const CASELABEL={nom:'Nominativ',akk:'Akkusativ',dat:'Dativ',gen:'Genitiv'};
+const GENLABEL={m:'мужской род',f:'женский род',n:'средний род',pl:'множественное'};
+const genSel=document.getElementById('genSel'),caseSel=document.getElementById('caseSel');
+function renderDecl(){
+  const g=genSel.value,c=caseSel.value;
+  const form=FORMS[c][g],ex=EX[c][g];
+  document.getElementById('declBadge').textContent=form;
+  document.getElementById('declDe').innerHTML=ex.de;
+  document.getElementById('declFrm').textContent=CASELABEL[c]+' · '+GENLABEL[g]+' · '+form;
+  document.getElementById('declRu').textContent=ex.ru;
+  document.getElementById('declSay').dataset.say=ex.say;
+}
+genSel.onchange=renderDecl;caseSel.onchange=renderDecl;renderDecl();
+
+/* ================= quiz ================= */
+const QS=[
+ {q:'Каким словом отрицают СУЩЕСТВИТЕЛЬНОЕ с ein или без артикля?',o:['nicht','kein','nein'],a:1},
+ {q:'Ich habe ___ Zeit. (нет времени)',o:['nicht','keine','kein'],a:1},
+ {q:'Ich habe ___ Auto. (нет машины, das Auto)',o:['keine','keinen','kein'],a:2},
+ {q:'Das ist ___ mein Auto. (это не моя машина)',o:['kein','keine','nicht'],a:2},
+ {q:'Ich mag ihn ___. (я его не люблю — глагол)',o:['kein','nicht','keine'],a:1},
+ {q:'Ich habe ___ Freunde. (нет друзей, множественное)',o:['kein','keine','nicht'],a:1},
+ {q:'Ich habe ___ Bruder. (нет брата, der Bruder, Akkusativ)',o:['kein','keinen','keine'],a:1},
+ {q:'Das ist ___ der Mann. (это не тот мужчина)',o:['kein','keine','nicht'],a:2}
+];
+let done=0,right=0;
+const quiz=document.getElementById('quiz'),scoreEl=document.getElementById('score');
+QS.forEach((item,i)=>{const d=document.createElement('div');d.className='q';
+let opts='';item.o.forEach((o,j)=>{opts+='<button class="opt" data-i="'+i+'" data-j="'+j+'">'+o+'</button>';});
+d.innerHTML='<div class="qq">'+(i+1)+'. '+item.q+'</div><div class="opts">'+opts+'</div>';quiz.appendChild(d);});
+quiz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+const i=+b.dataset.i,j=+b.dataset.j;const parent=b.parentElement;
+if(parent.dataset.done)return;parent.dataset.done='1';
+const correct=QS[i].a;done++;
+parent.querySelectorAll('.opt').forEach(o=>{o.disabled=true;
+if(+o.dataset.j===correct)o.classList.add('correct');});
+if(j===correct){right++;}else{b.classList.add('wrong');}
+if(done===QS.length){const pct=Math.round(right/QS.length*100);
+let verdict=pct===100?'Идеально. kein сдался без боя.':pct>=70?'Крепко. Право на «нет» — твоё.':pct>=40?'Норм. Ещё разок таблицу kein vs nicht — и полетишь.':'Не беда. Пролистай вверх и вернись.';
+scoreEl.innerHTML='Результат: <b>'+right+' / '+QS.length+'</b> · '+verdict;
+scoreEl.scrollIntoView({behavior:'smooth',block:'center'});}
+else{scoreEl.innerHTML='Отвечено: <b>'+done+' / '+QS.length+'</b>';}});
+
+/* ================= restrained number count-up (price) ================= */
+(function(){
+  const now=document.querySelector('.pricecard .now');
+  if(!now)return;
+  const sup=now.querySelector('sup');
+  const target=30;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setVal(n){const num=document.createTextNode(String(n));now.textContent='';now.appendChild(num);if(sup)now.appendChild(sup);}
+  if(reduced){return;}
+  const nio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+    nio.disconnect();
+    const dur=900;const t0=performance.now();
+    function step(t){const p=Math.min(1,(t-t0)/dur);const val=Math.round(p*target);setVal(val);if(p<1)requestAnimationFrame(step);}
+    setVal(0);requestAnimationFrame(step);
+  }});},{threshold:.5});
+  nio.observe(now);
+})();
+</script>
+</body>
+</html>

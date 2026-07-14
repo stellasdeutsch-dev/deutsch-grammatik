@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>UNBESTIMMTER ARTIKEL — неопределённый артикль немецкого</title>
+<meta name="description" content="Неопределённый артикль ein/eine/ein по-человечески. Первое упоминание, «некий», es gibt, профессия с прилагательным, полное склонение по 4 падежам, ein против der. Озвучка, тренажёр, квиз.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0A; --ink:#FFFFFF; --muted:#8C8377; --silver:#C9B896;
+  --accent:#D8C4A0; --accent2:#C9B896;
+  --grey:#141210; --card:#0F0D0B;
+  --line:rgba(216,196,160,.16); --line2:rgba(216,196,160,.34);
+  --good:#6FBF95; --bad:#E07A6E;
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink); font-family:var(--sans); font-weight:400;
+  line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  font-size:16px; letter-spacing:0;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- scroll progress ---------- */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--accent2),var(--accent))}
+
+/* ---------- parallax background glow ---------- */
+.bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bgfx .glow{position:absolute;top:-10%;left:50%;width:120vw;max-width:1100px;height:60vh;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(216,196,160,.10),transparent 72%);
+  will-change:transform}
+.bgfx .rule{position:absolute;left:22px;right:22px;top:0;height:1px;background:transparent}
+@media (prefers-reduced-motion:reduce){.bgfx .glow{transform:translateX(-50%)!important}}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:3}
+section{position:relative;z-index:3;padding:66px 0}
+.metatag{font-family:var(--mono);font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  font-size:10px;color:var(--muted);display:block;margin-bottom:20px;white-space:nowrap;
+  overflow:hidden;text-overflow:clip}
+.metatag .amp{color:var(--accent)}
+.eyebrow{font-family:var(--mono);font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  font-size:11px;color:var(--muted)}
+h1,h2,h3{font-family:var(--sans);font-weight:800;line-height:1.02;margin:0;letter-spacing:-.02em}
+h2.title{font-size:clamp(30px,7.2vw,58px);letter-spacing:-.03em;text-align:left;font-weight:800;
+  text-transform:uppercase;overflow-wrap:break-word;word-break:break-word;hyphens:auto;color:var(--ink);
+  margin:.14em 0 .5em;text-shadow:0 0 34px rgba(216,196,160,.10)}
+h2.title em,.serif{font-family:var(--serif);font-style:italic;font-weight:500;text-transform:none;
+  color:var(--accent);letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:clamp(15px,4.2vw,18px);max-width:62ch}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.rule{height:1px;background:var(--line);border:0;margin:0;transform-origin:left center}
+.js .rule{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rule.in{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.js .rule{transform:none!important}}
+
+/* ---------- reveal anim ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}
+.js .reveal.d3{transition-delay:.24s}.js .reveal.d4{transition-delay:.32s}
+/* headline sharpen-on-enter */
+.js h2.title.reveal{filter:blur(12px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter 1s ease}
+.js h2.title.reveal.in{filter:blur(0)}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;filter:none!important}}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  text-align:left;padding:88px 22px 60px;position:relative;overflow:hidden;max-width:1080px;margin:0 auto}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:22px;width:1px;background:var(--line)}
+@media(max-width:640px){.hero::before{display:none}}
+.logo{width:70px;height:70px}
+.hero .metatag{font-size:11px;margin-bottom:26px;color:var(--silver)}
+.hero h1{font-size:clamp(48px,14.5vw,148px);letter-spacing:-.05em;margin-top:18px;overflow-wrap:break-word;
+  max-width:100%;color:var(--ink);font-weight:800;line-height:.9;text-transform:uppercase;
+  text-shadow:0 0 60px rgba(216,196,160,.18)}
+.hero .sub{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--accent);
+  font-size:clamp(20px,6vw,34px);margin-top:10px;letter-spacing:-.01em}
+.hero .pitch{margin:22px 0 0;max-width:46ch;color:var(--muted);font-size:clamp(15px,4.3vw,18px);min-height:3.4em}
+.hero .pitch b{color:var(--ink);font-weight:700}
+.typecursor{display:inline-block;width:2px;background:var(--accent);margin-left:2px;animation:blinkcur .9s steps(1) infinite}
+@keyframes blinkcur{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.typecursor{display:none}}
+.meta{display:flex;flex-wrap:wrap;gap:0;justify-content:flex-start;margin-top:30px;border-top:1px solid var(--line)}
+.chip{padding:14px 18px 14px 0;margin-right:18px;font-size:12px;color:var(--muted);letter-spacing:.04em;
+  border-right:1px solid var(--line);padding-right:18px}
+.chip:last-child{border-right:0;margin-right:0}
+.chip b{display:block;color:var(--ink);font-size:16px;font-weight:700;letter-spacing:-.01em;margin-top:3px}
+.cta{display:inline-flex;gap:12px;align-items:center;margin-top:32px;flex-wrap:wrap;justify-content:flex-start}
+.btn{font-family:var(--sans);font-weight:600;letter-spacing:.01em;border:1px solid var(--accent);cursor:pointer;
+  padding:14px 24px;border-radius:3px;font-size:14px;transition:background .2s ease,color .2s ease,border-color .2s ease;
+  text-decoration:none;display:inline-block;background:transparent;color:var(--accent)}
+.btn:active{transform:translateY(1px)}
+.btn-cream{background:var(--accent);color:#0A0A0A;border-color:var(--accent)}
+.btn-cream:hover{background:#EBDCC0;border-color:#EBDCC0;color:#0A0A0A}
+.btn-ghost{background:transparent;color:var(--silver);border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.scrollhint{margin-top:38px;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.3em;
+  text-transform:uppercase;animation:blink 2.6s infinite}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* ---------- voice picker ---------- */
+.voicepick{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-start;
+  margin-top:24px;padding:11px 14px;border-radius:3px;border:1px solid var(--line);background:var(--grey);max-width:100%}
+.voicepick label{font-family:var(--mono);font-size:11px;color:var(--silver);letter-spacing:.1em;
+  white-space:nowrap;text-transform:uppercase;font-weight:500}
+.voicepick select{font-family:var(--sans);font-weight:500;background:#0A0A0A;color:var(--ink);
+  border:1px solid var(--line2);border-radius:3px;padding:8px 10px;font-size:13px;
+  min-width:150px;max-width:220px;flex:0 1 auto}
+.voicepick .say{margin:0;width:34px;height:34px;min-width:34px;font-size:13px}
+
+/* ---------- cards / panels ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px}
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+
+/* narrative blocks */
+.beat{font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:var(--ink);margin:0 0 4px}
+.beat.dim{color:var(--muted)}
+.beat.pow{font-weight:700;font-size:clamp(18px,5vw,25px);color:var(--ink);letter-spacing:-.02em}
+.beat .em{font-family:var(--serif);font-style:italic;color:var(--accent);font-weight:500}
+.stack .beat{margin-bottom:11px}
+.stack .beat:last-child{margin-bottom:0}
+
+/* ---------- de examples with TTS ---------- */
+.ex{display:flex;align-items:center;gap:12px;padding:15px 16px;border:1px solid var(--line);
+  border-radius:4px;background:var(--grey);margin:10px 0;flex-wrap:wrap;transition:border-color .2s ease}
+.ex:hover{border-color:var(--line2)}
+.ex .de{font-family:var(--sans);font-weight:500;font-size:clamp(16px,4.6vw,19px);color:var(--ink)}
+.ex .de .hl{color:var(--accent);font-style:normal;font-weight:700}
+.ex .ru{color:var(--muted);font-size:13px;width:100%;order:3}
+.ex .flag{font-size:15px}
+.say{margin-left:auto;order:2;display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;min-width:38px;border-radius:50%;border:1px solid var(--line2);
+  background:transparent;color:var(--accent);cursor:pointer;transition:.2s;font-size:13px}
+.say:hover{border-color:var(--accent);background:rgba(216,196,160,.08)}
+.say.playing{background:var(--accent);color:#0A0A0A;border-color:var(--accent);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(216,196,160,.35)}50%{box-shadow:0 0 0 6px rgba(216,196,160,0)}}
+
+/* ---------- FORMULA ---------- */
+.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px;margin:18px 0}
+.tok{font-family:var(--sans);font-weight:600;font-size:clamp(15px,4.6vw,20px);padding:11px 15px;
+  border-radius:3px;border:1px solid var(--line2);background:var(--grey);white-space:nowrap;color:var(--ink)}
+.tok.stem{background:transparent;color:var(--silver);border-color:var(--line)}
+.tok.suf{background:var(--accent);color:#0A0A0A;border-color:var(--accent)}
+.tok.end{border-style:dashed;border-color:var(--accent);color:var(--accent);background:transparent}
+.op{font-size:20px;color:var(--muted)}
+.arrow{font-size:20px;color:var(--accent)}
+.formula .tok{opacity:0;transform:translateY(10px) scale(.98);animation:pop .5s forwards}
+.formula.in .t1{animation-delay:.05s}.formula.in .t2{animation-delay:.25s}
+.formula.in .t3{animation-delay:.45s}.formula.in .t4{animation-delay:.65s}
+.formula.in .t5{animation-delay:.85s}.formula.in .t6{animation-delay:1.05s}
+.formula:not(.in) .tok{animation:none;opacity:1;transform:none}
+@keyframes pop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.formula .tok{animation:none;opacity:1;transform:none}}
+.note{font-size:13px;color:var(--muted);text-align:left;margin-top:10px}
+.note b{color:var(--accent);font-weight:700}
+
+/* ---------- underline draw-in accent ---------- */
+.uline{position:relative;display:inline;background-image:linear-gradient(var(--accent),var(--accent));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;
+  transition:background-size 1s cubic-bezier(.2,.7,.2,1);padding-bottom:2px}
+.reveal.in .uline,.in.uline{background-size:100% 2px}
+@media (prefers-reduced-motion:reduce){.uline{background-size:100% 2px}}
+
+/* ---------- TABLES ---------- */
+.tabs{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.tab{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.04em;padding:10px 0;
+  border:0;background:transparent;color:var(--muted);cursor:pointer;transition:.2s;position:relative;text-transform:uppercase}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent)}
+.tab.active::after{transform:scaleX(1)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:14px;background:transparent}
+caption{caption-side:top;text-align:left;font-weight:700;color:var(--ink);
+  padding:16px 16px 8px;font-size:15px;letter-spacing:-.01em}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+thead th{background:transparent;color:var(--muted);font-family:var(--mono);font-size:10px;
+  text-transform:uppercase;letter-spacing:.14em;font-weight:500}
+tbody tr:nth-child(odd){background:var(--grey)}
+td .pron{color:var(--muted)}
+td.de{font-family:var(--sans);font-weight:500;color:var(--ink);font-size:15px}
+td .end{color:var(--accent);font-weight:700}
+td .say{width:32px;height:32px;min-width:32px;font-size:12px;margin:0}
+.tabpane{display:none}.tabpane.show{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tabpane.show{animation:none}}
+
+/* ---------- diagrams ---------- */
+.dia{width:100%;height:auto;display:block}
+.diagram-card{padding:18px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-start;margin-top:12px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.draw-line{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.7,.2,1)}
+.dia.in .draw-line{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.draw-line{stroke-dashoffset:0;transition:none}}
+
+/* usage bar chart */
+.chart{margin-top:8px}
+.crow{margin:16px 0}
+.clab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:var(--silver);gap:12px}
+.clab .cnum{color:var(--muted)}
+.ctrack{height:14px;border-radius:2px;background:var(--grey);overflow:hidden;border:1px solid var(--line)}
+.cfill{height:100%;width:0;border-radius:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.cfill.perf{background:var(--accent)}
+.cfill.prat{background:var(--silver)}
+
+/* ---------- QUIZ ---------- */
+.quiz{margin-top:8px}
+.q{border-bottom:1px solid var(--line);padding:20px 0}
+.q:last-child{border-bottom:0}
+.q .qq{font-weight:700;font-size:clamp(16px,4.6vw,19px);margin-bottom:14px;color:var(--ink);letter-spacing:-.01em}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;border:1px solid var(--line2);background:var(--grey);color:var(--ink);
+  padding:13px 15px;border-radius:3px;cursor:pointer;font-family:var(--sans);font-size:15px;transition:.15s}
+.opt:hover{border-color:var(--accent)}
+.opt.correct{background:rgba(111,191,149,.1);border-color:var(--good);color:var(--good);font-weight:600}
+.opt.wrong{background:rgba(224,122,110,.1);border-color:var(--bad);color:var(--bad);font-weight:600}
+.opt:disabled{cursor:default}
+.score{margin-top:20px;text-align:left;font-weight:700;font-size:19px;color:var(--ink);min-height:28px;letter-spacing:-.01em}
+.score b{color:var(--accent)}
+
+/* ---------- decliner / builder ---------- */
+.selrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+select{font-family:var(--sans);font-weight:500;background:#0A0A0A;color:var(--ink);
+  border:1px solid var(--line2);border-radius:3px;padding:12px 14px;font-size:15px;flex:1;min-width:150px}
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;
+  border-radius:2px;border:1px solid var(--accent);color:var(--accent);font-weight:500}
+.builder-out{margin-top:16px;padding:28px 20px;border-radius:4px;border:1px solid var(--line);
+  background:var(--grey);text-align:left}
+.builder-out .de{font-weight:800;font-size:clamp(20px,5.6vw,30px);color:var(--ink);min-height:1.4em;letter-spacing:-.02em}
+.builder-out .de .hl{color:var(--accent)}
+.builder-out .ru{color:var(--muted);font-size:14px;margin-top:8px}
+.builder-out .frm{color:var(--accent);font-family:var(--mono);font-weight:500;font-size:12px;margin-top:10px;
+  text-transform:uppercase;letter-spacing:.1em}
+
+/* ---------- cross links ---------- */
+.xlink{display:block;text-decoration:none;padding:18px;border:1px solid var(--line);border-radius:4px;
+  background:var(--card);transition:border-color .2s ease,transform .2s ease}
+.xlink:hover{border-color:var(--accent);transform:translateY(-2px)}
+.xlink .xtag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.xlink .xh{font-weight:700;font-size:18px;color:var(--ink);margin:6px 0 4px;letter-spacing:-.01em}
+.xlink .xd{color:var(--muted);font-size:13px}
+.xlink:hover .xh{color:var(--accent)}
+
+/* ---------- outro ---------- */
+.outro{text-align:left;padding:82px 0}
+.outro .big{font-weight:800;font-size:clamp(28px,7.2vw,52px);letter-spacing:-.03em;color:var(--ink);text-transform:uppercase}
+.outro .big em{font-family:var(--serif);font-style:italic;font-weight:500;text-transform:none;color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:44px 22px;text-align:left;color:var(--muted);font-size:13px;position:relative;z-index:3}
+footer .flogo{width:38px;height:38px;margin:0 0 14px}
+footer a{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--line2)}
+footer a:hover{border-color:var(--accent);color:var(--accent)}
+
+.sectlabel{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sectlabel .num{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--accent);letter-spacing:.04em}
+.sectlabel .num::after{content:" /";color:var(--accent);opacity:.5}
+
+/* ---------- signal chips ---------- */
+.chipwords{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin-top:14px}
+.sigword{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:3px;
+  border:1px solid var(--line2);background:var(--grey);font-weight:700;color:var(--accent);font-size:14px}
+.sigword span.ru{color:var(--muted);font-weight:400;font-size:12px}
+
+/* ---------- mistakes panel ---------- */
+.mistake{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.mistake:last-child{border-bottom:0}
+.mistake .no{font-family:var(--mono);font-weight:700;color:var(--accent);font-size:18px;min-width:34px;letter-spacing:0}
+.mistake .txt b{color:var(--ink)}
+.mistake .txt .de{font-weight:600}
+.mistake .wrong{color:var(--bad);text-decoration:line-through;opacity:.9}
+.mistake .right{color:var(--good);font-weight:700}
+
+/* ---------- promo / ad section ---------- */
+.promo{background:var(--grey);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:78px 0}
+.promo-badge{display:inline-block;padding:7px 14px;border-radius:2px;background:transparent;
+  border:1px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;font-weight:500}
+.promo h2.title{color:var(--ink)}
+.promo .center h2.title{text-align:center}
+.promo-story{max-width:700px;margin:0 auto}
+.feat{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.feat:last-child{border-bottom:0}
+.feat .ico{font-size:22px;min-width:36px;text-align:center}
+.feat b{color:var(--ink);font-weight:700;font-size:16px;letter-spacing:-.01em}
+.feat p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.gallery{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 18px;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{height:6px}
+.gallery::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+.gcard{scroll-snap-align:center;flex:0 0 78%;max-width:340px;border-radius:4px;overflow:hidden;
+  border:1px solid var(--line);background:var(--card)}
+@media(min-width:640px){.gcard{flex-basis:44%}}
+@media(min-width:980px){.gcard{flex-basis:29%}}
+.gcard img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+.gcap{padding:14px;font-weight:700;color:var(--ink);font-size:14px;letter-spacing:-.01em}
+.gcap span{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:3px}
+.scrollrow-hint{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--muted);margin-top:-6px}
+.pricecard{max-width:440px;margin:34px auto 0;text-align:center;border-radius:4px;padding:34px 26px;
+  background:var(--card);border:1px solid var(--accent)}
+.pricecard .was{color:var(--muted);text-decoration:line-through;font-size:16px}
+.pricecard .now{font-weight:800;font-size:56px;color:var(--ink);line-height:1;letter-spacing:-.04em}
+.pricecard .now sup{font-size:24px;color:var(--accent);font-weight:700}
+.pricecard .compare{color:var(--muted);font-size:13px;margin-top:10px}
+.promo-ps{max-width:660px;margin:30px auto 0;text-align:center;color:var(--muted);font-size:13px;font-style:italic}
+
+/* toast for TTS unsupported */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;
+  background:var(--accent);border:1px solid var(--accent);color:#0A0A0A;padding:12px 18px;border-radius:3px;
+  font-size:13px;font-weight:600;z-index:200;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* --- mobile grid overflow guard --- */
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid>*{min-width:0}
+.formula{flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="bgfx" aria-hidden="true"><div class="glow" id="glow"></div></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <!-- LOGO (recolored white) -->
+  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Логотип">
+    <g fill="#FFFFFF">
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(64,54) scale(.5)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(134,50) scale(.62)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(160,62) scale(.34)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <path d="M40 46a9 9 0 1 0 3.6 16.2A11 11 0 1 1 40 46z"/>
+    </g>
+    <g fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 116 Q54 78 16 74"/>
+      <path d="M99 122 Q56 92 26 92"/>
+      <path d="M97 128 Q58 106 38 110"/>
+      <path d="M95 134 Q62 120 50 126"/>
+      <path d="M100 116 Q146 78 184 74"/>
+      <path d="M101 122 Q144 92 174 92"/>
+      <path d="M103 128 Q142 106 162 110"/>
+      <path d="M105 134 Q138 120 150 126"/>
+    </g>
+    <g fill="#FFFFFF">
+      <path d="M100 104c-5 0-9 4-9 10 0 5 4 9 9 9s9-4 9-9c0-6-4-10-9-10z"/>
+      <path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/>
+      <path d="M100 150c-4 8-9 12-15 14 5 1 10-1 15-5 5 4 10 6 15 5-6-2-11-6-15-14z"/>
+    </g>
+  </svg>
+
+  <div class="metatag" id="heroMeta"></div>
+  <h1 class="reveal d1">UNBESTIMMTER<br>ARTIKEL</h1>
+  <div class="sub reveal d1">ein · eine · ein</div>
+  <p class="pitch reveal d2" id="heroType"><b>Некий объект.</b> Не тот самый, а какой-то. Слово, которое ты называешь впервые — ставка на неизвестное.</p>
+
+  <div class="meta reveal d3">
+    <div class="chip">формат<b>онлайн-гайд</b></div>
+    <div class="chip">уровень<b>A1</b></div>
+    <div class="chip">на разбор<b>8 минут</b></div>
+  </div>
+
+  <div class="cta reveal d3">
+    <button class="btn btn-cream" onclick="document.getElementById('intro').scrollIntoView()">Разобраться</button>
+    <button class="btn btn-ghost" id="heroPlay">🔊 Слушать вступление</button>
+  </div>
+
+  <!-- VOICE PICKER -->
+  <div class="voicepick reveal d4">
+    <label for="voiceSel">🔊 Голос:</label>
+    <select id="voiceSel"><option value="">Системный голос</option></select>
+    <button id="voiceTest" class="say" aria-label="Проверить голос">▶</button>
+  </div>
+
+  <div class="scrollhint">листай вниз ↓</div>
+</header>
+
+<!-- ===================== 01 INTRO ===================== -->
+<section id="intro">
+  <div class="wrap">
+    <div class="metatag reveal">01 <span class="amp">·</span> ANECDOTE <span class="amp">·</span> EIN MANN</div>
+    <div class="sectlabel reveal"><span class="num">01</span><span class="eyebrow">С чего всё началось</span></div>
+    <h2 class="title reveal">Захожу в бар — <em>какой-то</em> мужик</h2>
+    <div class="panel stack reveal d1" style="max-width:720px">
+      <p class="beat">Захожу в бар. За стойкой — мужик. Не знаю его. Вижу первый раз.</p>
+      <p class="beat dim">По-немецки это <span class="em">ein Mann</span>. Просто мужик. Один из. Некий. Не «тот самый», не наш общий знакомый, не легенда района. Just какой-то.</p>
+      <p class="beat">Вот это «какой-то» и есть неопределённый артикль. Ты вводишь объект в разговор впервые. Собеседник его ещё не знает.</p>
+      <p class="beat pow">ein — это первое упоминание. Ставка на неизвестное. Пока ты не сказал «тот самый», всё вокруг — просто <span class="em">ein</span>.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 02 MEANING ===================== -->
+<section>
+  <div class="wrap">
+    <div class="metatag reveal">02 <span class="amp">·</span> MEANING <span class="amp">·</span> «НЕКИЙ»</div>
+    <div class="sectlabel reveal"><span class="num">02</span><span class="eyebrow">Что это значит</span></div>
+    <h2 class="title reveal">Некий. Один из. <em>Впервые</em></h2>
+    <div class="grid c2">
+      <div class="panel stack reveal d1">
+        <p class="beat">ein переводится тремя способами, и все три — про одно и то же.</p>
+        <p class="beat dim"><b style="color:var(--ink)">какой-то</b> — «ein Hund läuft», бежит какая-то собака. Ты не знаешь, чья.</p>
+        <p class="beat dim"><b style="color:var(--ink)">один из</b> — «ein Student fragt», один из студентов спрашивает. Не важно, кто именно.</p>
+        <p class="beat dim"><b style="color:var(--ink)">первое упоминание</b> — ты называешь вещь впервые. Собеседник её ещё не видел в разговоре.</p>
+        <p class="beat pow">Главное: ein — это <span class="em">не тот самый</span>. Это некий. Новый в кадре.</p>
+      </div>
+      <div class="panel reveal d2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de"><span class="hl">Ein</span> Hund läuft über die Straße.</span>
+          <button class="say" data-say="Ein Hund läuft über die Straße." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">Какая-то собака бежит через дорогу. — некая, ты её видишь впервые.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span>
+          <span class="de">Ich brauche <span class="hl">einen</span> Kaffee.</span>
+          <button class="say" data-say="Ich brauche einen Kaffee." data-lang="de-DE" aria-label="Прослушать">▶</button>
+          <span class="ru">Мне нужен кофе. — какой-то кофе, любой, не конкретный.</span>
+        </div>
+        <p class="note">ein не показывает пальцем. Он говорит: <b>вот такое, впервые, некое</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 03 WHEN ===================== -->
+<section>
+  <div class="wrap">
+    <div class="metatag reveal">03 <span class="amp">·</span> USAGE <span class="amp">·</span> WANN?</div>
+    <div class="sectlabel reveal"><span class="num">03</span><span class="eyebrow">Когда ставить ein</span></div>
+    <h2 class="title reveal">Три ситуации, где ein <em>обязателен</em></h2>
+    <div class="grid c3" style="margin-top:6px">
+      <div class="panel stack reveal d1">
+        <p class="beat pow" style="font-size:19px">Первое упоминание</p>
+        <p class="beat dim">Вводишь объект в разговор впервые — ставишь ein. Собеседник его ещё не знает.</p>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich sehe <span class="hl">einen</span> Mann.</span>
+          <button class="say" data-say="Ich sehe einen Mann." data-lang="de-DE">▶</button>
+          <span class="ru">Я вижу какого-то мужчину.</span>
+        </div>
+      </div>
+      <div class="panel stack reveal d2">
+        <p class="beat pow" style="font-size:19px">После es gibt</p>
+        <p class="beat dim">«Есть / имеется» — то, что существует, но неконкретно. После es gibt почти всегда ein.</p>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Es gibt <span class="hl">einen</span> Grund.</span>
+          <button class="say" data-say="Es gibt einen Grund." data-lang="de-DE">▶</button>
+          <span class="ru">Есть причина. — некая причина.</span>
+        </div>
+      </div>
+      <div class="panel stack reveal d3">
+        <p class="beat pow" style="font-size:19px">Профессия + прилагательное</p>
+        <p class="beat dim">Профессия сама по себе — без артикля. Но добавь прилагательное — появляется ein.</p>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Er ist <span class="hl">ein guter</span> Arzt.</span>
+          <button class="say" data-say="Er ist ein guter Arzt." data-lang="de-DE">▶</button>
+          <span class="ru">Он хороший врач.</span>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">Про голую профессию без артикля (Er ist Arzt) — отдельная история. Разбор в гайде <a href="../nullartikel/" style="color:var(--accent);border-bottom:1px solid var(--line2)">нулевой артикль →</a></p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 04 EIN VS DER (diagram) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="metatag reveal">04 <span class="amp">·</span> CONTRAST <span class="amp">·</span> EIN ↔ DER</div>
+    <div class="sectlabel reveal"><span class="num">04</span><span class="eyebrow">Ядро темы · ein против der</span></div>
+    <h2 class="title reveal">Сначала <em>ein</em>, потом <em>der</em></h2>
+    <p class="lead reveal d1">Первый раз объект неизвестен — берёшь ein. Второй раз он уже знаком обоим — берёшь der. Это как инвестиция: ein — ставка на неизвестное, der — уже проверенный актив.</p>
+    <div class="panel diagram-card reveal d1" style="margin-top:16px">
+      <svg class="dia" id="contrastDia" viewBox="0 0 680 300" role="img" aria-label="Схема: первое упоминание ein, повторное der">
+        <defs>
+          <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#D8C4A0"/></marker>
+        </defs>
+        <rect x="20" y="30" width="300" height="96" rx="5" fill="#141210" stroke="rgba(216,196,160,.34)"/>
+        <text x="170" y="62" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="#D8C4A0">ein Mann</text>
+        <text x="170" y="86" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#8C8377">первое упоминание · некий</text>
+        <text x="170" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#8C8377">ставка на неизвестное</text>
+
+        <rect x="360" y="30" width="300" height="96" rx="5" fill="#D8C4A0"/>
+        <text x="510" y="62" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="#0A0A0A">der Mann</text>
+        <text x="510" y="86" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#3a352c">повтор · тот самый</text>
+        <text x="510" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#3a352c">проверенный актив</text>
+
+        <path class="draw-line" d="M320 78 L360 78" stroke="#D8C4A0" stroke-width="3" fill="none" marker-end="url(#ar2)"/>
+
+        <g font-family="Manrope,sans-serif" font-size="13" fill="#8C8377">
+          <path class="draw-line" d="M170 136 L170 196" stroke="rgba(216,196,160,.34)" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+          <path class="draw-line" d="M510 136 L510 196" stroke="rgba(216,196,160,.34)" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+          <rect x="60" y="200" width="220" height="58" rx="5" fill="#0F0D0B" stroke="rgba(216,196,160,.16)"/>
+          <text x="170" y="224" text-anchor="middle" fill="#FFFFFF" font-weight="700">Da ist ein Mann.</text>
+          <text x="170" y="244" text-anchor="middle" fill="#8C8377" font-size="11">вон стоит какой-то мужчина</text>
+          <rect x="400" y="200" width="220" height="58" rx="5" fill="#0F0D0B" stroke="rgba(216,196,160,.16)"/>
+          <text x="510" y="224" text-anchor="middle" fill="#FFFFFF" font-weight="700">Der Mann lächelt.</text>
+          <text x="510" y="244" text-anchor="middle" fill="#8C8377" font-size="11">(тот) мужчина улыбается</text>
+        </g>
+        <text x="340" y="286" text-anchor="middle" font-family="Manrope,sans-serif" font-style="italic" font-size="13" fill="#D8C4A0">познакомились с объектом → он стал «тем самым»</text>
+      </svg>
+      <div class="ex" style="margin-top:8px">
+        <span class="flag">🇩🇪</span><span class="de">Da ist <span class="hl">ein</span> Mann. <span class="hl">Der</span> Mann lächelt.</span>
+        <button class="say" data-say="Da ist ein Mann. Der Mann lächelt." data-lang="de-DE">▶</button>
+        <span class="ru">Вон какой-то мужчина. (Этот) мужчина улыбается. — ein на входе, der на повторе.</span>
+      </div>
+      <p class="note">Один и тот же человек. Первое упоминание — <b>ein</b>. Как только он «знаком» — <b>der</b>. Подробно про der/die/das → <a href="../bestimmter-artikel/" style="color:var(--accent);border-bottom:1px solid var(--line2)">определённый артикль</a>.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 05 DECLENSION TABLE (tabbed) ===================== -->
+<section>
+  <div class="wrap">
+    <div class="metatag reveal">05 <span class="amp">·</span> DECLENSION <span class="amp">·</span> 4 KASUS</div>
+    <div class="sectlabel reveal"><span class="num">05</span><span class="eyebrow">Полное склонение · с озвучкой</span></div>
+    <h2 class="title reveal">ein по всем <em>четырём</em> падежам</h2>
+    <p class="lead reveal d1">ein меняет хвост в зависимости от рода и падежа. Переключай падеж вкладками, жми ▶ у примера. Множественного числа тут не будет — почему, смотри в блоке 06.</p>
+
+    <div class="panel reveal d2" style="margin-top:18px">
+      <div class="tabs" id="declTabs">
+        <button class="tab active" data-p="nom">Nominativ</button>
+        <button class="tab" data-p="akk">Akkusativ</button>
+        <button class="tab" data-p="dat">Dativ</button>
+        <button class="tab" data-p="gen">Genitiv</button>
+      </div>
+
+      <div class="tabpane show" data-pane="nom">
+        <div class="tblwrap"><table>
+          <caption>Nominativ — кто? что? (подлежащее)</caption>
+          <thead><tr><th>Род</th><th>Форма</th><th>Пример</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="pron">m · мужской</td><td class="de"><span class="end">ein</span></td><td class="de">ein Mann</td><td class="pron">(некий) мужчина</td><td><button class="say" data-say="ein Mann" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">f · женский</td><td class="de"><span class="end">eine</span></td><td class="de">eine Frau</td><td class="pron">(некая) женщина</td><td><button class="say" data-say="eine Frau" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">n · средний</td><td class="de"><span class="end">ein</span></td><td class="de">ein Kind</td><td class="pron">(некий) ребёнок</td><td><button class="say" data-say="ein Kind" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">Pl · множ.</td><td class="de"><span class="end">—</span></td><td class="de">Kinder</td><td class="pron">дети (без артикля)</td><td><button class="say" data-say="Kinder" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Мужской и средний в Nominativ совпадают: <b>ein</b>. Женский получает <b>-e</b>: <b>eine</b>.</p>
+      </div>
+
+      <div class="tabpane" data-pane="akk">
+        <div class="tblwrap"><table>
+          <caption>Akkusativ — кого? что? (прямой объект)</caption>
+          <thead><tr><th>Род</th><th>Форма</th><th>Пример</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="pron">m · мужской</td><td class="de"><span class="end">einen</span></td><td class="de">einen Mann</td><td class="pron">мужчину</td><td><button class="say" data-say="Ich sehe einen Mann." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">f · женский</td><td class="de"><span class="end">eine</span></td><td class="de">eine Frau</td><td class="pron">женщину</td><td><button class="say" data-say="Ich sehe eine Frau." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">n · средний</td><td class="de"><span class="end">ein</span></td><td class="de">ein Kind</td><td class="pron">ребёнка</td><td><button class="say" data-say="Ich sehe ein Kind." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">Pl · множ.</td><td class="de"><span class="end">—</span></td><td class="de">Kinder</td><td class="pron">детей (без артикля)</td><td><button class="say" data-say="Ich sehe Kinder." data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">В Akkusativ меняется только мужской: ein → <b>einen</b>. Женский и средний как в Nominativ. Подробно → <a href="../akkusativ/" style="color:var(--accent);border-bottom:1px solid var(--line2)">Akkusativ</a>.</p>
+      </div>
+
+      <div class="tabpane" data-pane="dat">
+        <div class="tblwrap"><table>
+          <caption>Dativ — кому? чему? (косвенный объект)</caption>
+          <thead><tr><th>Род</th><th>Форма</th><th>Пример</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="pron">m · мужской</td><td class="de"><span class="end">einem</span></td><td class="de">einem Mann</td><td class="pron">мужчине</td><td><button class="say" data-say="Ich helfe einem Mann." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">f · женский</td><td class="de"><span class="end">einer</span></td><td class="de">einer Frau</td><td class="pron">женщине</td><td><button class="say" data-say="Ich helfe einer Frau." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">n · средний</td><td class="de"><span class="end">einem</span></td><td class="de">einem Kind</td><td class="pron">ребёнку</td><td><button class="say" data-say="Ich helfe einem Kind." data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">Pl · множ.</td><td class="de"><span class="end">—</span></td><td class="de">Kindern</td><td class="pron">детям (без артикля, +n)</td><td><button class="say" data-say="Ich helfe Kindern." data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Мужской и средний снова совпадают: <b>einem</b>. Женский: <b>einer</b>. Подробно → <a href="../dativ/" style="color:var(--accent);border-bottom:1px solid var(--line2)">Dativ</a>.</p>
+      </div>
+
+      <div class="tabpane" data-pane="gen">
+        <div class="tblwrap"><table>
+          <caption>Genitiv — чей? (принадлежность)</caption>
+          <thead><tr><th>Род</th><th>Форма</th><th>Пример</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="pron">m · мужской</td><td class="de"><span class="end">eines</span></td><td class="de">eines Mann<span class="end">es</span></td><td class="pron">(одного) мужчины</td><td><button class="say" data-say="das Auto eines Mannes" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">f · женский</td><td class="de"><span class="end">einer</span></td><td class="de">einer Frau</td><td class="pron">(одной) женщины</td><td><button class="say" data-say="die Tasche einer Frau" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">n · средний</td><td class="de"><span class="end">eines</span></td><td class="de">eines Kind<span class="end">es</span></td><td class="pron">(одного) ребёнка</td><td><button class="say" data-say="das Spielzeug eines Kindes" data-lang="de-DE">▶</button></td></tr>
+            <tr><td class="pron">Pl · множ.</td><td class="de"><span class="end">—</span></td><td class="de">Kinder</td><td class="pron">детей (без артикля)</td><td><button class="say" data-say="die Zimmer der Kinder" data-lang="de-DE">▶</button></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Мужской и средний: <b>eines</b> + существительное получает <b>-(e)s</b> (Mannes, Kindes). Женский: <b>einer</b>, слово не меняется. Подробно → <a href="../genitiv/" style="color:var(--accent);border-bottom:1px solid var(--line2)">Genitiv</a>.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Итог по хвостам: <b>ein · einen · einem · eines</b> (m) — <b>eine · eine · einer · einer</b> (f) — <b>ein · ein · einem · eines</b> (n).</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 06 NO PLURAL ===================== -->
+<section>
+  <div class="wrap">
+    <div class="metatag reveal">06 <span class="amp">·</span> PLURAL <span class="amp">·</span> Ø ARTIKEL</div>
+    <div class="sectlabel reveal"><span class="num">06</span><span class="eyebrow">Главный сюрприз</span></div>
+    <h2 class="title reveal">У ein <em>нет</em> множественного</h2>
+    <div class="grid c2">
+      <div class="panel stack reveal d1">
+        <p class="beat">Логика подсказывает: раз есть «одна собака» — должно быть и «несколько собак» с артиклем. Логика врёт.</p>
+        <p class="beat dim">ein буквально значит «один». А «один» во множественном — это бессмыслица. Поэтому во множественном артикль просто <span class="em">исчезает</span>.</p>
+        <p class="beat">Один объект → ein. Несколько → голое слово, без ничего. Это называется нулевой артикль.</p>
+        <p class="beat pow">ein Buch → <span class="em">Bücher</span>. ein Freund → <span class="em">Freunde</span>. Никакого «eine Bücher» не существует.</p>
+      </div>
+      <div class="panel reveal d2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de"><span class="hl">Ein</span> Buch liegt hier. → <span class="hl">Bücher</span> liegen hier.</span>
+          <button class="say" data-say="Ein Buch liegt hier. Bücher liegen hier." data-lang="de-DE">▶</button>
+          <span class="ru">Книга лежит здесь. → Книги лежат здесь.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Ich habe <span class="hl">einen</span> Freund. → Ich habe <span class="hl">Freunde</span>.</span>
+          <button class="say" data-say="Ich habe einen Freund. Ich habe Freunde." data-lang="de-DE">▶</button>
+          <span class="ru">У меня есть друг. → У меня есть друзья.</span>
+        </div>
+        <p class="note">Хочешь отрицать во множественном — берёшь <b>keine</b> (keine Bücher). Вся тема голого артикля → <a href="../nullartikel/" style="color:var(--accent);border-bottom:1px solid var(--line2)">нулевой артикль</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 07 PROFESSION ===================== -->
+<section>
+  <div class="wrap">
+    <div class="metatag reveal">07 <span class="amp">·</span> BERUF <span class="amp">·</span> MIT/OHNE ADJEKTIV</div>
+    <div class="sectlabel reveal"><span class="num">07</span><span class="eyebrow">Профессии · тонкий момент</span></div>
+    <h2 class="title reveal">Er ist Arzt. Er ist <em>ein guter</em> Arzt</h2>
+    <div class="grid c2">
+      <div class="panel stack reveal d1">
+        <p class="beat">Называешь профессию, роль или национальность голой — без артикля. «Er ist Arzt», «Sie ist Lehrerin», «Ich bin Student».</p>
+        <p class="beat dim">Немцу это звучит нормально: он не «какой-то врач», он просто по профессии врач. Артикль не нужен.</p>
+        <p class="beat">Но стоит прицепить прилагательное — и артикль оживает. «ein guter Arzt», «eine erfahrene Lehrerin».</p>
+        <p class="beat pow">Голая профессия → без артикля. С прилагательным → <span class="em">ein</span>.</p>
+      </div>
+      <div class="panel reveal d2">
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Er ist Arzt.</span>
+          <button class="say" data-say="Er ist Arzt." data-lang="de-DE">▶</button>
+          <span class="ru">Он врач. — голая профессия, БЕЗ артикля.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Er ist <span class="hl">ein guter</span> Arzt.</span>
+          <button class="say" data-say="Er ist ein guter Arzt." data-lang="de-DE">▶</button>
+          <span class="ru">Он хороший врач. — прилагательное → появился ein.</span>
+        </div>
+        <div class="ex">
+          <span class="flag">🇩🇪</span><span class="de">Sie wird <span class="hl">eine bekannte</span> Autorin.</span>
+          <button class="say" data-say="Sie wird eine bekannte Autorin." data-lang="de-DE">▶</button>
+          <span class="ru">Она станет известной писательницей.</span>
+        </div>
+        <p class="note">Скажешь «Er ist ein Arzt» без прилагательного — не смертельно, но звучит менее по-немецки. Норма — голая профессия. Голый артикль целиком → <a href="../nullartikel/" style="color:var(--accent);border-bottom:1px solid var(--line2)">нулевой артикль</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 08 EXAMPLES ===================== -->
+<section>
+  <div class="wrap">
+    <div class="metatag reveal">08 <span class="amp">·</span> EXAMPLES <span class="amp">·</span> IM SATZ</div>
+    <div class="sectlabel reveal"><span class="num">08</span><span class="eyebrow">Примеры · с озвучкой</span></div>
+    <h2 class="title reveal">ein в живых <em>предложениях</em></h2>
+    <p class="lead reveal d1">Форма артикля подсвечена. Обрати внимание, как хвост меняется от падежа.</p>
+    <div class="panel reveal d2" style="margin-top:16px">
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich habe <span class="hl">eine</span> Frage.</span>
+        <button class="say" data-say="Ich habe eine Frage." data-lang="de-DE">▶</button>
+        <span class="ru">У меня есть вопрос. — Akkusativ, женский → eine.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Da steht <span class="hl">ein</span> Auto.</span>
+        <button class="say" data-say="Da steht ein Auto." data-lang="de-DE">▶</button>
+        <span class="ru">Там стоит (какая-то) машина. — Nominativ, средний → ein.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Ich gebe <span class="hl">einem</span> Kind das Buch.</span>
+        <button class="say" data-say="Ich gebe einem Kind das Buch." data-lang="de-DE">▶</button>
+        <span class="ru">Я даю (какому-то) ребёнку книгу. — Dativ, средний → einem.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Es gibt <span class="hl">einen</span> Ausweg.</span>
+        <button class="say" data-say="Es gibt einen Ausweg." data-lang="de-DE">▶</button>
+        <span class="ru">Есть выход. — после es gibt, Akkusativ → einen.</span>
+      </div>
+      <div class="ex">
+        <span class="flag">🇩🇪</span><span class="de">Das ist das Auto <span class="hl">eines</span> Freundes.</span>
+        <button class="say" data-say="Das ist das Auto eines Freundes." data-lang="de-DE">▶</button>
+        <span class="ru">Это машина (одного) друга. — Genitiv, мужской → eines + Freundes.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 09 DECLINER ===================== -->
+<section>
+  <div class="wrap">
+    <div class="metatag reveal">09 <span class="amp">·</span> TRAINER <span class="amp">·</span> DEKLINATION</div>
+    <div class="sectlabel reveal"><span class="num">09</span><span class="eyebrow">Тренажёр · склонятор ein</span></div>
+    <h2 class="title reveal">Собери форму <em>ein</em> сам</h2>
+    <p class="lead reveal d1">Выбери род и падеж — получишь нужную форму артикля, короткий разбор и живой пример с озвучкой.</p>
+    <div class="panel reveal d2" style="margin-top:16px">
+      <div class="selrow">
+        <select id="genSel">
+          <option value="m">Род: мужской (m)</option>
+          <option value="f">Род: женский (f)</option>
+          <option value="n">Род: средний (n)</option>
+        </select>
+        <select id="kasSel">
+          <option value="nom">Падеж: Nominativ</option>
+          <option value="akk">Падеж: Akkusativ</option>
+          <option value="dat">Падеж: Dativ</option>
+          <option value="gen">Падеж: Genitiv</option>
+        </select>
+        <span class="badge">ein-Form</span>
+      </div>
+      <div class="builder-out">
+        <div class="de" id="declDe">—</div>
+        <div class="frm" id="declFrm"></div>
+        <div class="ru" id="declRu">выбери род и падеж сверху</div>
+        <div class="cta" style="margin-top:14px;justify-content:flex-start">
+          <button class="say" id="declSay" data-say="" data-lang="de-DE" style="margin:0">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 10 MISTAKES ===================== -->
+<section>
+  <div class="wrap">
+    <div class="metatag reveal">10 <span class="amp">·</span> FEHLER <span class="amp">·</span> TOP-4</div>
+    <div class="sectlabel reveal"><span class="num">10</span><span class="eyebrow">Ловушки</span></div>
+    <h2 class="title reveal">Здесь спотыкаются <em>почти все</em></h2>
+    <div class="panel reveal d1" style="margin-top:16px">
+      <div class="mistake">
+        <span class="no">01</span>
+        <div class="txt"><b>Лепят ein во множественном.</b><br>
+        <span class="wrong">eine Bücher liegen hier</span> — множественного у ein нет.<br>
+        <span class="right">Bücher liegen hier</span> — во множественном артикль исчезает (нулевой артикль).</div>
+      </div>
+      <div class="mistake">
+        <span class="no">02</span>
+        <div class="txt"><b>Путают ein и der на повторе.</b><br>
+        <span class="wrong">Da ist ein Mann. Ein Mann lächelt.</span> — второй раз это уже «тот самый».<br>
+        <span class="right">Da ist ein Mann. Der Mann lächelt.</span> — первое упоминание ein, повтор der.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">03</span>
+        <div class="txt"><b>Забывают einen для мужского в Akkusativ.</b><br>
+        <span class="wrong">Ich sehe ein Mann</span> — мужской род в Akkusativ меняет хвост.<br>
+        <span class="right">Ich sehe einen Mann</span> — ein → einen у мужского в Akkusativ.</div>
+      </div>
+      <div class="mistake">
+        <span class="no">04</span>
+        <div class="txt"><b>Ставят ein к голой профессии.</b><br>
+        <span class="wrong">Er ist ein Arzt</span> — без прилагательного профессия идёт голой.<br>
+        <span class="right">Er ist Arzt</span> — или с прилагательным: <span class="right">Er ist ein guter Arzt</span>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 11 CROSS-REFS ===================== -->
+<section>
+  <div class="wrap">
+    <div class="metatag reveal">11 <span class="amp">·</span> NEXT <span class="amp">·</span> WEITER LERNEN</div>
+    <div class="sectlabel reveal"><span class="num">11</span><span class="eyebrow">Что дальше</span></div>
+    <h2 class="title reveal">Соседние <em>гайды</em></h2>
+    <p class="lead reveal d1">Артикли и падежи — одна система. Вот куда идти дальше.</p>
+    <div class="grid c3" style="margin-top:18px">
+      <a class="xlink reveal d1" href="../bestimmter-artikel/">
+        <div class="xtag">Артикль · der/die/das</div>
+        <div class="xh">Определённый артикль</div>
+        <div class="xd">Тот самый, известный. Обратная сторона ein.</div>
+      </a>
+      <a class="xlink reveal d2" href="../nullartikel/">
+        <div class="xtag">Артикль · Ø</div>
+        <div class="xh">Нулевой артикль</div>
+        <div class="xd">Когда артикля нет: множественное, профессии, вещества.</div>
+      </a>
+      <a class="xlink reveal d3" href="../nominativ/">
+        <div class="xtag">Падеж · Wer/Was</div>
+        <div class="xh">Nominativ</div>
+        <div class="xd">Базовый падеж. ein / eine / ein.</div>
+      </a>
+      <a class="xlink reveal d1" href="../akkusativ/">
+        <div class="xtag">Падеж · Wen/Was</div>
+        <div class="xh">Akkusativ</div>
+        <div class="xd">Прямой объект. Здесь ein → einen у мужского.</div>
+      </a>
+      <a class="xlink reveal d2" href="../dativ/">
+        <div class="xtag">Падеж · Wem</div>
+        <div class="xh">Dativ</div>
+        <div class="xd">Косвенный объект. einem / einer / einem.</div>
+      </a>
+      <a class="xlink reveal d3" href="../genitiv/">
+        <div class="xtag">Падеж · Wessen</div>
+        <div class="xh">Genitiv</div>
+        <div class="xd">Принадлежность. eines / einer + -(e)s.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 QUIZ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="metatag reveal">12 <span class="amp">·</span> QUIZ <span class="amp">·</span> SELBSTTEST</div>
+    <div class="sectlabel reveal"><span class="num">12</span><span class="eyebrow">Проверка · мини-квиз</span></div>
+    <h2 class="title reveal">Проверь себя. <em>Без пощады</em></h2>
+    <div class="panel quiz reveal d1" id="quiz" style="margin-top:16px"></div>
+    <div class="score" id="score"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== 13 OUTRO ===================== -->
+<section class="outro">
+  <div class="wrap">
+    <p class="eyebrow reveal">Итог</p>
+    <p class="big reveal d1">ein — это <em>первое упоминание</em></p>
+    <div class="panel stack reveal d2" style="max-width:640px;margin:22px 0 0;text-align:left">
+      <p class="beat">ein / eine / ein — некий объект. Какой-то, один из, названный впервые.</p>
+      <p class="beat">Ставим: первое упоминание, после es gibt, профессия с прилагательным.</p>
+      <p class="beat">Склонение: <span class="em">ein · einen · einem · eines</span> (m), eine · eine · einer · einer (f), ein · ein · einem · eines (n).</p>
+      <p class="beat pow">Множественного нет: во множественном артикль исчезает.</p>
+      <p class="beat dim">И помни контраст: сначала ein (некий), потом der (тот самый).</p>
+    </div>
+    <div class="cta" style="justify-content:flex-start">
+      <button class="btn btn-cream" id="outroPlay">🔊 Слушать итог</button>
+      <button class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ В начало</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROMO / AD ===================== -->
+<section class="promo">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="promo-badge">Личная история</span>
+      <h2 class="title" style="margin-top:14px">Учебник врал. Улица — нет</h2>
+    </div>
+
+    <div class="panel stack promo-story reveal d1" style="margin-top:22px">
+      <p class="beat">У меня была проблема. Я открывал учебник по немецкому и хотел плакать.</p>
+      <p class="beat dim">Там было про «Меня зовут Ганс» и «Стол стоит». А потом я выходил на улицу в Вене, и меня разматывала реальность.</p>
+      <p class="beat">Потому что в жизни тебе нужно не столы описывать, а ругаться в JobCenter, вызывать скорую и объяснять сантехнику, почему из трубы течёт говно.</p>
+      <p class="beat pow">У большинства в голове каша. Куча приложений, сохранённых картинок, открытых вкладок. Толку ноль. Ты всё равно мычишь.</p>
+    </div>
+
+    <div class="panel stack promo-story reveal d2" style="margin-top:16px">
+      <p class="beat">Мы с командой психанули и собрали Платформу в Notion.</p>
+      <p class="beat dim">Это не просто «курсик». Это система, чтобы выжить и заговорить.</p>
+    </div>
+
+    <div class="panel reveal d2" style="margin-top:16px;max-width:680px;margin-left:auto;margin-right:auto">
+      <div class="feat">
+        <div class="ico">📚</div>
+        <div><b>310+ гайдов (A0–C1)</b><p>Как этот, про Nominativ. Без академической духоты. Правило → как юзать, чтобы не звучать роботом.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🤖</div>
+        <div><b>Реальная жизнь, а не учебник</b><p>Симуляторы: переписываешься и говоришь с ИИ, который играет сотрудника банка или диспетчера скорой. Тупишь — он не поймёт. Всё как в жизни.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">📊</div>
+        <div><b>Умный трекер</b><p>Платформа сама пинает тебя, что учить дальше. The Wheel показывает, где ты реально проседаешь.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🗣️</div>
+        <div><b>2500+ слов с озвучкой</b><p>Те, что реально используют немцы. Не те, что пылились в словарях Гёте.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ico">🎬</div>
+        <div><b>Фильмы и книги — уже отсортированы</b><p>Чтобы ты не смотрел «Свинку Пеппу», если у тебя уже B2.</p></div>
+      </div>
+    </div>
+
+    <!-- gallery of real platform screenshots -->
+    <p class="eyebrow center reveal" style="margin-top:40px">Как это выглядит изнутри</p>
+    <div class="gallery reveal d1" id="promoGallery">
+      <div class="gcard">
+        <img src="../assets/platform-dashboard.jpg" alt="Главная страница платформы Stellas Deutsch с подборкой ресурсов" loading="lazy">
+        <div class="gcap">Главная страница <span>Ютуб, мультфильмы, книги, подкасты — всё по уровню</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-wheel.jpg" alt="Диаграмма The Wheel — распределение времени по аспектам" loading="lazy">
+        <div class="gcap">The Wheel <span>Видно, во что реально уходит время — а во что нет</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-flashcards.jpg" alt="Флешкарты и система интервальных повторений слов" loading="lazy">
+        <div class="gcap">Флешкарты + интервалы <span>2500+ слов от A1 до C1, с переводом и повторением</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-habits.jpg" alt="Трекер привычек: чтение, слушание, разговорная практика" loading="lazy">
+        <div class="gcap">Трекер привычек <span>Чтение, слушание, письмо — стрик считается сам</span></div>
+      </div>
+      <div class="gcard">
+        <img src="../assets/platform-grammar.jpg" alt="Раздел Грамматика со списком тем от A0 до C1" loading="lazy">
+        <div class="gcap">Грамматика целиком <span>От алфавита до Konjunktiv II — по уровням, без пропусков</span></div>
+      </div>
+    </div>
+    <p class="scrollrow-hint">листай карточки →</p>
+
+    <div class="pricecard reveal d2">
+      <div class="was">50 €</div>
+      <div class="now">30<sup>€</sup></div>
+      <div class="compare">Это 4 донера в Берлине. Или один коктейль в модном баре.<br>Донер ты съешь и забудешь. Платформа сэкономит годы позора и тысячи евро на репетиторах.</div>
+      <div class="cta" style="justify-content:center;margin-top:20px">
+        <a class="btn btn-cream" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Забрать систему</a>
+      </div>
+    </div>
+
+    <p class="promo-ps reveal">P.S. Платформа работает офлайн. Скачал Notion — и учишься хоть в бункере, хоть в метро. Никаких отмазок.</p>
+  </div>
+</section>
+
+<footer>
+  <svg class="flogo" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="#FFFFFF">
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+    </g>
+    <g fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round">
+      <path d="M100 116 Q54 78 16 74"/><path d="M99 122 Q56 92 26 92"/><path d="M97 128 Q58 106 38 110"/>
+      <path d="M100 116 Q146 78 184 74"/><path d="M101 122 Q144 92 174 92"/><path d="M103 128 Q142 106 162 110"/>
+    </g>
+    <g fill="#FFFFFF"><path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/></g>
+  </svg>
+  <p>Unbestimmter Artikel · неопределённый артикль · гайд по немецкому · A1</p>
+  <p style="margin-top:8px;font-size:12px;opacity:.7">Озвучка работает через голосовой движок браузера (Web Speech API). Лучше всего в Chrome / Edge / Safari.</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ================= progress bar ================= */
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';},{passive:true});
+
+/* ================= parallax background glow ================= */
+(function(){
+  const glow=document.getElementById('glow');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!glow||reduced)return;
+  addEventListener('scroll',()=>{const y=window.scrollY*0.12;glow.style.transform='translateX(-50%) translateY('+y+'px)';},{passive:true});
+})();
+
+/* ================= reveal ================= */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+io.unobserve(e.target);}});},{threshold:.16});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.formula').forEach(el=>io.observe(el));
+document.querySelectorAll('.rule').forEach(el=>io.observe(el));
+setTimeout(()=>{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));document.querySelectorAll('.rule').forEach(el=>el.classList.add('in'));document.querySelectorAll('.formula').forEach(el=>el.classList.add('in'));},3500); // safety
+
+/* ================= self-drawing SVG diagram ================= */
+const cDia=document.getElementById('contrastDia');
+if(cDia){const dio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+cDia.classList.add('in');dio.disconnect();}});},{threshold:.3});dio.observe(cDia);}
+
+/* ================= hover tilt on panels ================= */
+(function(){
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!supportsHover || reduced) return;
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.addEventListener('mousemove',e=>{
+      const r=p.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-0.5;
+      const y=(e.clientY-r.top)/r.height-0.5;
+      p.style.transform='perspective(900px) rotateY('+(x*4)+'deg) rotateX('+(-y*4)+'deg) translateZ(0)';
+    });
+    p.addEventListener('mouseleave',()=>{p.style.transform='none';});
+  });
+})();
+
+/* ================= TTS ================= */
+let VOICES=[];
+function loadVoices(){VOICES=speechSynthesis.getVoices();}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(lang){const base=lang.split('-')[0];
+return VOICES.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||VOICES.find(v=>v.lang.toLowerCase().startsWith(base))||null;}
+let curBtn=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function speak(text,lang,btn){
+  if(!('speechSynthesis' in window)){toast('Браузер не поддерживает озвучку 🙈');return;}
+  speechSynthesis.cancel();
+  if(curBtn){curBtn.classList.remove('playing');if(curBtn===btn){curBtn=null;return;}}
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang.startsWith('de')?.86:.98;u.pitch=1;
+  let v=null;
+  if(lang.startsWith('de')){
+    var selEl=document.getElementById('voiceSel');
+    var chosen=selEl&&selEl.value;
+    v=VOICES.find(x=>x.name===chosen)||pickVoice(lang);
+  }else{
+    v=pickVoice(lang);
+  }
+  if(v)u.voice=v;
+  if(btn){btn.classList.add('playing');curBtn=btn;
+    u.onend=u.onerror=()=>{btn.classList.remove('playing');if(curBtn===btn)curBtn=null;};}
+  speechSynthesis.speak(u);
+  if(lang.startsWith('de')&&!pickVoice('de-DE')&&!pickVoice('de')){toast('Нет немецкого голоса в системе — читаю доступным 🗣️');}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;
+if(b.id==='voiceTest')return;
+if(!b.dataset.say)return;speak(b.dataset.say,b.dataset.lang||'de-DE',b);});
+
+/* ================= voice picker ================= */
+function populateVoices(){var voices=speechSynthesis.getVoices();var de=voices.filter(v=>v.lang.toLowerCase().startsWith('de'));var sel=document.getElementById('voiceSel');if(!sel)return;sel.innerHTML='';if(!de.length){var o=document.createElement('option');o.textContent='Системный голос';o.value='';sel.appendChild(o);return;}de.forEach(function(v){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')';sel.appendChild(o);});var saved=localStorage.getItem('deVoice');if(saved&&de.some(v=>v.name===saved))sel.value=saved;}
+if('speechSynthesis' in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices;}
+var _vs=document.getElementById('voiceSel'); if(_vs) _vs.addEventListener('change',function(){localStorage.setItem('deVoice',_vs.value);});
+var _vt=document.getElementById('voiceTest'); if(_vt) _vt.addEventListener('click',function(){speak('Guten Tag, so klingt diese Stimme.','de-DE',_vt);});
+
+/* hero / outro RU voiceovers */
+const introText="Неопределённый артикль, ein, eine, ein, это некий объект. Какой-то, один из, названный впервые. Захожу в бар, за стойкой какой-то мужик. По-немецки это айн Ман. Не тот самый, а некий. Ставишь ein, когда вводишь объект в разговор впервые. Как только он стал знакомым, включается дэр, тот самый.";
+const outroText="Итог. Айн, айнэ, айн, это неопределённый артикль. Некий объект, первое упоминание. Ставим при первом упоминании, после эс гибт, и с профессией плюс прилагательное. Например, эр ист айн гутэр Арцт, он хороший врач. Склонение: айн, айнэн, айнэм, айнэс у мужского рода. У множественного артикля нет, он просто исчезает. И помни контраст: сначала айн, некий, потом дэр, тот самый.";
+document.getElementById('heroPlay').onclick=function(){speak(introText,'ru-RU',null);toast('▶ Вступление · ein/eine/ein');};
+document.getElementById('outroPlay').onclick=function(){speak(outroText,'ru-RU',null);toast('▶ Итог');};
+
+/* ================= mono-label typewriter (hero meta) ================= */
+(function(){
+  const el=document.getElementById('heroMeta');
+  if(!el)return;
+  const full='UNBESTIMMTER ARTIKEL · A1 · EIN/EINE · 2026';
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){el.textContent=full;return;}
+  let i=0;
+  function tick(){el.textContent=full.slice(0,i);i++;if(i<=full.length)setTimeout(tick,26);}
+  setTimeout(tick,500);
+})();
+
+/* ================= hero typewriter effect ================= */
+(function(){
+  const el=document.getElementById('heroType');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const full='<b>Некий объект.</b> Не тот самый, а какой-то. Слово, которое ты называешь впервые — ставка на неизвестное.';
+  if(reduced){el.innerHTML=full;return;}
+  const plain='Некий объект. Не тот самый, а какой-то. Слово, которое ты называешь впервые — ставка на неизвестное.';
+  const boldLen='Некий объект.'.length;
+  el.innerHTML='<span id="typeSpan"></span><span class="typecursor">&nbsp;</span>';
+  const span=document.getElementById('typeSpan');
+  let i=0;
+  function tick(){
+    if(i<=plain.length){
+      const shown=plain.slice(0,i);
+      if(i<=boldLen){span.innerHTML='<b>'+shown+'</b>';}
+      else{span.innerHTML='<b>'+plain.slice(0,boldLen)+'</b>'+plain.slice(boldLen,i);}
+      i++;
+      setTimeout(tick,32);
+    }
+  }
+  setTimeout(tick,900);
+})();
+
+/* ================= tabs ================= */
+document.getElementById('declTabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
+document.querySelectorAll('#declTabs .tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('show',p.dataset.pane===t.dataset.p));});
+
+/* ================= interactive decliner ================= */
+const FORMS={
+  m:{
+    nom:{art:'ein',word:'Mann',ex:'Ein Mann wartet draußen.',exru:'Какой-то мужчина ждёт снаружи.'},
+    akk:{art:'einen',word:'Mann',ex:'Ich sehe einen Mann.',exru:'Я вижу (какого-то) мужчину.'},
+    dat:{art:'einem',word:'Mann',ex:'Ich helfe einem Mann.',exru:'Я помогаю (какому-то) мужчине.'},
+    gen:{art:'eines',word:'Mannes',ex:'Das ist das Auto eines Mannes.',exru:'Это машина (одного) мужчины.'}
+  },
+  f:{
+    nom:{art:'eine',word:'Frau',ex:'Eine Frau ruft dich.',exru:'Какая-то женщина тебя зовёт.'},
+    akk:{art:'eine',word:'Frau',ex:'Ich sehe eine Frau.',exru:'Я вижу (какую-то) женщину.'},
+    dat:{art:'einer',word:'Frau',ex:'Ich gebe einer Frau das Buch.',exru:'Я даю (какой-то) женщине книгу.'},
+    gen:{art:'einer',word:'Frau',ex:'Das ist die Tasche einer Frau.',exru:'Это сумка (одной) женщины.'}
+  },
+  n:{
+    nom:{art:'ein',word:'Kind',ex:'Ein Kind spielt im Hof.',exru:'Какой-то ребёнок играет во дворе.'},
+    akk:{art:'ein',word:'Kind',ex:'Ich sehe ein Kind.',exru:'Я вижу (какого-то) ребёнка.'},
+    dat:{art:'einem',word:'Kind',ex:'Ich gebe einem Kind den Ball.',exru:'Я даю (какому-то) ребёнку мяч.'},
+    gen:{art:'eines',word:'Kindes',ex:'Das ist das Spielzeug eines Kindes.',exru:'Это игрушка (одного) ребёнка.'}
+  }
+};
+const KASLBL={nom:'Nominativ',akk:'Akkusativ',dat:'Dativ',gen:'Genitiv'};
+const GENLBL={m:'мужской род',f:'женский род',n:'средний род'};
+const genSel=document.getElementById('genSel'),kasSel=document.getElementById('kasSel');
+function renderDecl(){
+  const g=genSel.value,k=kasSel.value;const f=FORMS[g][k];
+  document.getElementById('declDe').innerHTML='<span class="hl">'+f.art+'</span> '+f.word;
+  document.getElementById('declFrm').textContent=KASLBL[k]+' · '+GENLBL[g];
+  document.getElementById('declRu').textContent=f.ex+' — '+f.exru;
+  document.getElementById('declSay').dataset.say=f.ex;
+}
+genSel.onchange=renderDecl;kasSel.onchange=renderDecl;renderDecl();
+
+/* ================= quiz ================= */
+const QS=[
+ {q:'Что означает неопределённый артикль ein?',o:['тот самый, известный','какой-то, первое упоминание','множество объектов'],a:1},
+ {q:'Ich sehe ___ Mann. (мужской род, Akkusativ)',o:['ein','einen','einem'],a:1},
+ {q:'Как звучит ein во множественном числе?',o:['eine','einen','артикля нет'],a:2},
+ {q:'Es gibt ___ Grund. (после es gibt, мужской, Akkusativ)',o:['einen','ein','einem'],a:0},
+ {q:'Он врач (голая профессия). Как правильно?',o:['Er ist ein Arzt','Er ist Arzt','Er ist einen Arzt'],a:1},
+ {q:'Ich helfe ___ Frau. (женский род, Dativ)',o:['eine','einer','einem'],a:1},
+ {q:'Da ist ein Mann. ___ Mann lächelt. (повторное упоминание)',o:['Ein','Der','Eine'],a:1},
+ {q:'das Auto ___ Mannes (мужской род, Genitiv)',o:['ein','eines','einem'],a:1}
+];
+let done=0,right=0;
+const quiz=document.getElementById('quiz'),scoreEl=document.getElementById('score');
+QS.forEach((item,i)=>{const d=document.createElement('div');d.className='q';
+let opts='';item.o.forEach((o,j)=>{opts+='<button class="opt" data-i="'+i+'" data-j="'+j+'">'+o+'</button>';});
+d.innerHTML='<div class="qq">'+(i+1)+'. '+item.q+'</div><div class="opts">'+opts+'</div>';quiz.appendChild(d);});
+quiz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+const i=+b.dataset.i,j=+b.dataset.j;const parent=b.parentElement;
+if(parent.dataset.done)return;parent.dataset.done='1';
+const correct=QS[i].a;done++;
+parent.querySelectorAll('.opt').forEach(o=>{o.disabled=true;
+if(+o.dataset.j===correct)o.classList.add('correct');});
+if(j===correct){right++;}else{b.classList.add('wrong');}
+if(done===QS.length){const pct=Math.round(right/QS.length*100);
+let verdict=pct===100?'Идеально. ein сдался.':pct>=70?'Крепко. База стоит на месте.':pct>=40?'Норм. Ещё разок таблицу — и полетишь.':'Не беда. Пролистай вверх и вернись.';
+scoreEl.innerHTML='Результат: <b>'+right+' / '+QS.length+'</b> · '+verdict;
+scoreEl.scrollIntoView({behavior:'smooth',block:'center'});}
+else{scoreEl.innerHTML='Отвечено: <b>'+done+' / '+QS.length+'</b>';}});
+
+/* ================= restrained number count-up (price) ================= */
+(function(){
+  const now=document.querySelector('.pricecard .now');
+  if(!now)return;
+  const sup=now.querySelector('sup');
+  const target=30;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setVal(n){const num=document.createTextNode(String(n));now.textContent='';now.appendChild(num);if(sup)now.appendChild(sup);}
+  if(reduced){return;}
+  const nio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+    nio.disconnect();
+    const dur=900;const t0=performance.now();
+    function step(t){const p=Math.min(1,(t-t0)/dur);const val=Math.round(p*target);setVal(val);if(p<1)requestAnimationFrame(step);}
+    setVal(0);requestAnimationFrame(step);
+  }});},{threshold:.5});
+  nio.observe(now);
+})();
+</script>
+</body>
+</html>
