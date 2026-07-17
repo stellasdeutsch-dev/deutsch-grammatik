@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Хобби — немецкая лексика · Hobbys & Freizeit</title>
+<meta name="description" content="Немецкая лексика по теме «Хобби и свободное время»: повседневные слова и фразы для экзамена A2–B1. Существительные с артиклями, глаголы, озвучка, флешкарты и квиз в спокойном wellness-дизайне.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F1EEE9; --ink:#0E0E0C; --white:#FFFFFF;
+  --olive:#586B2E; --olive-deep:#3F4E22; --grey:#8B8A83;
+  --line:#DAD5CC; --line-dark:#2A2A24;
+  --der:#3F6E7A;   /* мужской род */
+  --die:#A6543C;   /* женский род */
+  --das:#586B2E;   /* средний род */
+  --good:#586B2E; --bad:#A6543C;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:var(--sans); font-weight:400; line-height:1.62;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  font-size:16px; letter-spacing:0;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- scroll progress ---------- */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;z-index:120;background:var(--olive)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;position:relative;z-index:3}
+section{position:relative;z-index:3;padding:76px 0}
+.sec-cream{background:var(--cream);color:var(--ink)}
+.sec-dark{background:var(--ink);color:var(--cream)}
+.sec-dark .lead,.sec-dark .kv-ru,.sec-dark .label{color:#B8B4AA}
+
+/* full-bleed helper */
+.bleed{width:100%}
+
+/* ---------- labels & type ---------- */
+.label{font-family:var(--sans);font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  font-size:11px;color:var(--grey)}
+h1,h2,h3{font-family:var(--sans);margin:0;line-height:1.02;letter-spacing:-.02em}
+/* signature mixed-weight headline */
+.head{font-size:clamp(30px,7.4vw,58px);line-height:1.03;letter-spacing:-.03em;margin:.2em 0 .5em;
+  font-weight:300;color:inherit;overflow-wrap:break-word;word-break:break-word;hyphens:auto}
+.head b{font-weight:800}
+.head .em{font-style:italic;font-weight:400}
+.head .ol{color:var(--olive)}
+.sec-dark .head .ol{color:#A9C06B}
+.lead{color:var(--grey);font-size:clamp(15px,4.2vw,18px);max-width:60ch;font-weight:400}
+.js .head{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .head.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .head{opacity:1!important;transform:none!important}}
+
+/* ---------- reveal anim ---------- */
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.07s}.js .reveal.d2{transition-delay:.14s}
+.js .reveal.d3{transition-delay:.21s}.js .reveal.d4{transition-delay:.28s}
+.js .reveal.d5{transition-delay:.35s}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important}}
+
+/* hairline draw-in */
+.rule{height:1px;background:var(--line);border:0;margin:0;transform-origin:left center}
+.sec-dark .rule{background:var(--line-dark)}
+.js .rule{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rule.in{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.js .rule{transform:none!important}}
+
+.seclabel{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+
+/* ---------- logo ---------- */
+.logo{width:52px;height:52px;color:var(--ink)}
+.sec-dark .logo,.logo.on-dark{color:var(--cream)}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:80px 22px 64px;max-width:1040px;margin:0 auto;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(40px,11vw,104px);line-height:.98;letter-spacing:-.045em;margin:16px 0 4px;
+  font-weight:300;color:var(--ink);overflow-wrap:break-word;max-width:100%}
+.hero h1 b{font-weight:800}
+.hero h1 .ol{color:var(--olive)}
+.hero .sub{color:var(--grey);font-size:clamp(15px,4.5vw,20px);margin-top:6px;font-weight:500}
+.hero .pitch{margin:22px 0 0;max-width:52ch;color:#5c5a52;font-size:clamp(15px,4.3vw,18px)}
+.hero .pitch b{color:var(--ink);font-weight:700}
+.cta{display:flex;gap:12px;align-items:center;margin-top:30px;flex-wrap:wrap}
+
+/* pill buttons */
+.btn{font-family:var(--sans);font-weight:600;letter-spacing:.01em;cursor:pointer;
+  padding:14px 26px;border-radius:100px;font-size:15px;text-decoration:none;display:inline-flex;
+  align-items:center;gap:9px;border:1px solid var(--ink);background:transparent;color:var(--ink);
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .1s ease}
+.btn:active{transform:translateY(1px)}
+.btn-fill{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.btn-fill:hover{background:var(--olive);border-color:var(--olive)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--olive);color:var(--olive)}
+.sec-dark .btn{border-color:var(--cream);color:var(--cream)}
+.sec-dark .btn-fill{background:var(--cream);color:var(--ink)}
+.sec-dark .btn-fill:hover{background:#A9C06B;border-color:#A9C06B;color:var(--ink)}
+.sec-dark .btn-ghost{border-color:var(--line-dark);color:var(--cream)}
+.sec-dark .btn-ghost:hover{border-color:#A9C06B;color:#A9C06B}
+
+.scrollhint{margin-top:40px;color:var(--grey);font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.js .scrollhint{animation:blink 2.6s infinite}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.js .scrollhint{animation:none}}
+
+/* ---------- voice picker (re-skinned Biorg) ---------- */
+.voicepick{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-top:24px;padding:11px 15px;border-radius:100px;border:1px solid var(--line);
+  background:var(--white);max-width:100%}
+.voicepick label{font-size:11px;color:var(--grey);letter-spacing:.14em;white-space:nowrap;
+  text-transform:uppercase;font-weight:600}
+.voicepick select{font-family:var(--sans);font-weight:500;background:var(--cream);color:var(--ink);
+  border:1px solid var(--line);border-radius:100px;padding:8px 12px;font-size:13px;
+  min-width:150px;max-width:210px;flex:0 1 auto}
+.voicepick .say{margin:0}
+
+/* ---------- say button (circular) ---------- */
+.say{display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;min-width:36px;border-radius:50%;border:1px solid var(--line);
+  background:var(--white);color:var(--olive);cursor:pointer;transition:.18s;font-size:12px;flex-shrink:0}
+.say:hover{border-color:var(--olive);background:var(--olive);color:var(--white)}
+.say.playing{background:var(--olive);color:var(--white);border-color:var(--olive);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(88,107,46,.35)}50%{box-shadow:0 0 0 7px rgba(88,107,46,0)}}
+.sec-dark .say{background:transparent;border-color:var(--line-dark);color:#A9C06B}
+.sec-dark .say:hover{background:#A9C06B;color:var(--ink);border-color:#A9C06B}
+@media (prefers-reduced-motion:reduce){.say.playing{animation:none}}
+
+/* ---------- ORBS over green hills ---------- */
+.hills{position:relative;overflow:hidden;background:var(--ink)}
+.hills .hillsvg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hills .wrap{padding-top:96px;padding-bottom:110px}
+.orbgrid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.orbgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.orb{background:rgba(241,238,233,.10);border:1px solid rgba(241,238,233,.24);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-radius:22px;padding:28px 24px;color:var(--cream);position:relative;overflow:hidden}
+.orb::before{content:"";position:absolute;top:-40%;left:-20%;width:80%;height:80%;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);pointer-events:none}
+.orb .onum{font-size:12px;letter-spacing:.2em;color:#C7D6A0;font-weight:600}
+.orb h3{font-size:clamp(19px,5vw,23px);font-weight:700;margin:14px 0 8px;letter-spacing:-.01em;line-height:1.1}
+.orb p{margin:0;color:#D8D4CA;font-size:14.5px;line-height:1.5}
+.js .orb{animation:float 7s ease-in-out infinite}
+.js .orb:nth-child(2){animation-delay:-2.3s}
+.js .orb:nth-child(3){animation-delay:-4.6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.js .orb{animation:none}}
+
+/* ---------- KEY INGREDIENTS vocab lists ---------- */
+.kv-group{margin-top:44px}
+.kv-group:first-of-type{margin-top:28px}
+.kv-gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.kv-gh .kv-idx{font-weight:800;font-size:15px;color:var(--olive)}
+.kv-gh h3{font-size:clamp(20px,5vw,26px);font-weight:600;letter-spacing:-.02em}
+.kv-gh .kv-sub{font-size:12px;color:var(--grey);letter-spacing:.02em}
+.kv-list{margin-top:8px;border-top:1px solid var(--line)}
+.kv{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.kv .say{order:0}
+.kv .kv-term{font-weight:500;font-size:clamp(16px,4.4vw,19px);color:var(--ink);flex:1 1 auto;min-width:0}
+.kv .kv-term .art{font-weight:700}
+.kv .kv-term .art.m{color:var(--der)}
+.kv .kv-term .art.f{color:var(--die)}
+.kv .kv-term .art.n{color:var(--das)}
+.kv .kv-ru{color:var(--grey);font-size:14px;text-align:right;flex:0 0 auto;max-width:44%}
+@media(max-width:460px){.kv{flex-wrap:wrap}.kv .kv-ru{max-width:none;width:100%;text-align:left;
+  order:3;padding-left:50px;margin-top:-2px}}
+
+/* gender legend */
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--grey)}
+.legend b{font-weight:700}
+.legend .m{color:var(--der)}.legend .f{color:var(--die)}.legend .n{color:var(--das)}
+.legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.legend .dot.m{background:var(--der)}.legend .dot.f{background:var(--die)}.legend .dot.n{background:var(--das)}
+
+/* ---------- FEATURED word cards ---------- */
+.fgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:26px}
+@media(min-width:680px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.fcard{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px}
+.fcard .ftag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--olive)}
+.fcard .fde{font-weight:700;font-size:clamp(22px,6vw,30px);letter-spacing:-.02em;margin:12px 0 2px;
+  color:var(--ink);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fcard .fru{color:var(--grey);font-size:14px;margin:0 0 12px}
+.fcard .fnote{color:#5c5a52;font-size:14.5px;line-height:1.5;margin:0;border-top:1px solid var(--line);padding-top:12px}
+.fcard .fnote b{color:var(--ink);font-weight:700}
+
+/* ---------- EXAM PHRASE testimonial cards ---------- */
+.tgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:26px}
+@media(min-width:680px){.tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tcard{background:rgba(241,238,233,.06);border:1px solid var(--line-dark);border-radius:18px;padding:24px}
+.tcard .quo{font-size:34px;line-height:.6;color:#A9C06B;font-weight:800;font-family:Georgia,serif}
+.tcard .tde{font-weight:500;font-size:clamp(17px,4.8vw,21px);letter-spacing:-.01em;color:var(--cream);
+  margin:8px 0 10px;line-height:1.35}
+.tcard .tfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tcard .tru{color:#B8B4AA;font-size:13.5px;flex:1 1 auto;min-width:0}
+
+/* ---------- FLASHCARDS ---------- */
+.flashwrap{max-width:520px;margin:28px auto 0}
+.flashcard{perspective:1400px;cursor:pointer;height:230px}
+.flashinner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d}
+.flashcard.flipped .flashinner{transform:rotateY(180deg)}
+.flashface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:22px;border:1px solid var(--line);padding:26px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.flashface.front{background:var(--white)}
+.flashface.back{background:var(--olive);color:var(--cream);transform:rotateY(180deg);border-color:var(--olive)}
+.flashface .ftag2{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.flashface.front .ftag2{color:var(--olive)}
+.flashface.back .ftag2{color:#DCE7BE}
+.flashface .fword{font-weight:700;font-size:clamp(26px,8vw,40px);letter-spacing:-.02em;line-height:1.05}
+.flashface.front .fword{color:var(--ink)}
+.flashhint{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+@media (prefers-reduced-motion:reduce){.flashinner{transition:none}}
+.flashnav{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:20px}
+.navbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--white);
+  color:var(--ink);font-size:18px;cursor:pointer;transition:.18s;display:inline-flex;
+  align-items:center;justify-content:center}
+.navbtn:hover{border-color:var(--olive);color:var(--olive)}
+.navbtn:active{transform:translateY(1px)}
+.flashcount{font-size:14px;color:var(--grey);font-weight:600;min-width:56px;text-align:center;letter-spacing:.04em}
+.flashsay{margin-top:16px;display:flex;justify-content:center}
+
+/* ---------- QUIZ ---------- */
+.quizpanel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px 24px;margin-top:24px}
+.q{border-bottom:1px solid var(--line);padding:20px 0}
+.q:first-child{padding-top:4px}
+.q:last-child{border-bottom:0;padding-bottom:4px}
+.q .qq{font-weight:700;font-size:clamp(16px,4.6vw,19px);margin-bottom:14px;color:var(--ink);letter-spacing:-.01em}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--cream);color:var(--ink);
+  padding:13px 16px;border-radius:12px;cursor:pointer;font-family:var(--sans);font-size:15px;transition:.15s}
+.opt:hover{border-color:var(--ink)}
+.opt.correct{background:rgba(88,107,46,.10);border-color:var(--good);color:var(--olive-deep);font-weight:600}
+.opt.wrong{background:rgba(166,84,60,.08);border-color:var(--bad);color:var(--bad);font-weight:600}
+.opt:disabled{cursor:default}
+.score{margin-top:22px;font-weight:700;font-size:19px;color:var(--ink);min-height:28px;letter-spacing:-.01em}
+.score b{color:var(--olive)}
+
+/* ---------- CLOSING pills ---------- */
+.pilllinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:100px;
+  border:1px solid var(--line-dark);background:transparent;color:var(--cream);text-decoration:none;
+  font-weight:600;font-size:14.5px;transition:.2s}
+.pill:hover{border-color:#A9C06B;color:#A9C06B}
+.pill.hub{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.pill.hub:hover{background:#A9C06B;border-color:#A9C06B;color:var(--ink)}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:#B8B4AA;padding:44px 22px;text-align:left;position:relative;z-index:3}
+footer .wrap{padding:0 0}
+footer .flogo{width:38px;height:38px;color:var(--cream);margin:0 0 14px}
+footer p{margin:0 0 6px;font-size:13px}
+footer a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--line-dark)}
+footer a:hover{border-color:#A9C06B;color:#A9C06B}
+
+/* toast */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;
+  background:var(--ink);border:1px solid var(--ink);color:var(--cream);padding:12px 18px;border-radius:100px;
+  font-size:13px;z-index:200;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* grid overflow guard */
+.orbgrid>*,.fgrid>*,.tgrid>*{min-width:0}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Логотип: птица и звёзды">
+    <g fill="currentColor">
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(64,54) scale(.5)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(134,50) scale(.62)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(160,62) scale(.34)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 116 Q54 78 16 74"/><path d="M99 122 Q56 92 26 92"/>
+      <path d="M97 128 Q58 106 38 110"/><path d="M95 134 Q62 120 50 126"/>
+      <path d="M100 116 Q146 78 184 74"/><path d="M101 122 Q144 92 174 92"/>
+      <path d="M103 128 Q142 106 162 110"/><path d="M105 134 Q138 120 150 126"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M100 104c-5 0-9 4-9 10 0 5 4 9 9 9s9-4 9-9c0-6-4-10-9-10z"/>
+      <path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/>
+      <path d="M100 150c-4 8-9 12-15 14 5 1 10-1 15-5 5 4 10 6 15 5-6-2-11-6-15-14z"/>
+    </g>
+  </svg>
+
+  <p class="label reveal" style="margin-top:26px">04 · HOBBYS · ХОББИ</p>
+  <h1 class="reveal d1">Хобби <span class="ol">и</span> <b>свободное</b> <span class="ol">время</span></h1>
+  <div class="sub reveal d1">Hobbys &amp; Freizeit — лексика для жизни и экзамена</div>
+  <p class="pitch reveal d2"><b>Всё, чем занят день после работы.</b> Повседневные слова и готовые фразы, чтобы спокойно рассказать о своих увлечениях — на уровне A2–B1. Существительные с артиклями, глаголы в естественной форме, каждое слово можно послушать.</p>
+
+  <div class="cta reveal d3">
+    <button class="btn btn-fill" onclick="document.getElementById('vocab').scrollIntoView()">Учить слова →</button>
+    <button class="btn btn-ghost" id="heroPlay">Слушать вступление</button>
+  </div>
+
+  <div class="voicepick reveal d4">
+    <label for="voiceSel">Голос</label>
+    <select id="voiceSel"><option value="">Системный голос</option></select>
+    <button id="voiceTest" class="say" aria-label="Проверить голос">▶</button>
+  </div>
+
+  <div class="scrollhint reveal d4">листай вниз ↓</div>
+</header>
+
+<!-- ===================== ORBS over green hills ===================== -->
+<section class="hills">
+  <svg class="hillsvg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1a1c14"/><stop offset="1" stop-color="#0E0E0C"/>
+      </linearGradient>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#586B2E"/><stop offset="1" stop-color="#3F4E22"/>
+      </linearGradient>
+      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#465624"/><stop offset="1" stop-color="#2c3717"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="600" fill="url(#sky)"/>
+    <path id="hillB" d="M0 380 C 280 300 520 430 760 380 C 1000 330 1220 420 1440 360 L1440 600 L0 600 Z" fill="url(#h2)" opacity=".8"/>
+    <path id="hillA" d="M0 470 C 300 400 560 520 820 460 C 1080 400 1280 500 1440 450 L1440 600 L0 600 Z" fill="url(#h1)"/>
+  </svg>
+  <div class="wrap">
+    <p class="label reveal" style="color:#C7D6A0">Три причины остаться</p>
+    <div class="orbgrid" style="margin-top:22px">
+      <div class="orb reveal d1">
+        <div class="onum">01</div>
+        <h3>Повседневное</h3>
+        <p>Слова, которые правда звучат в жизни: спорт, музыка, книги, встречи с друзьями, прогулки на выходных.</p>
+      </div>
+      <div class="orb reveal d2">
+        <div class="onum">02</div>
+        <h3>Экзамен: расскажи о хобби</h3>
+        <p>Готовые фразы для устной части A2–B1. «In meiner Freizeit…», «Mein Hobby ist…» — берёшь и говоришь.</p>
+      </div>
+      <div class="orb reveal d3">
+        <div class="onum">03</div>
+        <h3>С озвучкой</h3>
+        <p>У каждого слова и фразы кнопка ▶. Слушаешь немецкое произношение и повторяешь вслух.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CORE VOCAB — Key Ingredients ===================== -->
+<section class="sec-cream" id="vocab">
+  <div class="wrap">
+    <div class="seclabel reveal"><span class="label">Ключевая лексика · Wortschatz</span></div>
+    <h2 class="head reveal">Слова, из которых <b>складывается</b> <span class="em">досуг</span></h2>
+    <p class="lead reveal d1">Существительные даны с артиклем — цвет подсказывает род. Глаголы стоят в начальной форме, без артикля. Нажми ▶ у любого слова, чтобы услышать произношение.</p>
+
+    <div class="legend reveal d1">
+      <span><span class="dot m"></span><b class="m">der</b> — мужской</span>
+      <span><span class="dot f"></span><b class="f">die</b> — женский</span>
+      <span><span class="dot n"></span><b class="n">das</b> — средний</span>
+    </div>
+
+    <!-- group 1: nouns -->
+    <div class="kv-group reveal d1">
+      <div class="kv-gh"><span class="kv-idx">01</span><h3>Основное</h3><span class="kv-sub">существительные</span></div>
+      <div class="kv-list">
+        <div class="kv"><button class="say" data-say="das Hobby" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term"><span class="art n">das</span> Hobby</span><span class="kv-ru">хобби</span></div>
+        <div class="kv"><button class="say" data-say="die Freizeit" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term"><span class="art f">die</span> Freizeit</span><span class="kv-ru">свободное время</span></div>
+        <div class="kv"><button class="say" data-say="der Verein" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term"><span class="art m">der</span> Verein</span><span class="kv-ru">клуб / секция</span></div>
+        <div class="kv"><button class="say" data-say="das Fitnessstudio" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term"><span class="art n">das</span> Fitnessstudio</span><span class="kv-ru">спортзал</span></div>
+        <div class="kv"><button class="say" data-say="das Konzert" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term"><span class="art n">das</span> Konzert</span><span class="kv-ru">концерт</span></div>
+        <div class="kv"><button class="say" data-say="die Ausstellung" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term"><span class="art f">die</span> Ausstellung</span><span class="kv-ru">выставка</span></div>
+      </div>
+    </div>
+
+    <!-- group 2: sport verbs -->
+    <div class="kv-group reveal d1">
+      <div class="kv-gh"><span class="kv-idx">02</span><h3>Спорт и активности</h3><span class="kv-sub">глаголы</span></div>
+      <div class="kv-list">
+        <div class="kv"><button class="say" data-say="Sport treiben" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">Sport treiben</span><span class="kv-ru">заниматься спортом</span></div>
+        <div class="kv"><button class="say" data-say="joggen, laufen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">joggen / laufen</span><span class="kv-ru">бегать</span></div>
+        <div class="kv"><button class="say" data-say="schwimmen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">schwimmen</span><span class="kv-ru">плавать</span></div>
+        <div class="kv"><button class="say" data-say="Rad fahren" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">Rad fahren</span><span class="kv-ru">кататься на велосипеде</span></div>
+        <div class="kv"><button class="say" data-say="Fußball spielen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">Fußball spielen</span><span class="kv-ru">играть в футбол</span></div>
+        <div class="kv"><button class="say" data-say="Tennis spielen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">Tennis spielen</span><span class="kv-ru">играть в теннис</span></div>
+        <div class="kv"><button class="say" data-say="tanzen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">tanzen</span><span class="kv-ru">танцевать</span></div>
+        <div class="kv"><button class="say" data-say="wandern" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">wandern</span><span class="kv-ru">ходить в походы</span></div>
+        <div class="kv"><button class="say" data-say="campen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">campen</span><span class="kv-ru">ходить в поход с палаткой</span></div>
+        <div class="kv"><button class="say" data-say="Yoga machen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">Yoga machen</span><span class="kv-ru">заниматься йогой</span></div>
+      </div>
+    </div>
+
+    <!-- group 3: creative & home verbs -->
+    <div class="kv-group reveal d1">
+      <div class="kv-gh"><span class="kv-idx">03</span><h3>Творчество и дом</h3><span class="kv-sub">глаголы</span></div>
+      <div class="kv-list">
+        <div class="kv"><button class="say" data-say="lesen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">lesen</span><span class="kv-ru">читать</span></div>
+        <div class="kv"><button class="say" data-say="malen, zeichnen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">malen / zeichnen</span><span class="kv-ru">рисовать</span></div>
+        <div class="kv"><button class="say" data-say="fotografieren" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">fotografieren</span><span class="kv-ru">фотографировать</span></div>
+        <div class="kv"><button class="say" data-say="kochen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">kochen</span><span class="kv-ru">готовить</span></div>
+        <div class="kv"><button class="say" data-say="backen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">backen</span><span class="kv-ru">печь</span></div>
+        <div class="kv"><button class="say" data-say="singen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">singen</span><span class="kv-ru">петь</span></div>
+        <div class="kv"><button class="say" data-say="Gitarre spielen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">Gitarre spielen</span><span class="kv-ru">играть на гитаре</span></div>
+        <div class="kv"><button class="say" data-say="Klavier spielen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">Klavier spielen</span><span class="kv-ru">играть на пианино</span></div>
+        <div class="kv"><button class="say" data-say="stricken" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">stricken</span><span class="kv-ru">вязать</span></div>
+        <div class="kv"><button class="say" data-say="nähen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">nähen</span><span class="kv-ru">шить</span></div>
+        <div class="kv"><button class="say" data-say="gärtnern" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">gärtnern</span><span class="kv-ru">заниматься садоводством</span></div>
+        <div class="kv"><button class="say" data-say="sammeln" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">sammeln</span><span class="kv-ru">коллекционировать</span></div>
+        <div class="kv"><button class="say" data-say="schreiben" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">schreiben</span><span class="kv-ru">писать</span></div>
+      </div>
+    </div>
+
+    <!-- group 4: leisure & people verbs -->
+    <div class="kv-group reveal d1">
+      <div class="kv-gh"><span class="kv-idx">04</span><h3>Отдых и люди</h3><span class="kv-sub">глаголы и выражения</span></div>
+      <div class="kv-list">
+        <div class="kv"><button class="say" data-say="Musik hören" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">Musik hören</span><span class="kv-ru">слушать музыку</span></div>
+        <div class="kv"><button class="say" data-say="fernsehen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">fernsehen</span><span class="kv-ru">смотреть телевизор</span></div>
+        <div class="kv"><button class="say" data-say="Filme schauen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">Filme schauen</span><span class="kv-ru">смотреть фильмы</span></div>
+        <div class="kv"><button class="say" data-say="Videospiele spielen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">Videospiele spielen</span><span class="kv-ru">играть в видеоигры</span></div>
+        <div class="kv"><button class="say" data-say="reisen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">reisen</span><span class="kv-ru">путешествовать</span></div>
+        <div class="kv"><button class="say" data-say="ins Kino gehen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">ins Kino gehen</span><span class="kv-ru">ходить в кино</span></div>
+        <div class="kv"><button class="say" data-say="spazieren gehen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">spazieren gehen</span><span class="kv-ru">гулять</span></div>
+        <div class="kv"><button class="say" data-say="sich mit Freunden treffen" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">sich mit Freunden treffen</span><span class="kv-ru">встречаться с друзьями</span></div>
+        <div class="kv"><button class="say" data-say="meditieren" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="kv-term">meditieren</span><span class="kv-ru">медитировать</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<!-- ===================== FEATURED word cards ===================== -->
+<section class="sec-cream">
+  <div class="wrap">
+    <div class="seclabel reveal"><span class="label">Крупным планом · Featured</span></div>
+    <h2 class="head reveal">Четыре слова, где <b>легко</b> ошибиться</h2>
+    <p class="lead reveal d1">Мелочи, которые отличают уверенную речь от заученной. Запомни их один раз — и не будешь спотыкаться.</p>
+
+    <div class="fgrid">
+      <div class="fcard reveal d1">
+        <div class="ftag">пишется раздельно</div>
+        <div class="fde">Rad fahren <button class="say" data-say="Rad fahren" data-lang="de-DE" aria-label="Прослушать">▶</button></div>
+        <p class="fru">кататься на велосипеде</p>
+        <p class="fnote">Это <b>два слова</b>, а не одно: <b>Rad</b> (велосипед) и <b>fahren</b> (ехать). «Ich fahre gern Rad» — велосипед уходит в конец.</p>
+      </div>
+      <div class="fcard reveal d2">
+        <div class="ftag">устойчивое выражение</div>
+        <div class="fde">Sport treiben <button class="say" data-say="Sport treiben" data-lang="de-DE" aria-label="Прослушать">▶</button></div>
+        <p class="fru">заниматься спортом</p>
+        <p class="fnote">Немцы говорят именно <b>treiben</b>, а не «machen». Фиксированная связка: «Ich treibe dreimal pro Woche Sport».</p>
+      </div>
+      <div class="fcard reveal d1">
+        <div class="ftag">возвратный глагол</div>
+        <div class="fde">sich treffen <button class="say" data-say="sich treffen" data-lang="de-DE" aria-label="Прослушать">▶</button></div>
+        <p class="fru">встречаться</p>
+        <p class="fnote">Не забывай <b>sich</b>: «Ich <b>treffe mich</b> mit Freunden». Без возвратной частицы фраза звучит неполно.</p>
+      </div>
+      <div class="fcard reveal d2">
+        <div class="ftag">без артикля</div>
+        <div class="fde">spielen <button class="say" data-say="Fußball spielen" data-lang="de-DE" aria-label="Прослушать">▶</button></div>
+        <p class="fru">играть (в спорт)</p>
+        <p class="fnote">С видами спорта — <b>без артикля</b>: «Fußball spielen», «Tennis spielen». А вот на инструментах — с артиклем: «<b>Gitarre</b> spielen».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXAM PHRASES — testimonial cards (dark) ===================== -->
+<section class="sec-dark">
+  <div class="wrap">
+    <div class="seclabel reveal"><span class="label">Фразы для экзамена · A2–B1</span></div>
+    <h2 class="head reveal">Скажи о хобби <span class="ol">одной</span> <b>готовой фразой</b></h2>
+    <p class="lead reveal d1">Эти конструкции ждут от тебя на устной части. Выучи их как шаблон — и просто подставляй своё увлечение. Каждую можно послушать.</p>
+
+    <div class="tgrid">
+      <div class="tcard reveal d1">
+        <div class="quo">“</div>
+        <div class="tde">In meiner Freizeit lese ich gern.</div>
+        <div class="tfoot"><span class="tru">В свободное время я люблю читать.</span><button class="say" data-say="In meiner Freizeit lese ich gern." data-lang="de-DE" aria-label="Прослушать">▶</button></div>
+      </div>
+      <div class="tcard reveal d2">
+        <div class="quo">“</div>
+        <div class="tde">Mein Hobby ist Fußball.</div>
+        <div class="tfoot"><span class="tru">Моё хобби — футбол.</span><button class="say" data-say="Mein Hobby ist Fußball." data-lang="de-DE" aria-label="Прослушать">▶</button></div>
+      </div>
+      <div class="tcard reveal d1">
+        <div class="quo">“</div>
+        <div class="tde">Ich interessiere mich für Musik.</div>
+        <div class="tfoot"><span class="tru">Я интересуюсь музыкой.</span><button class="say" data-say="Ich interessiere mich für Musik." data-lang="de-DE" aria-label="Прослушать">▶</button></div>
+      </div>
+      <div class="tcard reveal d2">
+        <div class="quo">“</div>
+        <div class="tde">Ich treffe mich oft mit Freunden.</div>
+        <div class="tfoot"><span class="tru">Я часто встречаюсь с друзьями.</span><button class="say" data-say="Ich treffe mich oft mit Freunden." data-lang="de-DE" aria-label="Прослушать">▶</button></div>
+      </div>
+      <div class="tcard reveal d1">
+        <div class="quo">“</div>
+        <div class="tde">Am Wochenende gehe ich schwimmen.</div>
+        <div class="tfoot"><span class="tru">На выходных я хожу плавать.</span><button class="say" data-say="Am Wochenende gehe ich schwimmen." data-lang="de-DE" aria-label="Прослушать">▶</button></div>
+      </div>
+      <div class="tcard reveal d2">
+        <div class="quo">“</div>
+        <div class="tde">Was machst du in deiner Freizeit?</div>
+        <div class="tfoot"><span class="tru">Что ты делаешь в свободное время?</span><button class="say" data-say="Was machst du in deiner Freizeit?" data-lang="de-DE" aria-label="Прослушать">▶</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FLASHCARDS ===================== -->
+<section class="sec-cream">
+  <div class="wrap">
+    <div class="seclabel reveal"><span class="label">Флешкарты · тренировка</span></div>
+    <h2 class="head reveal">Проверь память <b>на слово</b></h2>
+    <p class="lead reveal d1">Прочитай немецкий глагол, вспомни перевод — и переверни карточку, нажав на неё. Стрелками листай дальше.</p>
+
+    <div class="flashwrap reveal d1">
+      <div class="flashcard" id="flashcard">
+        <div class="flashinner">
+          <div class="flashface front">
+            <div class="ftag2">Deutsch</div>
+            <div class="fword" id="flashFront">—</div>
+            <div class="flashhint">нажми, чтобы перевернуть</div>
+          </div>
+          <div class="flashface back">
+            <div class="ftag2">Перевод</div>
+            <div class="fword" id="flashBack">—</div>
+            <div class="flashhint">нажми ещё раз</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashsay">
+        <button class="say" id="flashSay" data-say="" data-lang="de-DE" aria-label="Прослушать слово">▶</button>
+      </div>
+      <div class="flashnav">
+        <button class="navbtn" id="flashPrev" aria-label="Предыдущая карточка">‹</button>
+        <span class="flashcount" id="flashCount">1 / 10</span>
+        <button class="navbtn" id="flashNext" aria-label="Следующая карточка">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="sec-cream">
+  <div class="wrap">
+    <div class="seclabel reveal"><span class="label">Мини-квиз · 8 вопросов</span></div>
+    <h2 class="head reveal">Закрепим <span class="em">спокойно</span></h2>
+    <p class="lead reveal d1">Восемь коротких вопросов по теме. Правильный ответ подсветится оливковым, ошибка — терракотовым.</p>
+    <div class="quizpanel reveal d1"><div class="quiz" id="quiz"></div></div>
+    <div class="score" id="score"></div>
+  </div>
+</section>
+
+<!-- ===================== CLOSING (dark) ===================== -->
+<section class="sec-dark">
+  <div class="wrap">
+    <p class="label reveal">Дальше по темам</p>
+    <h2 class="head reveal">Свободное время <b>освоено</b>. <br><span class="em">Идём</span> <span class="ol">дальше</span></h2>
+    <p class="lead reveal d1">Собери словарь по частям. Следующие темы — рядом; грамматика — в общем разделе.</p>
+    <div class="pilllinks reveal d1">
+      <a class="pill" href="../koerper/">Тело →</a>
+      <a class="pill" href="../geld/">Деньги →</a>
+      <a class="pill" href="../aussehen/">Внешность →</a>
+      <a class="pill" href="../zuhause/">Дом →</a>
+      <a class="pill hub" href="../../index.html">Грамматика — весь хаб →</a>
+    </div>
+    <div class="cta reveal d2">
+      <button class="btn btn-fill" id="outroPlay">Слушать итог</button>
+      <button class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ В начало</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <svg class="flogo" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="currentColor"><g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g></g>
+      <g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round">
+        <path d="M100 116 Q54 78 16 74"/><path d="M99 122 Q56 92 26 92"/><path d="M97 128 Q58 106 38 110"/>
+        <path d="M100 116 Q146 78 184 74"/><path d="M101 122 Q144 92 174 92"/><path d="M103 128 Q142 106 162 110"/>
+      </g>
+      <g fill="currentColor"><path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/></g>
+    </svg>
+    <p>Хобби · немецкая лексика · Hobbys &amp; Freizeit · A2–B1</p>
+    <p style="margin-top:8px;opacity:.75">Озвучка работает через голосовой движок браузера (Web Speech API). Лучше всего в Chrome, Edge или Safari.</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ================= progress bar ================= */
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';},{passive:true});
+
+/* ================= reveal observer + safety timeout ================= */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
+document.querySelectorAll('.reveal,.head,.rule').forEach(el=>io.observe(el));
+setTimeout(()=>{document.querySelectorAll('.reveal,.head,.rule').forEach(el=>el.classList.add('in'));},3500); // safety
+
+/* ================= green hills parallax ================= */
+(function(){
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced)return;
+  const hillA=document.getElementById('hillA'),hillB=document.getElementById('hillB');
+  const sec=document.querySelector('.hills');
+  if(!hillA||!sec)return;
+  let ticking=false;
+  function upd(){
+    const r=sec.getBoundingClientRect();
+    const prog=(window.innerHeight-r.top)/(window.innerHeight+r.height);
+    const p=Math.max(-1,Math.min(2,prog));
+    hillA.style.transform='translateY('+(p*26)+'px)';
+    if(hillB)hillB.style.transform='translateY('+(p*46)+'px)';
+    ticking=false;
+  }
+  addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(upd);ticking=true;}},{passive:true});
+  upd();
+})();
+
+/* ================= TTS ================= */
+let VOICES=[];
+function loadVoices(){VOICES=speechSynthesis.getVoices();}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(lang){const base=lang.split('-')[0];
+return VOICES.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||VOICES.find(v=>v.lang.toLowerCase().startsWith(base))||null;}
+let curBtn=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function speak(text,lang,btn){
+  if(!('speechSynthesis' in window)){toast('Браузер не поддерживает озвучку 🙈');return;}
+  speechSynthesis.cancel();
+  if(curBtn){curBtn.classList.remove('playing');if(curBtn===btn){curBtn=null;return;}}
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang.startsWith('de')?.86:.98;u.pitch=1;
+  let v=null;
+  if(lang.startsWith('de')){
+    var selEl=document.getElementById('voiceSel');
+    var chosen=selEl&&selEl.value;
+    v=VOICES.find(x=>x.name===chosen)||pickVoice(lang);
+  }else{
+    v=pickVoice(lang);
+  }
+  if(v)u.voice=v;
+  if(btn){btn.classList.add('playing');curBtn=btn;
+    u.onend=u.onerror=()=>{btn.classList.remove('playing');if(curBtn===btn)curBtn=null;};}
+  speechSynthesis.speak(u);
+  if(lang.startsWith('de')&&!pickVoice('de-DE')&&!pickVoice('de')){toast('Нет немецкого голоса в системе — читаю доступным 🗣️');}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;
+if(b.id==='voiceTest')return;
+if(!b.dataset.say)return;speak(b.dataset.say,b.dataset.lang||'de-DE',b);});
+
+/* ================= voice picker ================= */
+function populateVoices(){var voices=speechSynthesis.getVoices();var de=voices.filter(v=>v.lang.toLowerCase().startsWith('de'));var sel=document.getElementById('voiceSel');if(!sel)return;sel.innerHTML='';if(!de.length){var o=document.createElement('option');o.textContent='Системный голос';o.value='';sel.appendChild(o);return;}de.forEach(function(v){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')';sel.appendChild(o);});var saved=localStorage.getItem('deVoice');if(saved&&de.some(v=>v.name===saved))sel.value=saved;}
+if('speechSynthesis' in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices;}
+var _vs=document.getElementById('voiceSel'); if(_vs) _vs.addEventListener('change',function(){localStorage.setItem('deVoice',_vs.value);});
+var _vt=document.getElementById('voiceTest'); if(_vt) _vt.addEventListener('click',function(){speak('Guten Tag, so klingt diese Stimme.','de-DE',_vt);});
+
+/* hero / outro RU voiceovers */
+const introText="Тема: хобби и свободное время. Ди Фрайцайт — свободное время. Дас Хобби — хобби. Немцы говорят: ин майнер Фрайцайт лезе ищ герн — в свободное время я люблю читать. Майн Хобби ист Фусбаль — моё хобби футбол. Здесь ты найдёшь повседневные слова и готовые фразы для экзамена A2 и B1, с озвучкой.";
+const outroText="Итог. Ты выучил лексику по теме хобби и свободное время. Существительные с артиклями: дас Хобби, ди Фрайцайт, дер Ферайн. Глаголы: швиммен, вандерн, лезен, коххен. И готовые фразы для экзамена: ин майнер Фрайцайт, майн Хобби ист, ищ интерессире мищ фюр. Идём дальше по темам.";
+var _hp=document.getElementById('heroPlay'); if(_hp) _hp.onclick=function(){speak(introText,'ru-RU',null);toast('▶ Вступление · Хобби');};
+var _op=document.getElementById('outroPlay'); if(_op) _op.onclick=function(){speak(outroText,'ru-RU',null);toast('▶ Итог');};
+
+/* ================= flashcards ================= */
+const CARDS=[
+ {de:'joggen',ru:'бегать'},
+ {de:'schwimmen',ru:'плавать'},
+ {de:'tanzen',ru:'танцевать'},
+ {de:'wandern',ru:'ходить в походы'},
+ {de:'lesen',ru:'читать'},
+ {de:'malen',ru:'рисовать'},
+ {de:'kochen',ru:'готовить'},
+ {de:'singen',ru:'петь'},
+ {de:'reisen',ru:'путешествовать'},
+ {de:'fotografieren',ru:'фотографировать'}
+];
+let ci=0;
+const fcEl=document.getElementById('flashcard');
+const fFront=document.getElementById('flashFront'),fBack=document.getElementById('flashBack');
+const fCount=document.getElementById('flashCount'),fSay=document.getElementById('flashSay');
+function renderCard(){
+  const c=CARDS[ci];
+  fcEl.classList.remove('flipped');
+  fFront.textContent=c.de;fBack.textContent=c.ru;
+  fCount.textContent=(ci+1)+' / '+CARDS.length;
+  fSay.dataset.say=c.de;
+}
+fcEl.addEventListener('click',()=>fcEl.classList.toggle('flipped'));
+document.getElementById('flashPrev').addEventListener('click',()=>{ci=(ci-1+CARDS.length)%CARDS.length;renderCard();});
+document.getElementById('flashNext').addEventListener('click',()=>{ci=(ci+1)%CARDS.length;renderCard();});
+fSay.addEventListener('click',e=>e.stopPropagation());
+renderCard();
+
+/* ================= quiz ================= */
+const QS=[
+ {q:'Как по-немецки «свободное время»?',o:['die Freizeit','das Konzert','der Verein'],a:0},
+ {q:'Какой артикль у слова Hobby?',o:['der','die','das'],a:2},
+ {q:'«Заниматься спортом» — какое устойчивое выражение?',o:['Sport machen','Sport treiben','Sport spielen'],a:1},
+ {q:'Как правильно записать «кататься на велосипеде»?',o:['Radfahren одним словом','Rad fahren раздельно','das Rad fahren'],a:1},
+ {q:'Глагол «встречаться» возвратный: Ich ___ mich mit Freunden.',o:['treffe','triffst','trefft'],a:0},
+ {q:'«Моё хобби — футбол»: Mein Hobby ist ___.',o:['Fußball','der Fußball','einen Fußball'],a:0},
+ {q:'«Интересуюсь музыкой»: Ich interessiere mich ___ Musik.',o:['für','auf','an'],a:0},
+ {q:'Какой глагол значит «ходить в походы»?',o:['wandern','campen','reisen'],a:0}
+];
+let done=0,right=0;
+const quiz=document.getElementById('quiz'),scoreEl=document.getElementById('score');
+QS.forEach((item,i)=>{const d=document.createElement('div');d.className='q';
+let opts='';item.o.forEach((o,j)=>{opts+='<button class="opt" data-i="'+i+'" data-j="'+j+'">'+o+'</button>';});
+d.innerHTML='<div class="qq">'+(i+1)+'. '+item.q+'</div><div class="opts">'+opts+'</div>';quiz.appendChild(d);});
+quiz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+const i=+b.dataset.i,j=+b.dataset.j;const parent=b.parentElement;
+if(parent.dataset.done)return;parent.dataset.done='1';
+const correct=QS[i].a;done++;
+parent.querySelectorAll('.opt').forEach(o=>{o.disabled=true;
+if(+o.dataset.j===correct)o.classList.add('correct');});
+if(j===correct){right++;}else{b.classList.add('wrong');}
+if(done===QS.length){const pct=Math.round(right/QS.length*100);
+let verdict=pct===100?'Безупречно. Тема закрыта.':pct>=70?'Крепко. Основа на месте.':pct>=40?'Неплохо. Ещё раз пройди список слов.':'Спокойно. Пролистай вверх и вернись.';
+scoreEl.innerHTML='Результат: <b>'+right+' / '+QS.length+'</b> · '+verdict;
+scoreEl.scrollIntoView({behavior:'smooth',block:'center'});}
+else{scoreEl.innerHTML='Отвечено: <b>'+done+' / '+QS.length+'</b>';}});
+</script>
+</body>
+</html>

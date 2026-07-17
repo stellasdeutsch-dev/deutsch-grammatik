@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Тело — немецкая лексика · Der Körper</title>
+<meta name="description" content="Der Körper — тело по-немецки. Повседневная лексика и фразы для экзамена A2–B1: голова, лицо, конечности, органы, глаголы. С озвучкой, флешкартами и квизом.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F1EEE9; --ink:#0E0E0C;
+  --olive:#586B2E; --deep:#3F4E22;
+  --grey:#8B8A83; --white:#FFFFFF;
+  --line:rgba(14,14,12,.12); --line-d:rgba(241,238,233,.16);
+  --der:#6E7E8A; --die:#B0704E; --das:#586B2E;
+  --good:#586B2E; --bad:#B0704E;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:var(--sans); font-weight:400; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  font-size:16px; letter-spacing:0;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- scroll progress ---------- */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;z-index:120;background:var(--olive)}
+
+/* ---------- layout / sections ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:3}
+section{position:relative;padding:84px 0;overflow:hidden}
+.sec-light{background:var(--cream);color:var(--ink)}
+.sec-dark{background:var(--ink);color:var(--cream)}
+.sec-dark .lead,.sec-dark .ru,.sec-dark .muted{color:rgba(241,238,233,.62)}
+
+.label{font-family:var(--sans);font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  font-size:11px;color:var(--grey)}
+.sec-dark .label{color:rgba(241,238,233,.5)}
+h1,h2,h3{font-family:var(--sans);line-height:1.03;margin:0;letter-spacing:-.02em}
+.w3{font-weight:300}.w4{font-weight:400}.w8{font-weight:800}.w9{font-weight:900}
+h2.title{font-size:clamp(30px,7.5vw,58px);letter-spacing:-.035em;margin:.28em 0 .5em;
+  overflow-wrap:break-word;word-break:break-word;hyphens:auto}
+.lead{color:var(--grey);font-size:clamp(15px,4.2vw,18px);max-width:60ch;font-weight:400}
+.rule{height:1px;background:var(--line);border:0;margin:0;transform-origin:left center}
+.js .rule{transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rule.in{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.js .rule{transform:none!important}}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}
+.js .reveal.d3{transition-delay:.24s}.js .reveal.d4{transition-delay:.32s}
+.js .reveal.d5{transition-delay:.40s}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important}}
+
+/* ---------- nature backdrop ---------- */
+.nature{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.nature .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block}
+.orb-bg{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;
+  background:radial-gradient(circle at 30% 30%,rgba(88,107,46,.9),rgba(63,78,34,.2));
+  animation:floaty 16s ease-in-out infinite}
+.orb-bg.o1{width:260px;height:260px;left:-60px;top:-40px}
+.orb-bg.o2{width:200px;height:200px;right:-40px;top:30%;animation-delay:-6s}
+.orb-bg.o3{width:180px;height:180px;left:30%;bottom:-30px;animation-delay:-11s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+@media (prefers-reduced-motion:reduce){.orb-bg{animation:none}}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:96px 22px 64px;position:relative;overflow:hidden;max-width:1080px;margin:0 auto}
+.hero .heronature{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero .orb-bg{opacity:.32}
+.logo{width:56px;height:56px;position:relative;z-index:3}
+.hero .label{position:relative;z-index:3;margin-top:26px}
+.hero h1{position:relative;z-index:3;font-size:clamp(46px,13.5vw,124px);letter-spacing:-.05em;
+  margin-top:14px;line-height:.94;overflow-wrap:break-word;max-width:100%}
+.hero .kicker{position:relative;z-index:3;color:var(--grey);font-size:clamp(15px,4.3vw,20px);
+  margin-top:10px;font-weight:400;max-width:46ch}
+.hero .kicker b{color:var(--ink);font-weight:600}
+.cta{display:inline-flex;gap:12px;align-items:center;margin-top:32px;flex-wrap:wrap;position:relative;z-index:3}
+
+/* pill buttons */
+.pill{font-family:var(--sans);font-weight:600;letter-spacing:0;cursor:pointer;border:1px solid var(--ink);
+  padding:14px 24px;border-radius:999px;font-size:15px;text-decoration:none;display:inline-flex;
+  align-items:center;gap:10px;background:transparent;color:var(--ink);
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .12s ease}
+.pill .arw{transition:transform .2s ease}
+.pill:hover .arw{transform:translateX(4px)}
+.pill:active{transform:translateY(1px)}
+.pill-dark{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.pill-dark:hover{background:var(--olive);border-color:var(--olive)}
+.pill-ghost{background:transparent;border:1px solid var(--line)}
+.pill-ghost:hover{border-color:var(--olive);color:var(--olive)}
+.sec-dark .pill{border-color:var(--cream);color:var(--cream)}
+.sec-dark .pill-light{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.sec-dark .pill-light:hover{background:var(--olive);border-color:var(--olive);color:var(--cream)}
+.sec-dark .pill-ghost{border-color:var(--line-d);color:var(--cream)}
+.sec-dark .pill-ghost:hover{border-color:var(--olive);color:#B9CE7F}
+
+/* ---------- voice picker (Biorg reskin) ---------- */
+.voicepick{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:3;
+  margin-top:26px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:100%}
+.voicepick label{font-size:11px;color:var(--grey);letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;font-weight:600}
+.voicepick select{font-family:var(--sans);font-weight:500;background:var(--white);color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13px;
+  min-width:150px;max-width:230px;flex:0 1 auto}
+.voicepick .say{margin:0}
+
+/* ---------- TTS button ---------- */
+.say{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-width:34px;
+  border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--olive);cursor:pointer;
+  transition:.18s;font-size:12px;flex:0 0 auto}
+.say:hover{border-color:var(--olive);background:var(--olive);color:var(--white)}
+.say.playing{background:var(--olive);color:var(--white);border-color:var(--olive);animation:pulse 1s infinite}
+.sec-dark .say{background:transparent;border-color:var(--line-d);color:#B9CE7F}
+.sec-dark .say:hover,.sec-dark .say.playing{background:var(--olive);color:var(--cream);border-color:var(--olive)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(88,107,46,.4)}50%{box-shadow:0 0 0 7px rgba(88,107,46,0)}}
+@media (prefers-reduced-motion:reduce){.say.playing{animation:none}}
+
+/* ---------- frosted glass orbs ---------- */
+.orbrow{display:grid;gap:20px;position:relative;z-index:3;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.orbrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.orbrow>*{min-width:0}
+.orb{position:relative;border-radius:26px;padding:30px 26px;min-height:190px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:8px;
+  background:rgba(241,238,233,.14);border:1px solid rgba(241,238,233,.3);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 20px 50px -30px rgba(0,0,0,.5);animation:floaty 14s ease-in-out infinite}
+.orb:nth-child(2){animation-delay:-5s}
+.orb:nth-child(3){animation-delay:-9s}
+.orb .onum{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#B9CE7F}
+.orb h3{font-size:clamp(20px,5vw,26px);font-weight:800;letter-spacing:-.02em;color:var(--cream)}
+.orb p{margin:0;font-size:14px;color:rgba(241,238,233,.66);line-height:1.5}
+@media (prefers-reduced-motion:reduce){.orb{animation:none}}
+
+/* ---------- vocab spec list (Key Ingredients) ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0 6px;font-size:12px;color:var(--grey)}
+.legend .g{display:inline-flex;align-items:center;gap:7px}
+.gdot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.gdot.der{background:var(--der)}.gdot.die{background:var(--die)}.gdot.das{background:var(--das)}
+
+.grouplabel{font-family:var(--sans);font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  font-size:12px;color:var(--olive);margin:44px 0 2px}
+.grouplabel:first-of-type{margin-top:20px}
+.speclist{list-style:none;margin:0;padding:0}
+.spec{display:flex;align-items:center;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);
+  transform-origin:left center}
+.speclist li:last-child .spec{border-bottom:0}
+.js .spec{opacity:0;transform:translateX(-8px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.js .spec.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .spec{opacity:1!important;transform:none!important}}
+.spec .say{order:0}
+.spec .de{font-weight:500;font-size:clamp(16px,4.6vw,20px);color:var(--ink);flex:1 1 auto;min-width:0;letter-spacing:-.01em}
+.spec .art{font-weight:700}
+.spec .art.der{color:var(--der)}.spec .art.die{color:var(--die)}.spec .art.das{color:var(--das)}
+.spec .verb{color:var(--olive);font-weight:600}
+.spec .ru{color:var(--grey);font-size:14px;text-align:right;flex:0 0 auto;max-width:42%;font-weight:400}
+
+/* ---------- featured word cards ---------- */
+.cardgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.cardgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cardgrid>*{min-width:0}
+.wcard{background:var(--white);border-radius:20px;padding:26px;border:1px solid var(--line);
+  box-shadow:0 24px 60px -44px rgba(14,14,12,.5);display:flex;flex-direction:column;gap:6px}
+.sec-dark .wcard{background:rgba(241,238,233,.05);border-color:var(--line-d);box-shadow:none}
+.wcard .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wcard .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--die)}
+.wcard .term{font-size:clamp(22px,6vw,30px);font-weight:800;letter-spacing:-.025em;margin-top:8px;color:var(--ink)}
+.sec-dark .wcard .term{color:var(--cream)}
+.wcard .term .art{font-weight:700}
+.wcard .tr{color:var(--grey);font-size:15px}
+.wcard .arrow{color:var(--olive);font-weight:700}
+.wcard .noteln{margin:10px 0 0;font-size:13px;color:var(--grey);line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
+.sec-dark .wcard .noteln{border-color:var(--line-d)}
+
+/* ---------- exam phrase cards ---------- */
+.phrasegrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.phrasegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.phrasegrid>*{min-width:0}
+.pcard{background:var(--white);border-radius:18px;padding:22px 24px;border:1px solid var(--line);
+  box-shadow:0 20px 50px -42px rgba(14,14,12,.5)}
+.pcard .head{display:flex;align-items:flex-start;gap:14px}
+.pcard .de{font-weight:600;font-size:clamp(17px,4.8vw,21px);color:var(--ink);letter-spacing:-.01em;flex:1;min-width:0}
+.pcard .ru{color:var(--grey);font-size:14px;margin:10px 0 0}
+.pcard .say{margin-top:2px}
+
+/* ---------- flashcards ---------- */
+.trainer{max-width:520px;margin:0 auto;position:relative;z-index:3}
+.flipzone{perspective:1400px}
+.flipcard{position:relative;width:100%;min-height:230px;cursor:pointer;border:0;background:transparent;padding:0;
+  display:block;font-family:var(--sans)}
+.flipcard-inner{position:relative;width:100%;min-height:230px;transition:transform .7s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d}
+.flipcard.flipped .flipcard-inner{transform:rotateY(180deg)}
+.flipface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:24px;padding:30px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:12px;text-align:center;border:1px solid rgba(241,238,233,.2)}
+.flipface.front{background:rgba(241,238,233,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.flipface.back{background:var(--cream);color:var(--ink);transform:rotateY(180deg);border-color:transparent}
+.fliptag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#B9CE7F}
+.flipface.back .fliptag{color:var(--olive)}
+.flipface .big{font-weight:800;font-size:clamp(26px,7vw,38px);letter-spacing:-.02em;color:var(--cream)}
+.flipface.back .big{color:var(--ink)}
+.flipface .big .art{font-weight:700}
+.fliphint{font-size:11px;color:rgba(241,238,233,.5);letter-spacing:.1em;text-transform:uppercase}
+.flipface.back .fliphint{color:var(--grey)}
+@media (prefers-reduced-motion:reduce){.flipcard-inner{transition:none}}
+.trainer-nav{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px}
+.navbtn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-d);background:transparent;
+  color:var(--cream);cursor:pointer;font-size:20px;display:inline-flex;align-items:center;justify-content:center;
+  transition:.18s}
+.navbtn:hover{border-color:var(--olive);color:#B9CE7F;background:rgba(88,107,46,.14)}
+.counter{font-size:14px;color:rgba(241,238,233,.6);min-width:64px;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+
+/* ---------- quiz ---------- */
+.quiz{max-width:760px}
+.q{border-bottom:1px solid var(--line);padding:22px 0}
+.q:last-child{border-bottom:0}
+.q .qq{font-weight:700;font-size:clamp(16px,4.6vw,19px);margin-bottom:14px;color:var(--ink);letter-spacing:-.01em}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--white);color:var(--ink);
+  padding:13px 16px;border-radius:12px;cursor:pointer;font-family:var(--sans);font-size:15px;transition:.15s}
+.opt:hover{border-color:var(--ink)}
+.opt.correct{border-color:var(--good);color:var(--good);font-weight:600;background:rgba(88,107,46,.07)}
+.opt.wrong{border-color:var(--bad);color:var(--bad);font-weight:600;background:rgba(176,112,78,.07)}
+.opt:disabled{cursor:default}
+.score{margin-top:22px;font-weight:700;font-size:19px;color:var(--ink);min-height:28px;letter-spacing:-.01em}
+.score b{color:var(--olive)}
+
+/* ---------- closing ---------- */
+.big-line{font-weight:300;font-size:clamp(30px,8vw,66px);letter-spacing:-.035em;line-height:1.02;max-width:16ch}
+.big-line b{font-weight:900}
+.topiclinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:rgba(241,238,233,.6);padding:44px 22px;position:relative;z-index:3}
+footer .flogo{width:36px;height:36px;margin:0 0 16px}
+footer a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--line-d)}
+footer a:hover{border-color:var(--olive)}
+footer p{margin:6px 0}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;
+  background:var(--ink);border:1px solid var(--olive);color:var(--cream);padding:12px 18px;border-radius:999px;
+  font-size:13px;z-index:200;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- overflow guards ---------- */
+.grid{grid-template-columns:minmax(0,1fr)}
+.grid>*{min-width:0}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero sec-light">
+  <div class="heronature" aria-hidden="true">
+    <div class="orb-bg o1"></div>
+    <div class="orb-bg o2"></div>
+    <div class="orb-bg o3"></div>
+  </div>
+
+  <!-- LOGO -->
+  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Логотип">
+    <g fill="#0E0E0C">
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(64,54) scale(.5)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <g transform="translate(134,50) scale(.62)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+      <path d="M40 46a9 9 0 1 0 3.6 16.2A11 11 0 1 1 40 46z"/>
+    </g>
+    <g fill="none" stroke="#0E0E0C" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 116 Q54 78 16 74"/><path d="M99 122 Q56 92 26 92"/><path d="M97 128 Q58 106 38 110"/><path d="M95 134 Q62 120 50 126"/>
+      <path d="M100 116 Q146 78 184 74"/><path d="M101 122 Q144 92 174 92"/><path d="M103 128 Q142 106 162 110"/><path d="M105 134 Q138 120 150 126"/>
+    </g>
+    <g fill="#0E0E0C">
+      <path d="M100 104c-5 0-9 4-9 10 0 5 4 9 9 9s9-4 9-9c0-6-4-10-9-10z"/>
+      <path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/>
+      <path d="M100 150c-4 8-9 12-15 14 5 1 10-1 15-5 5 4 10 6 15 5-6-2-11-6-15-14z"/>
+    </g>
+  </svg>
+
+  <p class="label reveal">01 · KÖRPER · ТЕЛО</p>
+  <h1 class="reveal d1"><span class="w9">Тело</span> <span class="w3">по-</span><span class="w9">немецки</span></h1>
+  <p class="kicker reveal d2"><b>Повседневная лексика и фразы для экзамена A2–B1.</b> Голова, лицо, конечности, органы — со статьёй, переводом и озвучкой.</p>
+
+  <div class="cta reveal d3">
+    <a class="pill pill-dark" href="#vocab">Учить слова <span class="arw">→</span></a>
+    <a class="pill pill-ghost" href="#phrases">Фразы у врача <span class="arw">→</span></a>
+  </div>
+
+  <!-- VOICE PICKER -->
+  <div class="voicepick reveal d4">
+    <label for="voiceSel">Голос</label>
+    <select id="voiceSel"><option value="">Системный голос</option></select>
+    <button id="voiceTest" class="say" aria-label="Проверить голос">▶</button>
+  </div>
+</header>
+
+<!-- ===================== 02 INTRO STRIP (orbs) ===================== -->
+<section class="sec-dark" id="intro">
+  <div class="nature" aria-hidden="true">
+    <div class="orb-bg o1"></div>
+    <div class="orb-bg o2"></div>
+    <div class="orb-bg o3"></div>
+    <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 150 C240 90 420 190 720 140 C1000 95 1180 175 1440 120 L1440 220 L0 220 Z" fill="rgba(88,107,46,.28)"/>
+      <path d="M0 185 C260 140 500 210 780 170 C1060 130 1240 200 1440 165 L1440 220 L0 220 Z" fill="rgba(63,78,34,.4)"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <p class="label reveal">Как устроен гайд</p>
+    <h2 class="title reveal"><span class="w3">Три вещи, ради</span> <span class="w9">которых он есть</span></h2>
+    <div class="orbrow" style="margin-top:22px">
+      <div class="orb reveal d1">
+        <span class="onum">01</span>
+        <h3>Повседневное</h3>
+        <p>Слова, которые нужны каждый день: части тела, лицо, руки и ноги — с артиклями der / die / das.</p>
+      </div>
+      <div class="orb reveal d2">
+        <span class="onum">02</span>
+        <h3>Экзамен A2–B1</h3>
+        <p>Внутренние органы и готовые фразы у врача — то, что спрашивают на устной части и в диалогах.</p>
+      </div>
+      <div class="orb reveal d3">
+        <span class="onum">03</span>
+        <h3>С озвучкой</h3>
+        <p>Каждое слово и фраза звучат немецким голосом браузера. Выбери голос вверху — и слушай.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 CORE VOCAB ===================== -->
+<section class="sec-light" id="vocab">
+  <div class="wrap">
+    <p class="label reveal">Словарь · Der Körper</p>
+    <h2 class="title reveal"><span class="w9">Ключевая</span> <span class="w3">лексика</span></h2>
+    <p class="lead reveal d1">Слева — немецкое слово с артиклем, справа — перевод. Жми ▶, чтобы услышать. Цвет артикля подсказывает род.</p>
+    <div class="legend reveal d1">
+      <span class="g"><span class="gdot der"></span>der — мужской</span>
+      <span class="g"><span class="gdot die"></span>die — женский</span>
+      <span class="g"><span class="gdot das"></span>das — средний</span>
+    </div>
+
+    <!-- Голова и лицо -->
+    <div class="grouplabel reveal">Голова и лицо · Kopf & Gesicht</div>
+    <ul class="speclist">
+      <li><div class="spec"><button class="say" data-say="der Kopf" data-lang="de-DE" aria-label="Прослушать">▶</button><span class="de"><span class="art der">der</span> Kopf</span><span class="ru">голова</span></div></li>
+      <li><div class="spec"><button class="say" data-say="das Haar, die Haare" data-lang="de-DE">▶</button><span class="de"><span class="art das">das</span> Haar / <span class="art die">die</span> Haare</span><span class="ru">волосы</span></div></li>
+      <li><div class="spec"><button class="say" data-say="das Gesicht" data-lang="de-DE">▶</button><span class="de"><span class="art das">das</span> Gesicht</span><span class="ru">лицо</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Stirn" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Stirn</span><span class="ru">лоб</span></div></li>
+      <li><div class="spec"><button class="say" data-say="das Auge, die Augen" data-lang="de-DE">▶</button><span class="de"><span class="art das">das</span> Auge / <span class="art die">die</span> Augen</span><span class="ru">глаз</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Augenbraue" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Augenbraue</span><span class="ru">бровь</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Wimper" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Wimper</span><span class="ru">ресница</span></div></li>
+      <li><div class="spec"><button class="say" data-say="das Ohr" data-lang="de-DE">▶</button><span class="de"><span class="art das">das</span> Ohr</span><span class="ru">ухо</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Nase" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Nase</span><span class="ru">нос</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Wange" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Wange</span><span class="ru">щека</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Mund" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Mund</span><span class="ru">рот</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Lippe" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Lippe</span><span class="ru">губа</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Zahn, die Zähne" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Zahn / <span class="art die">die</span> Zähne</span><span class="ru">зуб</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Zunge" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Zunge</span><span class="ru">язык</span></div></li>
+      <li><div class="spec"><button class="say" data-say="das Kinn" data-lang="de-DE">▶</button><span class="de"><span class="art das">das</span> Kinn</span><span class="ru">подбородок</span></div></li>
+    </ul>
+
+    <!-- Тело и конечности -->
+    <div class="grouplabel reveal">Тело и конечности · Körper & Gliedmaßen</div>
+    <ul class="speclist">
+      <li><div class="spec"><button class="say" data-say="der Hals" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Hals</span><span class="ru">шея / горло</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Nacken" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Nacken</span><span class="ru">затылок</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Schulter" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Schulter</span><span class="ru">плечо</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Arm" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Arm</span><span class="ru">рука (до кисти)</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Ellbogen" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Ellbogen</span><span class="ru">локоть</span></div></li>
+      <li><div class="spec"><button class="say" data-say="das Handgelenk" data-lang="de-DE">▶</button><span class="de"><span class="art das">das</span> Handgelenk</span><span class="ru">запястье</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Hand" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Hand</span><span class="ru">кисть</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Finger" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Finger</span><span class="ru">палец руки</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Daumen" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Daumen</span><span class="ru">большой палец</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Brust" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Brust</span><span class="ru">грудь</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Bauch" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Bauch</span><span class="ru">живот</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Rücken" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Rücken</span><span class="ru">спина</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Hüfte" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Hüfte</span><span class="ru">бедро / бок</span></div></li>
+      <li><div class="spec"><button class="say" data-say="das Bein" data-lang="de-DE">▶</button><span class="de"><span class="art das">das</span> Bein</span><span class="ru">нога</span></div></li>
+      <li><div class="spec"><button class="say" data-say="das Knie" data-lang="de-DE">▶</button><span class="de"><span class="art das">das</span> Knie</span><span class="ru">колено</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Knöchel" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Knöchel</span><span class="ru">лодыжка</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Fuß, die Füße" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Fuß / <span class="art die">die</span> Füße</span><span class="ru">стопа</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Zehe" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Zehe</span><span class="ru">палец ноги</span></div></li>
+    </ul>
+
+    <!-- Внутри -->
+    <div class="grouplabel reveal">Внутри · для экзамена и врача</div>
+    <ul class="speclist">
+      <li><div class="spec"><button class="say" data-say="das Herz" data-lang="de-DE">▶</button><span class="de"><span class="art das">das</span> Herz</span><span class="ru">сердце</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Lunge" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Lunge</span><span class="ru">лёгкое</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Magen" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Magen</span><span class="ru">желудок</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Leber" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Leber</span><span class="ru">печень</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Niere" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Niere</span><span class="ru">почка</span></div></li>
+      <li><div class="spec"><button class="say" data-say="das Gehirn" data-lang="de-DE">▶</button><span class="de"><span class="art das">das</span> Gehirn</span><span class="ru">мозг</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Knochen" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Knochen</span><span class="ru">кость</span></div></li>
+      <li><div class="spec"><button class="say" data-say="der Muskel" data-lang="de-DE">▶</button><span class="de"><span class="art der">der</span> Muskel</span><span class="ru">мышца</span></div></li>
+      <li><div class="spec"><button class="say" data-say="die Haut" data-lang="de-DE">▶</button><span class="de"><span class="art die">die</span> Haut</span><span class="ru">кожа</span></div></li>
+      <li><div class="spec"><button class="say" data-say="das Blut" data-lang="de-DE">▶</button><span class="de"><span class="art das">das</span> Blut</span><span class="ru">кровь</span></div></li>
+    </ul>
+
+    <!-- Глаголы -->
+    <div class="grouplabel reveal">Глаголы · Verben</div>
+    <ul class="speclist">
+      <li><div class="spec"><button class="say" data-say="atmen" data-lang="de-DE">▶</button><span class="de"><span class="verb">atmen</span></span><span class="ru">дышать</span></div></li>
+      <li><div class="spec"><button class="say" data-say="fühlen" data-lang="de-DE">▶</button><span class="de"><span class="verb">fühlen</span></span><span class="ru">чувствовать</span></div></li>
+      <li><div class="spec"><button class="say" data-say="sich bewegen" data-lang="de-DE">▶</button><span class="de"><span class="verb">sich bewegen</span></span><span class="ru">двигаться</span></div></li>
+      <li><div class="spec"><button class="say" data-say="wehtun" data-lang="de-DE">▶</button><span class="de"><span class="verb">wehtun</span></span><span class="ru">болеть</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 04 FEATURED TRICKY WORDS ===================== -->
+<section class="sec-dark" id="tricky">
+  <div class="nature" aria-hidden="true"><div class="orb-bg o2"></div><div class="orb-bg o3"></div></div>
+  <div class="wrap">
+    <p class="label reveal">Ловушки множественного</p>
+    <h2 class="title reveal"><span class="w3">Слова, где ломается</span> <span class="w9">множественное</span></h2>
+    <p class="lead reveal d1">Здесь единственное и множественное выглядят совсем по-разному. Запомни пару целиком.</p>
+    <div class="cardgrid c3" style="margin-top:22px">
+      <div class="wcard reveal d1">
+        <div class="top"><span class="tag">Umlaut во множ.</span><button class="say" data-say="der Fuß, die Füße" data-lang="de-DE">▶</button></div>
+        <div class="term"><span class="art der">der</span> Fuß → <span class="art die">die</span> Füße</div>
+        <div class="tr">стопа → стопы</div>
+        <p class="noteln">Гласная меняется: u → ü. Не «die Fuße», а <b>die Füße</b>.</p>
+      </div>
+      <div class="wcard reveal d2">
+        <div class="top"><span class="tag">-n во множ.</span><button class="say" data-say="das Auge, die Augen" data-lang="de-DE">▶</button></div>
+        <div class="term"><span class="art das">das</span> Auge → <span class="art die">die</span> Augen</div>
+        <div class="tr">глаз → глаза</div>
+        <p class="noteln">Средний род в единственном, но множественное с окончанием <b>-n</b>.</p>
+      </div>
+      <div class="wcard reveal d3">
+        <div class="top"><span class="tag">Umlaut + -e</span><button class="say" data-say="der Zahn, die Zähne" data-lang="de-DE">▶</button></div>
+        <div class="term"><span class="art der">der</span> Zahn → <span class="art die">die</span> Zähne</div>
+        <div class="tr">зуб → зубы</div>
+        <p class="noteln">a → ä и окончание -e. Множественное всегда с артиклем <b>die</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 EXAM PHRASES ===================== -->
+<section class="sec-light" id="phrases">
+  <div class="wrap">
+    <p class="label reveal">У врача · A2–B1</p>
+    <h2 class="title reveal"><span class="w9">Фразы</span> <span class="w3">для экзамена</span></h2>
+    <p class="lead reveal d1">Готовые предложения для устной части и диалога у врача. Слушай и повторяй.</p>
+    <div class="phrasegrid" style="margin-top:22px">
+      <div class="pcard reveal d1"><div class="head"><span class="de">Mir tut der Kopf weh.</span><button class="say" data-say="Mir tut der Kopf weh." data-lang="de-DE">▶</button></div><p class="ru">У меня болит голова.</p></div>
+      <div class="pcard reveal d1"><div class="head"><span class="de">Ich habe Halsschmerzen.</span><button class="say" data-say="Ich habe Halsschmerzen." data-lang="de-DE">▶</button></div><p class="ru">У меня болит горло.</p></div>
+      <div class="pcard reveal d2"><div class="head"><span class="de">Ich habe Bauchschmerzen / Rückenschmerzen.</span><button class="say" data-say="Ich habe Bauchschmerzen. Ich habe Rückenschmerzen." data-lang="de-DE">▶</button></div><p class="ru">У меня болит живот / спина.</p></div>
+      <div class="pcard reveal d2"><div class="head"><span class="de">Ich fühle mich nicht gut.</span><button class="say" data-say="Ich fühle mich nicht gut." data-lang="de-DE">▶</button></div><p class="ru">Мне нехорошо.</p></div>
+      <div class="pcard reveal d3"><div class="head"><span class="de">Ich bin erkältet.</span><button class="say" data-say="Ich bin erkältet." data-lang="de-DE">▶</button></div><p class="ru">Я простужен.</p></div>
+      <div class="pcard reveal d3"><div class="head"><span class="de">Wo tut es weh?</span><button class="say" data-say="Wo tut es weh?" data-lang="de-DE">▶</button></div><p class="ru">Где болит?</p></div>
+      <div class="pcard reveal d4"><div class="head"><span class="de">Ich brauche einen Arzt.</span><button class="say" data-say="Ich brauche einen Arzt." data-lang="de-DE">▶</button></div><p class="ru">Мне нужен врач.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 FLASHCARDS ===================== -->
+<section class="sec-dark" id="flashcards">
+  <div class="nature" aria-hidden="true"><div class="orb-bg o1"></div><div class="orb-bg o3"></div></div>
+  <div class="wrap">
+    <p class="label reveal">Тренажёр · флешкарты</p>
+    <h2 class="title reveal"><span class="w3">Переверни</span> <span class="w9">и проверь</span></h2>
+    <p class="lead reveal d1" style="margin-bottom:30px">Нажми на карточку — она перевернётся. Стрелками ‹ › листай слова. Клавиатура: ← → листают, Enter / пробел переворачивают.</p>
+    <div class="trainer reveal d2">
+      <div class="flipzone">
+        <button class="flipcard" id="flip" aria-label="Флешкарта, нажми чтобы перевернуть">
+          <div class="flipcard-inner" id="flipInner">
+            <div class="flipface front">
+              <span class="fliptag">Deutsch</span>
+              <span class="big" id="cardDe">der Kopf</span>
+              <span class="fliphint">нажми, чтобы перевернуть</span>
+            </div>
+            <div class="flipface back">
+              <span class="fliptag">Русский</span>
+              <span class="big" id="cardRu">голова</span>
+              <span class="fliphint">нажми, чтобы вернуть</span>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div class="trainer-nav">
+        <button class="navbtn" id="prevCard" aria-label="Предыдущая карточка">‹</button>
+        <span class="counter" id="counter">1 / 10</span>
+        <button class="navbtn" id="nextCard" aria-label="Следующая карточка">›</button>
+        <button class="say" id="cardSay" data-say="der Kopf" data-lang="de-DE" aria-label="Прослушать слово">▶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 QUIZ ===================== -->
+<section class="sec-light" id="quiz-sec">
+  <div class="wrap">
+    <p class="label reveal">Проверка · 8 вопросов</p>
+    <h2 class="title reveal"><span class="w9">Квиз</span> <span class="w3">по теме «Тело»</span></h2>
+    <p class="lead reveal d1">Выбери правильный перевод или артикль. Зелёный — верно, терракотовый — мимо.</p>
+    <div class="quiz reveal d2" id="quiz" style="margin-top:18px"></div>
+    <div class="score" id="score"></div>
+  </div>
+</section>
+
+<!-- ===================== 08 CLOSING ===================== -->
+<section class="sec-dark" id="closing">
+  <div class="nature" aria-hidden="true"><div class="orb-bg o1"></div><div class="orb-bg o2"></div>
+    <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 160 C280 110 520 200 800 150 C1080 105 1240 185 1440 140 L1440 220 L0 220 Z" fill="rgba(88,107,46,.3)"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <p class="label reveal">Дальше</p>
+    <p class="big-line reveal d1"><span class="w3">Тело —</span> <b>только начало.</b></p>
+    <p class="lead reveal d2" style="margin-top:20px">Продолжай собирать словарь по темам. Каждая тема — с озвучкой, карточками и квизом.</p>
+    <div class="topiclinks reveal d3">
+      <a class="pill pill-light" href="../geld/">Деньги <span class="arw">→</span></a>
+      <a class="pill pill-ghost" href="../aussehen/">Внешность <span class="arw">→</span></a>
+      <a class="pill pill-ghost" href="../hobby/">Хобби <span class="arw">→</span></a>
+      <a class="pill pill-ghost" href="../zuhause/">Дом <span class="arw">→</span></a>
+    </div>
+    <div class="cta reveal d4" style="margin-top:22px">
+      <a class="pill pill-ghost" href="../../index.html">Вся грамматика <span class="arw">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <svg class="flogo" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="#F1EEE9">
+      <g transform="translate(100,42)"><path d="M0,-15 Q2.2,-2.2 15,0 Q2.2,2.2 0,15 Q-2.2,2.2 -15,0 Q-2.2,-2.2 0,-15Z"/></g>
+    </g>
+    <g fill="none" stroke="#F1EEE9" stroke-width="4.4" stroke-linecap="round">
+      <path d="M100 116 Q54 78 16 74"/><path d="M99 122 Q56 92 26 92"/><path d="M97 128 Q58 106 38 110"/>
+      <path d="M100 116 Q146 78 184 74"/><path d="M101 122 Q144 92 174 92"/><path d="M103 128 Q142 106 162 110"/>
+    </g>
+    <g fill="#F1EEE9"><path d="M92 120c2 14 4 26 8 40 4-14 6-26 8-40-2 4-5 6-8 6s-6-2-8-6z"/></g>
+  </svg>
+  <p>Der Körper · немецкая лексика · тело, лицо, органы · A2–B1</p>
+  <p style="font-size:12px;opacity:.7">Озвучка работает через голосовой движок браузера (Web Speech API). Лучше всего в Chrome / Edge / Safari.</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ================= progress bar ================= */
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';},{passive:true});
+
+/* ================= reveal ================= */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.rule').forEach(el=>io.observe(el));
+/* stagger the spec rows */
+const sio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');sio.unobserve(e.target);}});},{threshold:.05});
+document.querySelectorAll('.spec').forEach(el=>sio.observe(el));
+setTimeout(()=>{document.querySelectorAll('.reveal,.rule,.spec').forEach(el=>el.classList.add('in'));},3500); // safety
+
+/* ================= TTS ================= */
+let VOICES=[];
+function loadVoices(){VOICES=speechSynthesis.getVoices();}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(lang){const base=lang.split('-')[0];
+return VOICES.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||VOICES.find(v=>v.lang.toLowerCase().startsWith(base))||null;}
+let curBtn=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function speak(text,lang,btn){
+  if(!('speechSynthesis' in window)){toast('Браузер не поддерживает озвучку 🙈');return;}
+  speechSynthesis.cancel();
+  if(curBtn){curBtn.classList.remove('playing');if(curBtn===btn){curBtn=null;return;}}
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang.startsWith('de')?.86:.98;u.pitch=1;
+  let v=null;
+  if(lang.startsWith('de')){
+    var selEl=document.getElementById('voiceSel');
+    var chosen=selEl&&selEl.value;
+    v=VOICES.find(x=>x.name===chosen)||pickVoice(lang);
+  }else{
+    v=pickVoice(lang);
+  }
+  if(v)u.voice=v;
+  if(btn){btn.classList.add('playing');curBtn=btn;
+    u.onend=u.onerror=()=>{btn.classList.remove('playing');if(curBtn===btn)curBtn=null;};}
+  speechSynthesis.speak(u);
+  if(lang.startsWith('de')&&!pickVoice('de-DE')&&!pickVoice('de')){toast('Нет немецкого голоса в системе — читаю доступным 🗣️');}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;
+if(b.id==='voiceTest')return;
+if(!b.dataset.say)return;speak(b.dataset.say,b.dataset.lang||'de-DE',b);});
+
+/* ================= voice picker ================= */
+function populateVoices(){var voices=speechSynthesis.getVoices();var de=voices.filter(v=>v.lang.toLowerCase().startsWith('de'));var sel=document.getElementById('voiceSel');if(!sel)return;sel.innerHTML='';if(!de.length){var o=document.createElement('option');o.textContent='Системный голос';o.value='';sel.appendChild(o);return;}de.forEach(function(v){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')';sel.appendChild(o);});var saved=localStorage.getItem('deVoice');if(saved&&de.some(v=>v.name===saved))sel.value=saved;}
+if('speechSynthesis' in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices;}
+var _vs=document.getElementById('voiceSel'); if(_vs) _vs.addEventListener('change',function(){localStorage.setItem('deVoice',_vs.value);});
+var _vt=document.getElementById('voiceTest'); if(_vt) _vt.addEventListener('click',function(){speak('Guten Tag, so klingt diese Stimme.','de-DE',_vt);});
+
+/* ================= flashcards ================= */
+const CARDS=[
+ {de:'der Kopf',ru:'голова'},
+ {de:'die Hand',ru:'кисть'},
+ {de:'das Auge',ru:'глаз'},
+ {de:'der Arm',ru:'рука'},
+ {de:'das Bein',ru:'нога'},
+ {de:'der Rücken',ru:'спина'},
+ {de:'die Nase',ru:'нос'},
+ {de:'der Mund',ru:'рот'},
+ {de:'das Ohr',ru:'ухо'},
+ {de:'der Bauch',ru:'живот'}
+];
+let ci=0;
+const flip=document.getElementById('flip');
+const cardDe=document.getElementById('cardDe');
+const cardRu=document.getElementById('cardRu');
+const cardSay=document.getElementById('cardSay');
+const counter=document.getElementById('counter');
+function renderCard(){
+  const c=CARDS[ci];
+  cardDe.textContent=c.de;
+  cardRu.textContent=c.ru;
+  cardSay.dataset.say=c.de;
+  counter.textContent=(ci+1)+' / '+CARDS.length;
+  flip.classList.remove('flipped');
+}
+function toggleFlip(){flip.classList.toggle('flipped');}
+flip.addEventListener('click',toggleFlip);
+document.getElementById('nextCard').addEventListener('click',function(){ci=(ci+1)%CARDS.length;renderCard();});
+document.getElementById('prevCard').addEventListener('click',function(){ci=(ci-1+CARDS.length)%CARDS.length;renderCard();});
+flip.addEventListener('keydown',function(e){
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleFlip();}
+  else if(e.key==='ArrowRight'){e.preventDefault();ci=(ci+1)%CARDS.length;renderCard();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();ci=(ci-1+CARDS.length)%CARDS.length;renderCard();}
+});
+renderCard();
+
+/* ================= quiz ================= */
+const QS=[
+ {q:'Как по-немецки «голова»?',o:['der Kopf','der Fuß','die Hand'],a:0},
+ {q:'Какой артикль у слова Hand (кисть)?',o:['der','die','das'],a:1},
+ {q:'Что означает «das Herz»?',o:['печень','сердце','лёгкое'],a:1},
+ {q:'Множественное от «der Fuß» — это...',o:['die Fuße','die Füße','die Füßen'],a:1},
+ {q:'Какой артикль у слова Auge (глаз)?',o:['der','die','das'],a:2},
+ {q:'Как сказать «У меня болит горло»?',o:['Ich habe Kopfschmerzen.','Ich habe Halsschmerzen.','Ich bin müde.'],a:1},
+ {q:'Что означает глагол «atmen»?',o:['дышать','чувствовать','двигаться'],a:0},
+ {q:'Какой артикль у слова Rücken (спина)?',o:['der','die','das'],a:0}
+];
+let done=0,right=0;
+const quiz=document.getElementById('quiz'),scoreEl=document.getElementById('score');
+QS.forEach((item,i)=>{const d=document.createElement('div');d.className='q';
+let opts='';item.o.forEach((o,j)=>{opts+='<button class="opt" data-i="'+i+'" data-j="'+j+'">'+o+'</button>';});
+d.innerHTML='<div class="qq">'+(i+1)+'. '+item.q+'</div><div class="opts">'+opts+'</div>';quiz.appendChild(d);});
+quiz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+const i=+b.dataset.i,j=+b.dataset.j;const parent=b.parentElement;
+if(parent.dataset.done)return;parent.dataset.done='1';
+const correct=QS[i].a;done++;
+parent.querySelectorAll('.opt').forEach(o=>{o.disabled=true;
+if(+o.dataset.j===correct)o.classList.add('correct');});
+if(j===correct){right++;}else{b.classList.add('wrong');}
+if(done===QS.length){const pct=Math.round(right/QS.length*100);
+let verdict=pct===100?'Идеально. Тело выучено.':pct>=70?'Крепко. База стоит уверенно.':pct>=40?'Неплохо. Пролистай словарь ещё раз.':'Начни со словаря сверху и вернись.';
+scoreEl.innerHTML='Результат: <b>'+right+' / '+QS.length+'</b> · '+verdict;
+scoreEl.scrollIntoView({behavior:'smooth',block:'center'});}
+else{scoreEl.innerHTML='Отвечено: <b>'+done+' / '+QS.length+'</b>';}});
+</script>
+</body>
+</html>
